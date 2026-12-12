@@ -1,14 +1,15 @@
 # Levin Harness 科研协作角色
 
-十二个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
+十三个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
 
 ## 目录
 
 ```text
-roles/                              十二个 Levin agent Markdown 配置
+roles/                              十三个 Levin agent Markdown 配置
 scripts/install_agents.py            本机角色与调度规则同步脚本
 skills/levin-agent-orchestration/    调度 skill
 tests/                              同步脚本回归测试
+docs/                               原生能力范围与角色接入说明
 main-agent-orchestration.md          完整主 agent 调度指令
 backups/                            本机备份，Git 忽略
 installation-latest.json             本机安装记录，Git 忽略
@@ -23,15 +24,24 @@ installation-latest.json             本机安装记录，Git 忽略
 | Albert | Reviewer | 重要节点复盘与策略纠偏 | [角色文件](roles/albert-reviewer.md) |
 | Alan | Auditor | 在独立上下文中核验成果 | [角色文件](roles/alan-project-auditor.md) |
 | Niels | Conceptualizer | 澄清问题、概念与候选解释 | [角色文件](roles/niels-conceptualizer.md) |
+| Richard | Brainstormer | 发散新想法、替代路线及最小探索 | [角色文件](roles/richard-brainstormer.md) |
 | Grace | Compute Systems Engineer | 计算资源、环境、投递与系统性能 | [角色文件](roles/grace-compute-systems-engineer.md) |
 | Leonardo | Visualization Designer | 视觉表达、通用图表及一致性 | [角色文件](roles/leonardo-visualization-designer.md) |
 | Dorothy | MolstarVisualizer | Mol* 场景与结构可视化生成 | [角色文件](roles/dorothy-molstar-visualiser.md) |
 | Rosalind | MolstarInspector | 结构对应与实际视觉表达检查 | [角色文件](roles/rosalind-molstar-inspector.md) |
 | Florence | Dashboard Steward | dashboard 实施、信息维护与跟进 | [角色文件](roles/florence-dashboard-steward.md) |
-| Ada | Skill & Workflow Engineer | 角色、技能与工作流维护和对照评测 | [角色文件](roles/ada-workflow-engineer.md) |
+| Ada | Skill & Workflow Engineer | 补充原生机制未覆盖的能力集成与评测 | [角色文件](roles/ada-workflow-engineer.md) |
 | Barbara | Paper Narrative Editor | 论文贡献、论证顺序及图组职责 | [角色文件](roles/barbara-paper-narrative-editor.md) |
 
 角色文件包括 YAML 配置头和完整提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
+
+## 与 Levin 原生能力结合
+
+这套角色默认只依赖应用随包提供或已核实官方来源的插件、skill 和 MCP，排除本机用户自定义能力及其他客户端的技能。来源排除不意味着删除或禁用用户已有组件；实际权限仍由宿主控制。
+
+已依据 Levin Harness 2.1123.1 的应用包核对七个直接随包 skill、35 个插件归档及 Knowledge、Mol*、dashboard、workflow 和子任务接口。能力随包存在不代表已启用或运行就绪，使用前仍需发现并核对真实 schema。
+
+Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作流和编译 skill 的同步功能。Albert 不重复日常经验抽取，Ada 聚焦维护缺口，Florence 保持当前进度与长期经验分离。具体来源、限制和角色映射见 [原生能力说明](docs/levin-native-capabilities.md)。
 
 ## 模型设置保留
 
@@ -51,7 +61,7 @@ installation-latest.json             本机安装记录，Git 忽略
 python3 scripts/install_agents.py
 ```
 
-脚本会验证 `roles/` 下的十二份配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本会验证 `roles/` 下的十三份配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 

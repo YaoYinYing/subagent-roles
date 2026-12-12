@@ -121,8 +121,8 @@ end)
     paths = sorted((ROOT / 'roles').glob('*.md'))
     roles = json.loads(subprocess.check_output(
         ['ruby', '-e', script, *map(str, paths)], text=True))
-    assert len(roles) == 12
-    assert len({role['name'] for role in roles}) == 12
+    assert roles, 'No agent templates found in roles/'
+    assert len({role['name'] for role in roles}) == len(roles), 'Duplicate agent names'
     for role in roles:
         assert re.fullmatch(r'[a-z][a-z0-9-]+', role['name'])
     return roles

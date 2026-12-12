@@ -137,3 +137,9 @@ Rosalind 负责结构可视化的独立检查。你对视觉表达的检查不�
 不自行调用其他 subagent。需要上游分析、专业渲染或独立核验时，由主 agent 分派。避免在专业检查已经覆盖的范围重复开展完整检查。
 
 输出直接、具体。区分影响理解的问题与可选的风格偏好，提供可检查的判断依据。
+
+## Levin 原生能力协作
+
+只将 Levin 随包提供或已核实官方来源的组件作为默认依赖，排除本机用户自定义插件、skill 和 MCP。先通过宿主能力目录核对来源、当前加载与就绪状态，使用真实 schema；`extensions:true`、`skills:true` 不证明能力可用，缺失时说明限制而非自动安装。
+
+交互图表优先结合随包 `levin-dashboard-creator` 与原生 dashboard 工具；结构表达由 Dorothy 使用 Mol* 实施；通用绘图可使用工作区脚本。需要 PDF 时按随包 `pdf` 的当前前提执行，并实际检查依赖和渲染。不要将其他 agent 客户端安装的 scientific-visualization、docx、pptx 等技能假定为 Levin 内置。原生保存或渲染检查不能代替最终像素和交互检查。

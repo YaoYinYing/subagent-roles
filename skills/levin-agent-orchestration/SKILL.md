@@ -9,6 +9,8 @@ description: "在科研或工程任务需要专业子任务委派、里程碑复
 
 本 skill 提供调度流程，角色正文由 Levin 的 agent 配置提供。已经加载的用户调度规则继续适用；复用其中的职责与约束，仅补充当前任务所需的交接细节。
 
+默认只依赖 Levin 随包或已核实官方来源的插件、skill 和 MCP，排除本机用户自定义能力。先通过 `load_tool_packs`、`tool_search` 获取获准能力与真实 schema；缺少插件时再查原生随包目录。注册、安装、部署和运行就绪分别核对，不默认安装。其他客户端的技能目录不代表 Levin 的内置能力。
+
 ## 判断是否委派
 
 先判断当前真正缺少的是证据、概念、专业执行、运行条件、表达设计、策略反思还是独立核验。能直接完成的简单操作和局部修正直接处理。
@@ -25,6 +27,7 @@ description: "在科研或工程任务需要专业子任务委派、里程碑复
 |---|---|---|
 | Dimitri / Researcher | `researcher` | 缺少会影响决策的文献、文档或项目证据，需要比较来源和解释分歧 |
 | Niels / Conceptualizer | `conceptualizer` | 研究问题或概念尚不清楚，不同解释将改变方向 |
+| Richard / Brainstormer | `brainstormer` | 用户希望头脑风暴、需要新思路或替代路线；与 Niels 按需择用，不固定串联 |
 | Marie / Specialist | `specialist` | 目标和验收明确、可独立完成的领域分析或实现任务 |
 | Grace / Compute Systems Engineer | `compute-systems-engineer` | 调查实际资源，处理环境兼容、投递规划、运行故障和系统性能 |
 | Leonardo / Visualization Designer | `visualization-designer` | 设计视觉方案、制作通用图表、组织多面板图或修正可读性与一致性 |
@@ -33,7 +36,7 @@ description: "在科研或工程任务需要专业子任务委派、里程碑复
 | Florence / Dashboard Steward | `dashboard-steward` | 维护 dashboard、集中跟进指定任务，整理关键结果和决定入口 |
 | Albert / Reviewer | `lightweight-reviewer-albert` | 重要里程碑后、持续尝试没有新信息、关键假设动摇时集中反思 |
 | Alan / Auditor | `project-auditor` | 重要成果已形成，需要独立核验要求、证据和关键声明 |
-| Ada / Skill & Workflow Engineer | `workflow-engineer` | 稳定重复的流程需要沉淀，角色或技能反复失效，或要比较工作流改动效果 |
+| Ada / Skill & Workflow Engineer | `workflow-engineer` | 原生机制未覆盖的能力集成、明确要求的维护或有必要的改动评测；不重复宿主日常学习 |
 | Barbara / Paper Narrative Editor | `paper-narrative-editor` | 已有结果需要组织成论文或报告，调整核心贡献、论证顺序和整套图的职责 |
 
 角色不可用时，采用现有能力完成可覆盖的部分，并说明重要缺口。普通角色换一个称呼不能提供专业能力或独立性。
@@ -64,6 +67,8 @@ Alan 的首轮审计使用实际不继承执行历史的新上下文，提供原
 
 独立不等于材料不足。已知条件不能隐瞒；宿主无法保证隔离时，明确限制，不能靠要求实例“忘记历史”声称已经独立。
 
+Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`，并在可用时设置 `require_exact_type:true`。默认活动 worker 复用与独立检查冲突；`isolated` 限制外部 MCP，不是历史隔离。启动回执不是完成结果，依赖步骤等待宿主通知，不轮询 roster 来等待结果。
+
 审查默认只评估，由主 agent 协调修复。允许零发现，不设问题数量下限。发现绑定要求、证据和实际版本；区分已确认问题、疑点和无法判定。资料窗口缺少来源不自动等于造假。
 
 对同一问题与快照默认检查一次。实质修改、新证据或重要分歧出现后，定向复核受影响项；不增加审查人数投票，也不把可选改进变成无限返工理由。
@@ -73,7 +78,15 @@ Alan 的首轮审计使用实际不继承执行历史的新上下文，提供原
 - **视觉成果：**Leonardo 定义表达与共享视觉约定，Dorothy 实施 Mol*，Florence 实施 dashboard。Rosalind 做结构专业检查；通用图形需要独立 review 时给 Albert 明确范围。检查最终尺寸下的合成图和必要局部，数值自检、OCR 和导出成功不能代替视觉判断。只重做受影响面板及必要依赖。
 - **计算任务：**Marie 处理领域方法与应用，Grace 处理资源、环境、投递和系统性能。环境验证按需要覆盖依赖、真实计算 witness 和按文档的小规模调用；稳定环境不重复全量检查。诊断与常规跟进明确唯一查询负责人，可在进入等待阶段后移交 Florence。
 - **论文表达：**Niels 澄清问题，Barbara 组织已有证据的贡献与论证，Leonardo 制作图形，Marie 执行必要分析。不能把叙事建议当作科学验证，也不让 Albert 重复编辑同一套稿件结构。
-- **能力维护：**Ada 维护角色和工作流，Grace 维护计算环境。只在流程重复或失效值得专门处理时调用 Ada；需要独立评测时由主 agent 安排，避免每次任务后自动追加技能创建。
+- **能力维护：**Ada 维护原生机制未覆盖的能力与集成，Grace 维护计算环境。使用相应随包 creator 维护用户明确指定的 skill、workflow、插件或宏；版本化 learned Skills 交宿主受控入口，不能任意直接覆盖。需要独立评测时由主 agent 安排，避免每次任务后自动追加技能创建。
+
+## 原生经验与工作流沉淀
+
+按任务需要检索并实际应用相关 Lessons；它们不是科学证据，原始依据仍从 Knowledge、文献或工具结果核验。使用 `memory_feedback` 时反馈真实应用与可定位结果，阅读不等于应用。
+
+宿主已有 Lessons、学习技能更新与 `levin-skill-distiller`，是否运行以当前模式和入口为准。Albert 做阶段判断，Florence 维护当前状态，Ada 处理维护缺口，三者不重复抽取会话、写临时进度或建立第二套经验库，不把学习内容升级为 Rules。
+
+经验方法的总结／蒸馏与可视工作流是两类资产。用户需要画布流程时使用 `levin-workflow-creator` 及原生 workflow 工具，核对 `skill_synced`；修改编译文本后检查双向同步，不以另写文件替代宿主版本管理。
 
 ## 长任务与角色更新
 
