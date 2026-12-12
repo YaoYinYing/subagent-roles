@@ -1,0 +1,9 @@
+# Local backups contain existing user configuration.
+/backup/
+/backups/
+/installation-latest.json
+
+# Python and macOS generated files.
+__pycache__/
+*.py[cod]
+.DS_Store
