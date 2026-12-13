@@ -4,24 +4,24 @@
 
 ## 角色与致敬对象
 
-角色以人物名命名，致敬对象在表中列出全名。点击角色名可查看完整的 Levin 配置与提示词。
+按角色名的英文字母 A–Z 升序排列；致敬对象列出中英文姓名，并以一句话介绍主要贡献。点击角色名查看配置，点击“资料”查看介绍依据。
 
-| 角色（配置） | 定位 | 致敬对象 | 主要职责 |
+| 角色（配置） | 定位 | 致敬对象与主要贡献 | 主要职责 |
 |---|---|---|---|
-| [Dimitri](roles/dimitri-researcher.md) | Researcher | Dmitri Mendeleev | 检索、核对和综合证据 |
-| [Marie](roles/marie-specialist.md) | Specialist | Marie Curie | 专业子任务的实现与验证 |
-| [Albert](roles/albert-reviewer.md) | Reviewer | Albert Einstein | 重要节点复盘与策略纠偏 |
-| [Alan](roles/alan-project-auditor.md) | Auditor | Alan Turing | 在独立上下文中核验成果 |
-| [Niels](roles/niels-conceptualizer.md) | Conceptualizer | Niels Bohr | 澄清问题、概念与候选解释 |
-| [Richard](roles/richard-brainstormer.md) | Brainstormer | Richard Feynman | 发散新想法、替代路线及最小探索 |
-| [Grace](roles/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper | 计算资源、环境、投递与系统性能 |
-| [John](roles/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 |
-| [Leonardo](roles/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci | 视觉表达、通用图表及一致性 |
-| [Dorothy](roles/dorothy-molstar-visualiser.md) | MolstarVisualizer | Dorothy Hodgkin | Mol* 场景与结构可视化生成 |
-| [Rosalind](roles/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin | 结构对应与实际视觉表达检查 |
-| [Florence](roles/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale | dashboard 实施、信息维护与跟进 |
-| [Ada](roles/ada-workflow-engineer.md) | Skill & Workflow Engineer | Ada Lovelace | 补充原生机制未覆盖的能力集成与评测 |
-| [Barbara](roles/barbara-paper-narrative-editor.md) | Paper Narrative Editor | Barbara McClintock | 论文贡献、论证顺序及图组职责 |
+| [Ada](roles/ada-workflow-engineer.md) | Skill & Workflow Engineer | 艾达·洛夫莱斯（Ada Lovelace）<br>为分析机编写伯努利数计算算法，是早期程序设计的重要先驱。 [资料](https://hsm.ox.ac.uk/node/2750441) | 补充原生机制未覆盖的能力集成与评测 |
+| [Alan](roles/alan-project-auditor.md) | Auditor | 艾伦·图灵（Alan Turing）<br>提出图灵机模型，为可计算性理论和现代计算机科学奠定基础。 [资料](https://plato.stanford.edu/entries/turing/) | 在独立上下文中核验成果 |
+| [Albert](roles/albert-reviewer.md) | Reviewer | 阿尔伯特·爱因斯坦（Albert Einstein）<br>提出狭义相对论，并用光量子假说解释光电效应。 [资料](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html) | 重要节点复盘与策略纠偏 |
+| [Barbara](roles/barbara-paper-narrative-editor.md) | Paper Narrative Editor | 芭芭拉·麦克林托克（Barbara McClintock）<br>通过玉米遗传学研究发现转座元件，揭示遗传因子能够在基因组中移动。 [资料](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | 论文贡献、论证顺序及图组职责 |
+| [Dimitri](roles/dimitri-researcher.md) | Researcher | 德米特里·门捷列夫（Dmitri Mendeleev）<br>建立系统性的元素周期表，并成功预测当时尚未发现元素的性质。 [资料](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | 检索、核对和综合证据 |
+| [Dorothy](roles/dorothy-molstar-visualiser.md) | MolstarVisualizer | 多萝西·霍奇金（Dorothy Hodgkin）<br>运用 X 射线晶体学解析青霉素和维生素 B12 等重要分子的结构。 [资料](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Mol* 场景与结构可视化生成 |
+| [Florence](roles/florence-dashboard-steward.md) | Dashboard Steward | 弗洛伦斯·南丁格尔（Florence Nightingale）<br>推动现代护理改革，并以统计分析和数据可视化促进医疗卫生改进。 [资料](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | dashboard 实施、信息维护与跟进 |
+| [Grace](roles/grace-compute-systems-engineer.md) | Compute Systems Engineer | 格蕾丝·霍珀（Grace Hopper）<br>开发早期编译器，并推动 COBOL 等高级编程语言的设计与普及。 [资料](https://president.yale.edu/biography-grace-murray-hopper) | 计算资源、环境、投递与系统性能 |
+| [John](roles/john-low-level-performance-engineer.md) | Low-level Performance Engineer | 约翰·冯·诺依曼（John von Neumann）<br>推动存储程序计算机架构的发展，为现代计算机设计奠定重要基础。 [资料](https://www.ias.edu/ideas/electronic-computer-project) | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 |
+| [Leonardo](roles/leonardo-visualization-designer.md) | Visualization Designer | 列奥纳多·达·芬奇（Leonardo da Vinci）<br>以绘画、解剖研究和工程设计跨越艺术与科学，留下大量观察与发明手稿。 [资料](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | 视觉表达、通用图表及一致性 |
+| [Marie](roles/marie-specialist.md) | Specialist | 玛丽·居里（Marie Curie）<br>开拓放射性研究，并与皮埃尔·居里共同发现钋和镭。 [资料](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | 专业子任务的实现与验证 |
+| [Niels](roles/niels-conceptualizer.md) | Conceptualizer | 尼尔斯·玻尔（Niels Bohr）<br>提出玻尔原子模型，以量子化轨道解释原子结构与光谱。 [资料](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | 澄清问题、概念与候选解释 |
+| [Richard](roles/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
+| [Rosalind](roles/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
 
 角色文件包括 YAML 配置头和提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
 
