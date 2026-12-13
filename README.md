@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Sixteen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
+Seventeen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
 
 ## Roles and honorees
 
@@ -23,6 +23,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [John](role/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann<br>Advanced stored-program computer architecture, helping establish the basis of modern computer design. [Source](https://www.ias.edu/ideas/electronic-computer-project) | Optimize algorithms, C/C++, CUDA, Fortran, assembly, and Linux kernel interactions. |
 | [Leonardo](role/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci<br>Connected art and science through painting, anatomy, and engineering, leaving extensive observational and invention notebooks. [Source](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | Design coherent visuals, general charts, and cross-artifact consistency. |
 | [Marie](role/marie-specialist.md) | Specialist | Marie Curie<br>Pioneered radioactivity research and jointly discovered polonium and radium with Pierre Curie. [Source](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | Implement and validate bounded specialist tasks. |
+| [Mary](role/mary-proofreader.md) | Proofreader | Mary Somerville<br>Made mathematical astronomy more accessible through her exposition of Laplace’s work and explained the connections among the physical sciences. [Source](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | Proofread Chinese and English manuscripts, preserve scientific meaning, and flag discrepancies for the author. |
 | [Niels](role/niels-conceptualizer.md) | Conceptualizer | Niels Bohr<br>Proposed the Bohr atomic model, using quantized orbits to explain atomic structure and spectra. [Source](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | Clarify questions, concepts, and candidate explanations. |
 | [Richard](role/richard-brainstormer.md) | Brainstormer | Richard Feynman<br>Developed quantum electrodynamics and introduced Feynman diagrams to simplify interaction calculations. [Source](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | Generate new ideas, alternative routes, and informative explorations. |
 | [Rosalind](role/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin<br>Produced crucial X-ray diffraction evidence that helped establish the double-helical structure of DNA. [Source](https://www.kcl.ac.uk/people/rosalind-franklin) | Independently inspect structural correspondence and visual communication. |
@@ -33,6 +34,7 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
 - **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
+- **Mary** proofreads the agreed draft or proof. Barbara owns the argument, Henriette identifies the applicable version, and Mary flags wording and consistency issues for the author.
 - **Niels and Richard:** Niels clarifies questions, concepts, and explanatory frameworks; Richard generates new ideas and alternative routes. Use either as needed.
 - **Albert and Alan:** Albert reflects on methods and strategy at milestones; Alan independently checks specified artifacts and evidence.
 - **Marie, Grace, and John:** Marie owns domain methods and application implementation, Grace owns resources, environments, and system performance, and John owns low-level algorithms, code, compilation, and Linux kernel mechanism analysis. The main agent assigns ownership, reuses baselines, and requires correctness and actual performance evidence.
@@ -50,8 +52,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               16 English role configurations (primary)
-role_cn/                            16 Chinese configurations (local default)
+role/                               17 English role configurations (primary)
+role_cn/                            17 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -87,7 +89,7 @@ python3 scripts/install_agents.py --language en
 
 Language selection affects role configurations only. The shared orchestration instructions, skill, and capability notes remain Chinese. Repository language-switch navigation is removed when installing prompts.
 
-The script validates the sixteen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates the seventeen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-十六个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
+十七个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
 
 ## 角色与致敬对象
 
@@ -23,6 +23,7 @@
 | [John](role_cn/john-low-level-performance-engineer.md) | Low-level Performance Engineer | 约翰·冯·诺依曼（John von Neumann）<br>推动存储程序计算机架构的发展，为现代计算机设计奠定重要基础。 [资料](https://www.ias.edu/ideas/electronic-computer-project) | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 |
 | [Leonardo](role_cn/leonardo-visualization-designer.md) | Visualization Designer | 列奥纳多·达·芬奇（Leonardo da Vinci）<br>以绘画、解剖研究和工程设计跨越艺术与科学，留下大量观察与发明手稿。 [资料](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | 视觉表达、通用图表及一致性 |
 | [Marie](role_cn/marie-specialist.md) | Specialist | 玛丽·居里（Marie Curie）<br>开拓放射性研究，并与皮埃尔·居里共同发现钋和镭。 [资料](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | 专业子任务的实现与验证 |
+| [Mary](role_cn/mary-proofreader.md) | Proofreader | 玛丽·萨默维尔（Mary Somerville）<br>通过阐释拉普拉斯的著作普及数学天文学，并撰文说明各物理学科之间的联系。 [资料](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | 中英双语校对、术语与引用一致性检查、作者待确认项 |
 | [Niels](role_cn/niels-conceptualizer.md) | Conceptualizer | 尼尔斯·玻尔（Niels Bohr）<br>提出玻尔原子模型，以量子化轨道解释原子结构与光谱。 [资料](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | 澄清问题、概念与候选解释 |
 | [Richard](role_cn/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
 | [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
@@ -33,6 +34,7 @@
 
 - **Elias 与 Marie／Dimitri：**Elias 负责反应化学判断，Marie 负责受派的分析与计算执行，Dimitri 负责系统性资料研究；局部文献由 Elias 直接核对，避免重复工作。
 - **Henriette、Barbara 与 Florence** 共用同一份文档入口。Henriette 管理来源、版本与附件，Barbara 组织稿件论证，Florence 在 dashboard 上跟进进度与决定。
+- **Mary** 校对约定版本的文稿或清样。Barbara 负责论证，Henriette 确认适用版本，Mary 处理语言错误和前后不一致，并标出需要作者判断的问题。
 - **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
 - **Albert 与 Alan：**Albert 在重要节点复盘方法与策略；Alan 在独立上下文中核验指定成果和证据。
 - **Marie、Grace 与 John：**Marie 负责领域方法和应用实现，Grace 负责计算资源、运行环境与系统性能，John 负责底层算法、代码、编译及 Linux 内核机制分析。跨层优化由主 agent 明确负责人，复用基线并验证正确性与实际收益。
@@ -48,8 +50,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               十六个英文 Levin agent 配置（主要版本）
-role_cn/                            十六个中文 Levin agent 配置（本机默认安装）
+role/                               十七个英文 Levin agent 配置（主要版本）
+role_cn/                            十七个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -87,7 +89,7 @@ python3 scripts/install_agents.py --language en
 
 语言选择只影响角色配置；共享的主 agent 调度指令、skill 与原生能力说明目前仍为中文。角色文件中的语言切换导航在安装时会移除，不写入实际提示词。
 
-脚本默认验证并安装 `role_cn/` 下的十六份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的十七份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 

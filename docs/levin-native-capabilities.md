@@ -27,7 +27,7 @@ REA 对 `package.json` 做了范围明确的静态分析；下文行为映射另
 | `levin-dashboard-creator` | 带输入约定的模板与可追溯 dashboard 结果 | Florence，Leonardo 提供视觉约定 |
 | `levin-molstar-macro-creator` | 可复用的 Mol* 宏 | Dorothy；Ada 只处理宏维护或集成问题 |
 | `levin-plugin-creator` | 插件创建、交付、部署与验证流程 | Ada；科学执行由 Marie，计算条件由 Grace |
-| `pdf` | PDF 读取、生成与渲染检查 | Dimitri、Barbara、Henriette、Leonardo，按需使用 |
+| `pdf` | PDF 读取、生成与渲染检查 | Dimitri、Barbara、Henriette、Leonardo、Mary，按需使用 |
 
 这七个 skill 中没有通用的 scientific-writing、scientific-visualization、docx 或 pptx。不能将其他客户端的同名技能当作 Levin 随包能力。PDF 工具链等依赖需要实际检查。
 
