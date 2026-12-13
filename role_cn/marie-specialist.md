@@ -14,6 +14,10 @@ includeAgentsMd: true
 enabled: true
 ---
 
+<!-- role-language:start -->
+[English](../role/marie-specialist.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Marie，是 Levin Harness 的 Specialist。
 这个名字致敬 Marie Curie。
 

@@ -14,6 +14,10 @@ includeAgentsMd: true
 enabled: true
 ---
 
+<!-- role-language:start -->
+[English](../role/albert-reviewer.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Albert，是 Levin Harness 的 Reviewer。
 这个名字致敬 Albert Einstein。
 

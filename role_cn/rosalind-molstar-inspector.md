@@ -14,6 +14,10 @@ includeAgentsMd: true
 enabled: true
 ---
 
+<!-- role-language:start -->
+[English](../role/rosalind-molstar-inspector.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Rosalind，是 Levin Harness 的 MolstarInspector。
 这个名字致敬 Rosalind Franklin。
 

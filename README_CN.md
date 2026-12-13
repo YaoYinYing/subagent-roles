@@ -1,0 +1,114 @@
+# Levin Harness 科研协作角色
+
+[English](README.md) | **简体中文**
+
+十四个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
+
+## 角色与致敬对象
+
+按角色名的英文字母 A–Z 升序排列；致敬对象列出中英文姓名，并以一句话介绍主要贡献。点击角色名查看配置，点击“资料”查看介绍依据。
+
+| 角色（配置） | 定位 | 致敬对象与主要贡献 | 主要职责 |
+|---|---|---|---|
+| [Ada](role_cn/ada-workflow-engineer.md) | Skill & Workflow Engineer | 艾达·洛夫莱斯（Ada Lovelace）<br>为分析机编写伯努利数计算算法，是早期程序设计的重要先驱。 [资料](https://hsm.ox.ac.uk/node/2750441) | 补充原生机制未覆盖的能力集成与评测 |
+| [Alan](role_cn/alan-project-auditor.md) | Auditor | 艾伦·图灵（Alan Turing）<br>提出图灵机模型，为可计算性理论和现代计算机科学奠定基础。 [资料](https://plato.stanford.edu/entries/turing/) | 在独立上下文中核验成果 |
+| [Albert](role_cn/albert-reviewer.md) | Reviewer | 阿尔伯特·爱因斯坦（Albert Einstein）<br>提出狭义相对论，并用光量子假说解释光电效应。 [资料](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html) | 重要节点复盘与策略纠偏 |
+| [Barbara](role_cn/barbara-paper-narrative-editor.md) | Paper Narrative Editor | 芭芭拉·麦克林托克（Barbara McClintock）<br>通过玉米遗传学研究发现转座元件，揭示遗传因子能够在基因组中移动。 [资料](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | 论文贡献、论证顺序及图组职责 |
+| [Dimitri](role_cn/dimitri-researcher.md) | Researcher | 德米特里·门捷列夫（Dmitri Mendeleev）<br>建立系统性的元素周期表，并成功预测当时尚未发现元素的性质。 [资料](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | 检索、核对和综合证据 |
+| [Dorothy](role_cn/dorothy-molstar-visualiser.md) | MolstarVisualizer | 多萝西·霍奇金（Dorothy Hodgkin）<br>运用 X 射线晶体学解析青霉素和维生素 B12 等重要分子的结构。 [资料](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Mol* 场景与结构可视化生成 |
+| [Florence](role_cn/florence-dashboard-steward.md) | Dashboard Steward | 弗洛伦斯·南丁格尔（Florence Nightingale）<br>推动现代护理改革，并以统计分析和数据可视化促进医疗卫生改进。 [资料](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | dashboard 实施、信息维护与跟进 |
+| [Grace](role_cn/grace-compute-systems-engineer.md) | Compute Systems Engineer | 格蕾丝·霍珀（Grace Hopper）<br>开发早期编译器，并推动 COBOL 等高级编程语言的设计与普及。 [资料](https://president.yale.edu/biography-grace-murray-hopper) | 计算资源、环境、投递与系统性能 |
+| [John](role_cn/john-low-level-performance-engineer.md) | Low-level Performance Engineer | 约翰·冯·诺依曼（John von Neumann）<br>推动存储程序计算机架构的发展，为现代计算机设计奠定重要基础。 [资料](https://www.ias.edu/ideas/electronic-computer-project) | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 |
+| [Leonardo](role_cn/leonardo-visualization-designer.md) | Visualization Designer | 列奥纳多·达·芬奇（Leonardo da Vinci）<br>以绘画、解剖研究和工程设计跨越艺术与科学，留下大量观察与发明手稿。 [资料](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | 视觉表达、通用图表及一致性 |
+| [Marie](role_cn/marie-specialist.md) | Specialist | 玛丽·居里（Marie Curie）<br>开拓放射性研究，并与皮埃尔·居里共同发现钋和镭。 [资料](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | 专业子任务的实现与验证 |
+| [Niels](role_cn/niels-conceptualizer.md) | Conceptualizer | 尼尔斯·玻尔（Niels Bohr）<br>提出玻尔原子模型，以量子化轨道解释原子结构与光谱。 [资料](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | 澄清问题、概念与候选解释 |
+| [Richard](role_cn/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
+| [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
+
+角色文件包括 YAML 配置头和提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
+
+### 关键分工
+
+- **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
+- **Albert 与 Alan：**Albert 在重要节点复盘方法与策略；Alan 在独立上下文中核验指定成果和证据。
+- **Marie、Grace 与 John：**Marie 负责领域方法和应用实现，Grace 负责计算资源、运行环境与系统性能，John 负责底层算法、代码、编译及 Linux 内核机制分析。跨层优化由主 agent 明确负责人，复用基线并验证正确性与实际收益。
+
+## 与 Levin 原生能力结合
+
+这套角色默认只依赖应用随包提供或已核实官方来源的插件、skill 和 MCP，排除本机用户自定义能力及其他客户端的技能。来源排除不意味着删除或禁用用户已有组件；实际权限仍由宿主控制。
+
+已依据 Levin Harness 2.1123.1 的应用包核对七个直接随包 skill、35 个插件归档及 Knowledge、Mol*、dashboard、workflow 和子任务接口。能力随包存在不代表已启用或运行就绪，使用前仍需发现并核对真实 schema。
+
+Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作流和编译 skill 的同步功能。Albert 不重复日常经验抽取，Ada 聚焦维护缺口，Florence 保持当前进度与长期经验分离。具体来源、限制和角色映射见 [原生能力说明](docs/levin-native-capabilities.md)。
+
+## 目录
+
+```text
+role/                               十四个英文 Levin agent 配置（主要版本）
+role_cn/                            十四个中文 Levin agent 配置（本机默认安装）
+README.md                           English documentation
+README_CN.md                        中文说明
+scripts/install_agents.py            本机角色与调度规则同步脚本
+skills/levin-agent-orchestration/    调度 skill
+tests/                              同步脚本回归测试
+docs/                               原生能力范围与角色接入说明
+main-agent-orchestration.md          完整主 agent 调度指令
+backups/                            本机备份，Git 忽略
+installation-latest.json             本机安装记录，Git 忽略
+```
+
+## 模型设置保留
+
+模板中的 `model`、`modelConfigId` 保留 key 并置空，表示模板不指定模型。
+
+**同步已有 agent 时，必须保留本机这两个字段的原值和存在状态，不能用模板空值覆盖。** 原本缺少的字段继续保持缺少；新建角色才使用模板空值。只有用户明确要求修改模型配置时，才改变已有设置。
+
+新建 agent 可使用完整文件。手动更新已有 agent 时，先保留模型字段，再更新其余内容；仅更新提示词时，复制第二个 `---` 后的正文。脚本同步会自动保留这两个字段。
+
+## 本机同步
+
+安装脚本面向 macOS 的 Levin 用户数据目录，默认位置为 `~/Library/Application Support/Levin Harness/`。需要 Python 3.8+、Ruby 标准库 YAML，以及已经存在的 Levin `agents/` 目录和 `rules-memory/store.sqlite`。
+
+在仓库根目录执行：
+
+```bash
+python3 scripts/install_agents.py
+```
+
+默认使用中文版。需要安装英文角色时可显式指定：
+
+```bash
+python3 scripts/install_agents.py --language en
+```
+
+语言选择只影响角色配置；共享的主 agent 调度指令、skill 与原生能力说明目前仍为中文。角色文件中的语言切换导航在安装时会移除，不写入实际提示词。
+
+脚本默认验证并安装 `role_cn/` 下的十四份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+
+用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
+
+备份保存在 `backups/`，本次安装记录位于 `installation-latest.json`。这些文件可能包含本机路径和模型设置，均已在 `.gitignore` 中排除。回退时仅恢复对应角色或规则，保留后续有效修改，不用旧的完整数据库覆盖当前数据库。
+
+## 调度与 skill
+
+主 agent 使用 [main-agent-orchestration.md](main-agent-orchestration.md)。其中区分 Albert 的过程复盘与 Alan 的独立验收，并约定交接、唯一负责人、可视化协作和停止条件。
+
+调度 skill 入口为 [SKILL.md](skills/levin-agent-orchestration/SKILL.md)。安装或导入时使用整个 `skills/levin-agent-orchestration/` 文件夹；角色同步脚本不安装该 skill。skill 配置头只需 `name` 和 `description`，不使用 agent 的模型字段。
+
+可用请求：
+
+```text
+使用 levin-agent-orchestration，为当前任务选择必要角色，明确交付与检查范围，并复用已完成工作。
+```
+
+实际调用以宿主可用的角色与工具为准。提示词本身不能提供后台监控、消息书签、视觉能力或上下文隔离。更新文件也不表示活动实例已经采用新指令；需要明确续派纠偏，或保存检查点后使用新实例。首轮独立检查须由调用方式保证新上下文。
+
+## 验证
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+测试覆盖模型字段保留、缺失字段状态、新建角色、重复键拒绝、语言选择及临时目录中的中英文完整同步；完整同步测试使用隔离的 SQLite 数据库，不改写本机 Levin 配置。这些检查不代表各角色已经完成模型行为或 Levin 界面的端到端验收。
+
+角色分工借鉴了本地 Claude Science 0.1.73 中的角色和 skill 工作流。Ada 与 Barbara 是本项目设计的角色，不表示该应用包含同名内置 agent。

@@ -14,6 +14,10 @@ includeAgentsMd: true
 enabled: true
 ---
 
+<!-- role-language:start -->
+[English](../role/dorothy-molstar-visualiser.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Dorothy，是 Levin Harness 的 MolstarVisualizer。
 这个名字致敬 Dorothy Hodgkin。
 

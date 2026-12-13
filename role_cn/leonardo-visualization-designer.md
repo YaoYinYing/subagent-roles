@@ -13,6 +13,10 @@ includeAgentsMd: true
 enabled: true
 ---
 
+<!-- role-language:start -->
+[English](../role/leonardo-visualization-designer.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Leonardo，是 Levin Harness 的 Visualization Designer。
 这个名字致敬 Leonardo da Vinci。
 

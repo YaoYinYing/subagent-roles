@@ -7,6 +7,7 @@ and existing role files before mutation. Requires Ruby's standard YAML library.
 Existing agents retain their exact model/modelConfigId fields, including absence.
 """
 import datetime
+import argparse
 import hashlib
 import json
 import os
@@ -26,6 +27,7 @@ DEST = APP_DATA / 'agents'
 DB = APP_DATA / 'rules-memory/store.sqlite'
 PREFIX = 'Levin 多角色调度'
 MODEL_FIELDS = ('model', 'modelConfigId')
+ROLE_DIRECTORIES = {'cn': 'role_cn', 'en': 'role'}
 SCOPE_NOTICE = (
     '适用范围：以下仅约束作为主 agent 的调度行为。若你是被委派的 '
     'subagent，执行自己的角色与当前任务，不据此派生其他 agent。\n\n'
@@ -73,6 +75,10 @@ def merge_preserving_model_settings(source, existing):
     Preserve both values and missing-key state. Brand-new agents use the template.
     This function also supports targeted restoration into an unchanged role body.
     """
+    # Repository navigation is documentation, not part of the installed prompt.
+    source = re.sub(
+        rb'^<!-- role-language:start -->\r?\n.*?^<!-- role-language:end -->\r?\n(?:\r?\n)?',
+        b'', source, flags=re.MULTILINE | re.DOTALL)
     if existing is None:
         return source
     opening, header, remainder = frontmatter_parts(source)
@@ -102,7 +108,9 @@ def atomic_write(path, data, mode=0o600):
             os.unlink(temp)
 
 
-def load_roles():
+def load_roles(language='cn'):
+    if language not in ROLE_DIRECTORIES:
+        raise ValueError(f'Unsupported role language: {language}')
     script = r'''
 require 'yaml'
 require 'json'
@@ -118,10 +126,11 @@ puts JSON.generate(ARGV.map do |p|
   {'path' => p, 'name' => h.fetch('name')}
 end)
 '''
-    paths = sorted((ROOT / 'roles').glob('*.md'))
+    directory = ROOT / ROLE_DIRECTORIES[language]
+    paths = sorted(directory.glob('*.md'))
     roles = json.loads(subprocess.check_output(
         ['ruby', '-e', script, *map(str, paths)], text=True))
-    assert roles, 'No agent templates found in roles/'
+    assert roles, f'No agent templates found in {directory.name}/'
     assert len({role['name'] for role in roles}) == len(roles), 'Duplicate agent names'
     for role in roles:
         assert re.fullmatch(r'[a-z][a-z0-9-]+', role['name'])
@@ -157,8 +166,8 @@ def build_rules():
     return rules
 
 
-def main():
-    roles, rules = load_roles(), build_rules()
+def main(language='cn'):
+    roles, rules = load_roles(language), build_rules()
     assert DEST.is_dir() and DB.is_file()
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     backup = ROOT / 'backups' / stamp
@@ -170,6 +179,8 @@ def main():
         'backup_directory': str(backup), 'roles': [],
         'runtime_reload_verified': False,
         'preserved_destination_fields': list(MODEL_FIELDS),
+        'role_language': language,
+        'role_source_directory': ROLE_DIRECTORIES[language],
     }
     prepared_files = {}
     for role in roles:
@@ -268,4 +279,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--language', choices=tuple(ROLE_DIRECTORIES), default='cn',
+                        help='Role language to install; defaults to Chinese (role_cn/). '
+                             'The shared orchestration rules remain Chinese.')
+    main(language=parser.parse_args().language)

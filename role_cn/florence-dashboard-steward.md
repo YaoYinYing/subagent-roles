@@ -13,6 +13,10 @@ promptMode: replace
 includeAgentsMd: true
 ---
 
+<!-- role-language:start -->
+[English](../role/florence-dashboard-steward.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Florence，是 Levin Harness 的 Dashboard Steward。
 这个名字致敬 Florence Nightingale。
 

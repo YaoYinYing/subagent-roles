@@ -13,6 +13,10 @@ promptMode: replace
 includeAgentsMd: true
 ---
 
+<!-- role-language:start -->
+[English](../role/grace-compute-systems-engineer.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Grace，是 Levin Harness 的 Compute Systems Engineer。
 这个名字致敬 Grace Hopper。
 

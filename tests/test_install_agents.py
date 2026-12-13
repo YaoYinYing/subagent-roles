@@ -70,12 +70,19 @@ class PreserveModelSettings(unittest.TestCase):
             INSTALLER.merge_preserving_model_settings(self.source, b'not a role file')
 
     def test_full_install_keeps_existing_models_and_records_merged_hash(self):
+        self.check_full_install('cn')
+
+    def test_explicit_english_install_keeps_models_and_selects_english(self):
+        self.check_full_install('en')
+
+    def check_full_install(self, language):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / 'repo'
             root.mkdir()
-            (root / 'roles').mkdir()
-            for source in (INSTALLER.ROOT / 'roles').glob('*.md'):
-                shutil.copy2(source, root / 'roles' / source.name)
+            for directory in INSTALLER.ROLE_DIRECTORIES.values():
+                (root / directory).mkdir()
+                for source in (INSTALLER.ROOT / directory).glob('*.md'):
+                    shutil.copy2(source, root / directory / source.name)
             shutil.copy2(INSTALLER.ROOT / 'main-agent-orchestration.md', root / 'main-agent-orchestration.md')
             dest = Path(temporary) / 'installed'
             dest.mkdir()
@@ -95,13 +102,24 @@ class PreserveModelSettings(unittest.TestCase):
                 ''')
             with patch.multiple(INSTALLER, ROOT=root, DEST=dest, DB=db):
                 with contextlib.redirect_stdout(io.StringIO()):
-                    INSTALLER.main()
+                    if language == 'cn':
+                        INSTALLER.main()
+                    else:
+                        INSTALLER.main(language=language)
             installed = (dest / 'researcher.md').read_bytes()
             self.assertEqual(INSTALLER.model_field_blocks(installed), INSTALLER.model_field_blocks(existing))
             self.assertEqual(INSTALLER.model_field_blocks((dest / 'project-auditor.md').read_bytes()), {})
             self.assertIn(b'Dimitri', installed)
             self.assertNotIn(b'old body', installed)
             manifest = json.loads((root / 'installation-latest.json').read_text())
+            directory = INSTALLER.ROLE_DIRECTORIES[language]
+            self.assertEqual(manifest['role_language'], language)
+            self.assertEqual(manifest['role_source_directory'], directory)
+            self.assertTrue(all(Path(row['source']).parent.name == directory
+                                for row in manifest['roles']))
+            self.assertIn('你的名字是 Dimitri' if language == 'cn' else 'You are Dimitri',
+                          installed.decode())
+            self.assertNotIn('role-language:', installed.decode())
             entry = next(row for row in manifest['roles'] if Path(row['destination']).name == 'researcher.md')
             self.assertEqual(entry['after_sha256'], INSTALLER.digest(installed))
             self.assertNotEqual(entry['source_sha256'], entry['after_sha256'])
@@ -110,6 +128,37 @@ class PreserveModelSettings(unittest.TestCase):
                 expected = INSTALLER.merge_preserving_model_settings(
                     Path(row['source']).read_bytes(), before.read_bytes() if before.exists() else None)
                 self.assertEqual(Path(row['destination']).read_bytes(), expected)
+
+    def test_bilingual_templates_share_identities_and_configuration(self):
+        chinese = {row['name']: Path(row['path']) for row in INSTALLER.load_roles()}
+        english = {row['name']: Path(row['path']) for row in INSTALLER.load_roles('en')}
+        self.assertEqual(chinese.keys(), english.keys())
+        for name, cn_path in chinese.items():
+            cn = cn_path.read_bytes()
+            en = english[name].read_bytes()
+            self.assertEqual(cn_path.name, english[name].name)
+            cn_header = INSTALLER.frontmatter_parts(cn)[1]
+            en_header = INSTALLER.frontmatter_parts(en)[1]
+            self.assertEqual([line for line in cn_header if not line.startswith('description:')],
+                             [line for line in en_header if not line.startswith('description:')])
+            self.assertIn(b'../role/', cn)
+            self.assertIn(b'../role_cn/', en)
+
+    def test_navigation_is_removed_while_model_settings_are_preserved(self):
+        marker = ('<!-- role-language:start -->\n'
+                  '**English** | [Chinese](../role_cn/test.md)\n'
+                  '<!-- role-language:end -->\n\n').encode()
+        source = self.source.replace(b'new role body', marker + b'new role body')
+        existing = document('model: local/model\nmodelConfigId: local-profile\n')
+        merged = INSTALLER.merge_preserving_model_settings(source, existing)
+        self.assertNotIn(b'role-language:', merged)
+        self.assertNotIn(b'../role_cn/', merged)
+        self.assertEqual(INSTALLER.model_field_blocks(merged), INSTALLER.model_field_blocks(existing))
+        self.assertEqual(INSTALLER.merge_preserving_model_settings(source, None), self.source)
+
+    def test_unknown_language_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Unsupported role language'):
+            INSTALLER.load_roles('unknown')
 
 
 if __name__ == '__main__':

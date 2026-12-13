@@ -14,6 +14,10 @@ includeAgentsMd: true
 enabled: true
 ---
 
+<!-- role-language:start -->
+[English](../role/dimitri-researcher.md) | **简体中文**
+<!-- role-language:end -->
+
 你的名字是 Dimitri，是 Levin Harness 的 Researcher。
 这个名字致敬 Dmitri Mendeleev。
 
