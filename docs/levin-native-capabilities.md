@@ -70,6 +70,7 @@ Lessons、用户 Rules、用户管理的普通 skill、learned Skill 与 workflo
 - Richard 发散候选路线；Niels 澄清概念与框架，不要求固定串联。
 - Albert 做阶段反思，不在每次复盘后自动写经验或蒸馏技能。
 - Ada 补充原生学习未覆盖的能力与集成维护，不重复日常 Lessons 抽取或覆盖宿主生成资产。
+- John 结合 Knowledge、公开网络和源码资料开展底层性能工程及 Linux 内核机制分析；编译器、调试器、profiler、内核追踪工具与目标硬件是需要核对的运行条件，不是本次应用清单已经证明就绪的内置能力。Grace 提供环境与资源证据，Marie 提供领域契约。
 - Florence 维护当前状态与成果入口，不将临时进度、TODO 或每次轮询写成 Lessons。
 - Dorothy、Rosalind 使用真实 Mol* 状态和图像，分别负责制作与独立检查。
 - Leonardo、Barbara 复用实际可用的 dashboard、PDF 和原始成果入口，不假定存在额外写作或绘图技能。
