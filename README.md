@@ -2,6 +2,43 @@
 
 十四个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
 
+## 角色与致敬对象
+
+角色以人物名命名，致敬对象在表中列出全名。点击角色名可查看完整的 Levin 配置与提示词。
+
+| 角色（配置） | 定位 | 致敬对象 | 主要职责 |
+|---|---|---|---|
+| [Dimitri](roles/dimitri-researcher.md) | Researcher | Dmitri Mendeleev | 检索、核对和综合证据 |
+| [Marie](roles/marie-specialist.md) | Specialist | Marie Curie | 专业子任务的实现与验证 |
+| [Albert](roles/albert-reviewer.md) | Reviewer | Albert Einstein | 重要节点复盘与策略纠偏 |
+| [Alan](roles/alan-project-auditor.md) | Auditor | Alan Turing | 在独立上下文中核验成果 |
+| [Niels](roles/niels-conceptualizer.md) | Conceptualizer | Niels Bohr | 澄清问题、概念与候选解释 |
+| [Richard](roles/richard-brainstormer.md) | Brainstormer | Richard Feynman | 发散新想法、替代路线及最小探索 |
+| [Grace](roles/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper | 计算资源、环境、投递与系统性能 |
+| [John](roles/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 |
+| [Leonardo](roles/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci | 视觉表达、通用图表及一致性 |
+| [Dorothy](roles/dorothy-molstar-visualiser.md) | MolstarVisualizer | Dorothy Hodgkin | Mol* 场景与结构可视化生成 |
+| [Rosalind](roles/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin | 结构对应与实际视觉表达检查 |
+| [Florence](roles/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale | dashboard 实施、信息维护与跟进 |
+| [Ada](roles/ada-workflow-engineer.md) | Skill & Workflow Engineer | Ada Lovelace | 补充原生机制未覆盖的能力集成与评测 |
+| [Barbara](roles/barbara-paper-narrative-editor.md) | Paper Narrative Editor | Barbara McClintock | 论文贡献、论证顺序及图组职责 |
+
+角色文件包括 YAML 配置头和提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
+
+### 关键分工
+
+- **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
+- **Albert 与 Alan：**Albert 在重要节点复盘方法与策略；Alan 在独立上下文中核验指定成果和证据。
+- **Marie、Grace 与 John：**Marie 负责领域方法和应用实现，Grace 负责计算资源、运行环境与系统性能，John 负责底层算法、代码、编译及 Linux 内核机制分析。跨层优化由主 agent 明确负责人，复用基线并验证正确性与实际收益。
+
+## 与 Levin 原生能力结合
+
+这套角色默认只依赖应用随包提供或已核实官方来源的插件、skill 和 MCP，排除本机用户自定义能力及其他客户端的技能。来源排除不意味着删除或禁用用户已有组件；实际权限仍由宿主控制。
+
+已依据 Levin Harness 2.1123.1 的应用包核对七个直接随包 skill、35 个插件归档及 Knowledge、Mol*、dashboard、workflow 和子任务接口。能力随包存在不代表已启用或运行就绪，使用前仍需发现并核对真实 schema。
+
+Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作流和编译 skill 的同步功能。Albert 不重复日常经验抽取，Ada 聚焦维护缺口，Florence 保持当前进度与长期经验分离。具体来源、限制和角色映射见 [原生能力说明](docs/levin-native-capabilities.md)。
+
 ## 目录
 
 ```text
@@ -14,37 +51,6 @@ main-agent-orchestration.md          完整主 agent 调度指令
 backups/                            本机备份，Git 忽略
 installation-latest.json             本机安装记录，Git 忽略
 ```
-
-## 角色
-
-| 名字 | 角色 | 职责 | 配置 |
-|---|---|---|---|
-| Dimitri | Researcher | 检索、核对和综合证据 | [角色文件](roles/dimitri-researcher.md) |
-| Marie | Specialist | 专业子任务的实现与验证 | [角色文件](roles/marie-specialist.md) |
-| Albert | Reviewer | 重要节点复盘与策略纠偏 | [角色文件](roles/albert-reviewer.md) |
-| Alan | Auditor | 在独立上下文中核验成果 | [角色文件](roles/alan-project-auditor.md) |
-| Niels | Conceptualizer | 澄清问题、概念与候选解释 | [角色文件](roles/niels-conceptualizer.md) |
-| Richard | Brainstormer | 发散新想法、替代路线及最小探索 | [角色文件](roles/richard-brainstormer.md) |
-| Grace | Compute Systems Engineer | 计算资源、环境、投递与系统性能 | [角色文件](roles/grace-compute-systems-engineer.md) |
-| John | Low-level Performance Engineer | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 | [角色文件](roles/john-low-level-performance-engineer.md) |
-| Leonardo | Visualization Designer | 视觉表达、通用图表及一致性 | [角色文件](roles/leonardo-visualization-designer.md) |
-| Dorothy | MolstarVisualizer | Mol* 场景与结构可视化生成 | [角色文件](roles/dorothy-molstar-visualiser.md) |
-| Rosalind | MolstarInspector | 结构对应与实际视觉表达检查 | [角色文件](roles/rosalind-molstar-inspector.md) |
-| Florence | Dashboard Steward | dashboard 实施、信息维护与跟进 | [角色文件](roles/florence-dashboard-steward.md) |
-| Ada | Skill & Workflow Engineer | 补充原生机制未覆盖的能力集成与评测 | [角色文件](roles/ada-workflow-engineer.md) |
-| Barbara | Paper Narrative Editor | 论文贡献、论证顺序及图组职责 | [角色文件](roles/barbara-paper-narrative-editor.md) |
-
-角色文件包括 YAML 配置头和完整提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
-
-John 致敬 John von Neumann，结合技术资料与测量指导或实现底层优化，具备 Linux 内核开发与性能分析背景；与 Grace 的资源／系统性能、Marie 的领域实现分工。优化目标包括算法结构、数据布局、并行、设备计算内核及用户态／内核态交互，交付须保留正确性、数值误差及实际收益的验证范围。
-
-## 与 Levin 原生能力结合
-
-这套角色默认只依赖应用随包提供或已核实官方来源的插件、skill 和 MCP，排除本机用户自定义能力及其他客户端的技能。来源排除不意味着删除或禁用用户已有组件；实际权限仍由宿主控制。
-
-已依据 Levin Harness 2.1123.1 的应用包核对七个直接随包 skill、35 个插件归档及 Knowledge、Mol*、dashboard、workflow 和子任务接口。能力随包存在不代表已启用或运行就绪，使用前仍需发现并核对真实 schema。
-
-Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作流和编译 skill 的同步功能。Albert 不重复日常经验抽取，Ada 聚焦维护缺口，Florence 保持当前进度与长期经验分离。具体来源、限制和角色映射见 [原生能力说明](docs/levin-native-capabilities.md)。
 
 ## 模型设置保留
 
