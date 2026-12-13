@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Fifteen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
+Sixteen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
 
 ## Roles and honorees
 
@@ -19,6 +19,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Elias](role/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | Elias James Corey<br>Developed the theory and methodology of organic synthesis, advancing systematic design of complex molecules. [Source](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | Assess organic mechanisms, selectivity, conditions, retrosynthesis, and failed reactions. |
 | [Florence](role/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale<br>Advanced nursing reform and used statistics and data visualization to improve healthcare. [Source](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | Implement dashboards, maintain information, and track work. |
 | [Grace](role/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper<br>Developed early compilers and helped design and popularize high-level languages including COBOL. [Source](https://president.yale.edu/biography-grace-murray-hopper) | Investigate compute resources, environments, submission, and system performance. |
+| [Henriette](role/henriette-document-manager.md) | Document Manager | Henriette Avram<br>Led the development of Machine-Readable Cataloging (MARC), enabling libraries to exchange bibliographic records electronically. [Source](https://www.loc.gov/loc/lcib/0605/avram.html) | Identify authoritative versions, maintain document links and provenance, and prepare archives and handoffs. |
 | [John](role/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann<br>Advanced stored-program computer architecture, helping establish the basis of modern computer design. [Source](https://www.ias.edu/ideas/electronic-computer-project) | Optimize algorithms, C/C++, CUDA, Fortran, assembly, and Linux kernel interactions. |
 | [Leonardo](role/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci<br>Connected art and science through painting, anatomy, and engineering, leaving extensive observational and invention notebooks. [Source](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | Design coherent visuals, general charts, and cross-artifact consistency. |
 | [Marie](role/marie-specialist.md) | Specialist | Marie Curie<br>Pioneered radioactivity research and jointly discovered polonium and radium with Pierre Curie. [Source](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | Implement and validate bounded specialist tasks. |
@@ -31,6 +32,7 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 ### Key boundaries
 
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
+- **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
 - **Niels and Richard:** Niels clarifies questions, concepts, and explanatory frameworks; Richard generates new ideas and alternative routes. Use either as needed.
 - **Albert and Alan:** Albert reflects on methods and strategy at milestones; Alan independently checks specified artifacts and evidence.
 - **Marie, Grace, and John:** Marie owns domain methods and application implementation, Grace owns resources, environments, and system performance, and John owns low-level algorithms, code, compilation, and Linux kernel mechanism analysis. The main agent assigns ownership, reuses baselines, and requires correctness and actual performance evidence.
@@ -48,8 +50,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               15 English role configurations (primary)
-role_cn/                            15 Chinese configurations (local default)
+role/                               16 English role configurations (primary)
+role_cn/                            16 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -85,7 +87,7 @@ python3 scripts/install_agents.py --language en
 
 Language selection affects role configurations only. The shared orchestration instructions, skill, and capability notes remain Chinese. Repository language-switch navigation is removed when installing prompts.
 
-The script validates the fifteen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates the sixteen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 

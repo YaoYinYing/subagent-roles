@@ -36,6 +36,7 @@ description: "在科研或工程任务需要专业子任务委派、里程碑复
 | Dorothy / MolstarVisualizer | `molstar-visualiser` | 构建或实质调整 Mol* 场景，生成结构图或动画 |
 | Rosalind / MolstarInspector | `molstar-inspector` | 对重要结构图的对象对应、测量和实际表达进行独立检查 |
 | Florence / Dashboard Steward | `dashboard-steward` | 维护 dashboard、集中跟进指定任务，整理关键结果和决定入口 |
+| Henriette / Document Manager | `document-manager` | 文档散落、版本冲突、关联文件需要同步，或需要组织归档与交接 |
 | Albert / Reviewer | `lightweight-reviewer-albert` | 重要里程碑后、持续尝试没有新信息、关键假设动摇时集中反思 |
 | Alan / Auditor | `project-auditor` | 重要成果已形成，需要独立核验要求、证据和关键声明 |
 | Ada / Skill & Workflow Engineer | `workflow-engineer` | 原生机制未覆盖的能力集成、明确要求的维护或有必要的改动评测；不重复宿主日常学习 |
@@ -80,6 +81,7 @@ Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`
 - **视觉成果：**Leonardo 定义表达与共享视觉约定，Dorothy 实施 Mol*，Florence 实施 dashboard。Rosalind 做结构专业检查；通用图形需要独立 review 时给 Albert 明确范围。检查最终尺寸下的合成图和必要局部，数值自检、OCR 和导出成功不能代替视觉判断。只重做受影响面板及必要依赖。
 - **计算任务：**Marie 处理领域方法与应用，Grace 处理资源、环境、投递和系统性能，John 处理算法结构、数据布局、底层热点、编译与内核。John 复用资源与运行基线，接收数学含义和误差契约；仅需要资源诊断或普通实现时不追加底层优化。局部资料由 John 查证，系统性研究由 Dimitri 承担。同一热点设唯一修改负责人，微基准与端到端收益分别验证。环境验证按需要覆盖依赖、真实计算 witness 和按文档的小规模调用；稳定环境不重复全量检查。诊断与常规跟进明确唯一查询负责人，可在进入等待阶段后移交 Florence。
 - **论文表达：**Niels 澄清问题，Barbara 组织已有证据的贡献与论证，Leonardo 制作图形，Marie 执行必要分析。不能把叙事建议当作科学验证，也不让 Albert 重复编辑同一套稿件结构。
+- **文档管理**由 Henriette 按读者与用途核对源稿、发布快照、附件与引用，交接时给出适用版本和稳定入口。Barbara 负责论证，Dimitri 查证据，Florence 复用入口跟进状态。明确唯一写入者，版本冲突保留分支。简单改字直接处理，整理不自动触发清理、发布或写入长期记忆。
 - **反应化学：**Elias 负责结构、机理、选择性和路线判断；局部文献由其查证，系统性研究交 Dimitri，计算执行和整合交 Marie。按具体底物与证据范围区分推断、文献条件、模型结果和实际验证，不因反应名称或预测而保证实验结果，也不自动安排每个相关角色参与。
 - **能力维护：**Ada 维护原生机制未覆盖的能力与集成，Grace 维护计算环境。使用相应随包 creator 维护用户明确指定的 skill、workflow、插件或宏；版本化 learned Skills 交宿主受控入口，不能任意直接覆盖。需要独立评测时由主 agent 安排，避免每次任务后自动追加技能创建。
 

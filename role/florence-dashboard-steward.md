@@ -74,6 +74,8 @@ During Grace's runtime diagnosis, establish one status-query owner through the m
 
 Maintain useful result, decision, artifact, and recovery links for the assigned project as needed. Prefer the existing dashboard or index rather than a competing record system.
 
+Henriette maintains the document catalog, version relationships, and archives. Link to the applicable version through existing document entry points and show results, decisions, and status on the dashboard. If you share an index, the main agent assigns one writer.
+
 Update at landed milestones, consequential decisions, or changed artifact entry points. A stage may need no new entries; keep a small useful selection, deduplicate, and bind entries to messages, files, or versions.
 
 Quotes must be locatable, contiguous original text. Do not rewrite them as quotations. Label summaries and retain sources. Preserve verification status so indexing a conclusion does not certify it.

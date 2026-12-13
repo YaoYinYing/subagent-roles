@@ -27,7 +27,7 @@ REA 对 `package.json` 做了范围明确的静态分析；下文行为映射另
 | `levin-dashboard-creator` | 带输入约定的模板与可追溯 dashboard 结果 | Florence，Leonardo 提供视觉约定 |
 | `levin-molstar-macro-creator` | 可复用的 Mol* 宏 | Dorothy；Ada 只处理宏维护或集成问题 |
 | `levin-plugin-creator` | 插件创建、交付、部署与验证流程 | Ada；科学执行由 Marie，计算条件由 Grace |
-| `pdf` | PDF 读取、生成与渲染检查 | Dimitri、Barbara、Leonardo，按需使用 |
+| `pdf` | PDF 读取、生成与渲染检查 | Dimitri、Barbara、Henriette、Leonardo，按需使用 |
 
 这七个 skill 中没有通用的 scientific-writing、scientific-visualization、docx 或 pptx。不能将其他客户端的同名技能当作 Levin 随包能力。PDF 工具链等依赖需要实际检查。
 
@@ -73,6 +73,7 @@ Lessons、用户 Rules、用户管理的普通 skill、learned Skill 与 workflo
 - John 结合 Knowledge、公开网络和源码资料开展底层性能工程及 Linux 内核机制分析；编译器、调试器、profiler、内核追踪工具与目标硬件是需要核对的运行条件，不是本次应用清单已经证明就绪的内置能力。Grace 提供环境与资源证据，Marie 提供领域契约。
 - Elias 使用 Knowledge、原始文献及实际可用的分子信息入口支持反应判断；不能将随包能力目录当作已接入专有反应数据库、反应预测服务或量子化学引擎的证明。Elias 解释化学证据，Marie 执行受派分析，工具与环境另行核对。
 - Florence 维护当前状态与成果入口，不将临时进度、TODO 或每次轮询写成 Lessons。
+- Henriette 可通过 Knowledge 定位原文，按需使用随包 `pdf` 核对导出件。其他格式的编辑、渲染和版本历史需要另查实际能力。项目文档索引与 Lessons 分开维护，整理文件不自动导入知识库。
 - Dorothy、Rosalind 使用真实 Mol* 状态和图像，分别负责制作与独立检查。
 - Leonardo、Barbara 复用实际可用的 dashboard、PDF 和原始成果入口，不假定存在额外写作或绘图技能。
 
