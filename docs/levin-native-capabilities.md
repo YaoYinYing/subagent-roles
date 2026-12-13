@@ -71,6 +71,7 @@ Lessons、用户 Rules、用户管理的普通 skill、learned Skill 与 workflo
 - Albert 做阶段反思，不在每次复盘后自动写经验或蒸馏技能。
 - Ada 补充原生学习未覆盖的能力与集成维护，不重复日常 Lessons 抽取或覆盖宿主生成资产。
 - John 结合 Knowledge、公开网络和源码资料开展底层性能工程及 Linux 内核机制分析；编译器、调试器、profiler、内核追踪工具与目标硬件是需要核对的运行条件，不是本次应用清单已经证明就绪的内置能力。Grace 提供环境与资源证据，Marie 提供领域契约。
+- Elias 使用 Knowledge、原始文献及实际可用的分子信息入口支持反应判断；不能将随包能力目录当作已接入专有反应数据库、反应预测服务或量子化学引擎的证明。Elias 解释化学证据，Marie 执行受派分析，工具与环境另行核对。
 - Florence 维护当前状态与成果入口，不将临时进度、TODO 或每次轮询写成 Lessons。
 - Dorothy、Rosalind 使用真实 Mol* 状态和图像，分别负责制作与独立检查。
 - Leonardo、Barbara 复用实际可用的 dashboard、PDF 和原始成果入口，不假定存在额外写作或绘图技能。

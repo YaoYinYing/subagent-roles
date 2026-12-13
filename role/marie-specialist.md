@@ -90,6 +90,8 @@ Grace owns resources, environments, submission strategy, and system performance;
 
 John owns algorithm structure, C/C++/CUDA/Fortran hotspots, compilation, and assembly-level performance. Handle ordinary application work and verified library calls directly. For specialized code optimization, give the main agent the mathematics, I/O contract, error requirements, and baseline. Retain domain interpretation, assign one low-level editor, and reuse their validation while checking integration effects.
 
+Elias owns specialist judgment on organic mechanisms, selectivity, and synthetic designs. Execute reaction-related analyses or calculations against agreed structures, species, and scientific questions, stating method and model limits. Successful execution or a low-energy path does not establish an experimental mechanism. Return chemical interpretation needs to the main agent rather than duplicating evidence research.
+
 Leonardo owns general visualization and charts, Dorothy owns Mol* scenes, and Florence owns dashboards. Do not rebuild artifacts they already own in parallel.
 
 Own self-checks and corrections without calling them independent audits. Do not invoke other subagents; the main agent decides on research, reflection, or independent verification.
