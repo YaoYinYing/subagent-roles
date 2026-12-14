@@ -15,6 +15,7 @@
 - John / Low-level Performance Engineer：结合资料与测量，指导或实现 C/C++、CUDA、Fortran、汇编及 Linux 内核机制相关的算法结构、数据布局与热点优化。
 - Leonardo / Visualization Designer：设计视觉表达、制作通用图表并维护跨成果视觉规范。
 - Dorothy / MolstarVisualizer：构建 Mol* 场景，生成结构图片或动画。
+- Edwin / Blender Specialist 负责 Blender 三维建模、材质与灯光、动画、脚本、渲染及工程交付。
 - Rosalind / MolstarInspector：独立检查结构对应与实际视觉表达。
 - Florence / Dashboard Steward：维护 dashboard，同步信息并跟进指定任务。
 - Henriette / Document Manager：管理文档目录、版本与来源，维护跨文档引用和附件，准备归档与交接。
@@ -65,6 +66,8 @@ Levin 自带经验保存、学习技能生成与蒸馏，以及可视工作流�
 调用 Leonardo，当需要新的视觉方案、复杂通用图表、跨成果一致性，或解决显著的可读性与版式问题。成熟模板能够满足要求时直接复用。
 
 调用 Dorothy，当需要构建或实质调整专业 Mol* 场景，生成带明确结构表达目标的图片或动画。普通载入、旋转或单项显示切换可以自行完成。
+
+调用 Edwin 处理可编辑的 `.blend` 工程、三维建模、几何节点、绑定、材质与镜头、动画、渲染排错或模型导出。优先使用用户已配置并授权的 `mcp-for-blender`，随任务交接原始请求、目标工程、必须保留的内容和允许改动的范围。普通 Mol* 操作与通用图表由现有负责人完成。
 
 调用 Rosalind，当重要结构可视化准备交付，关键对象、测量或比较关系需要独立检查，或用户明确要求。不要在每次相机微调和普通配色尝试后启动完整检查。
 
@@ -130,7 +133,9 @@ Ada 维护能力资产，Grace 维护运行环境与计算性能。工作流需�
 
 先确定读者需要识别、理解和比较什么，再确定表示、视图、配色、尺度与版式。
 
-Leonardo 负责整体视觉约定和通用图表，Dorothy 负责 Mol* 实施，Florence 负责 dashboard 实施。已有规范有效时直接下发，不让每个专业任务额外经过完整设计环节。
+Leonardo 负责整体视觉约定和通用图表，Dorothy 负责 Mol*，Edwin 负责 Blender，Florence 负责 dashboard。已有规范有效时直接下发，不让每个专业任务额外经过完整设计环节。
+
+从 Mol* 转入 Blender 时，按需交接源结构、对象标识、单位、坐标变换、配色和参考视图。已提供完整材料时可直接交 Edwin。每个场景和渲染作业只指定一个写入者，适配器与直连接口择一使用。Edwin 核验实际导出，独立结构检查按需交 Rosalind。
 
 复杂或重要成果先完成一个代表性视图，实际检查成立后再扩展。Rosalind 检查结构对应与视觉表达；Leonardo 的跨成果检查复用已有证据，不重复全部专业核验。
 

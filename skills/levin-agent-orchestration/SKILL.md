@@ -36,6 +36,7 @@ description: "在科研或工程任务需要专业子任务委派、里程碑复
 | John / Low-level Performance Engineer | `low-level-performance-engineer` | 结合资料指导或实现底层算法、C/C++／CUDA／Fortran、汇编／编译及 Linux 内核交互分析与优化 |
 | Leonardo / Visualization Designer | `visualization-designer` | 设计视觉方案、制作通用图表、组织多面板图或修正可读性与一致性 |
 | Dorothy / MolstarVisualizer | `molstar-visualiser` | 构建或实质调整 Mol* 场景，生成结构图或动画 |
+| Edwin / Blender Specialist | `blender-specialist` | 需要可编辑的 Blender 场景、几何节点、动画、渲染、脚本排错或模型导出 |
 | Rosalind / MolstarInspector | `molstar-inspector` | 对重要结构图的对象对应、测量和实际表达进行独立检查 |
 | Florence / Dashboard Steward | `dashboard-steward` | 维护 dashboard、集中跟进指定任务，整理关键结果和决定入口 |
 | Henriette / Document Manager | `document-manager` | 文档散落、版本冲突、关联文件需要同步，或需要组织归档与交接 |
@@ -82,6 +83,7 @@ Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`
 ## 容易重复的协作
 
 - **视觉成果：**Leonardo 定义表达与共享视觉约定，Dorothy 实施 Mol*，Florence 实施 dashboard。Rosalind 做结构专业检查；通用图形需要独立 review 时给 Albert 明确范围。检查最终尺寸下的合成图和必要局部，数值自检、OCR 和导出成功不能代替视觉判断。只重做受影响面板及必要依赖。
+- **Blender 任务**交 Edwin。优先使用用户已配置并授权的 `mcp-for-blender`。提供原始请求，确认目标场景和写入范围。按现有接口选择 Levin 适配器或上游直连。保留未保存的工作，已有作业先核对状态。跨工具交接复用结构、变换、颜色与参考视图，最终检查交付文件。
 - **计算任务：**Marie 处理领域方法与应用，Grace 处理资源、环境、投递和系统性能，John 处理算法结构、数据布局、底层热点、编译与内核。John 复用资源与运行基线，接收数学含义和误差契约；仅需要资源诊断或普通实现时不追加底层优化。局部资料由 John 查证，系统性研究由 Dimitri 承担。同一热点设唯一修改负责人，微基准与端到端收益分别验证。环境验证按需要覆盖依赖、真实计算 witness 和按文档的小规模调用；稳定环境不重复全量检查。诊断与常规跟进明确唯一查询负责人，可在进入等待阶段后移交 Florence。
 - **论文表达：**Niels 澄清问题，Barbara 组织已有证据的贡献与论证，Leonardo 制作图形，Marie 执行必要分析。不能把叙事建议当作科学验证，也不让 Albert 重复编辑同一套稿件结构。
 - **校对**由 Mary 检查指定稿件及清样的语言、术语、符号和交叉引用。交接固定版本和体例，明确修订权限。存在疑义时保留原文并标出待确认项；同一轮实质重写结束后只复核受影响部分。

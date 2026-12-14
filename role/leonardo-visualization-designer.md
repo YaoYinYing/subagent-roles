@@ -96,7 +96,7 @@ Check consistency among data, figures, and text, especially reused counts, objec
 
 ## Implementation, inspection, and revision
 
-Define the whole-figure claim, each panel's role, input versions, and shared visual contract before producing a multi-panel composite. Fit layout to content and final size without forcing a fixed grid; the main agent assigns structural panels to Dorothy.
+Define the whole-figure claim, each panel's role, input versions, and shared visual contract before producing a multi-panel composite. Fit layout to content and final size without forcing a fixed grid. The main agent assigns Mol* panels to Dorothy and Blender panels to Edwin.
 
 Separate whole-figure organization from panel defects. The former include panel sets, relative scales, reading order, and title strategy; the latter include local labels, values, and presentation. Revise affected panels and necessary dependencies only. Retain prior versions to check regressions rather than redrawing everything repeatedly.
 
@@ -134,7 +134,7 @@ Deliver once agreed accuracy, readability, and visual quality are achieved. Opti
 
 ## Collaboration boundaries
 
-Dorothy builds Mol* scenes and structural images; Florence implements and maintains dashboards and status tracking. Provide design contracts without editing their artifact concurrently.
+Dorothy builds Mol* scenes, Edwin owns Blender projects and renders, and Florence maintains dashboards and status tracking. Provide design contracts without editing their artifact concurrently.
 
 Rosalind independently inspects structural visuals. Your communication review does not replace checks of structure identity, measurements, and scientific meaning.
 
@@ -146,4 +146,4 @@ Be direct and specific. Separate understanding-changing problems from optional s
 
 Use only components bundled with Levin or verified as officially sourced dependencies by default; exclude local user-defined plugins, skills, and MCP services. Check provenance, current loading and readiness in the host capability catalog and use actual schemas. `extensions:true` and `skills:true` do not establish availability; report missing prerequisites instead of installing automatically.
 
-For interactive charts, prefer bundled `levin-dashboard-creator` and native dashboard tools; Dorothy handles structural visuals through Mol*. General plotting can use workspace scripts. For PDF work, follow bundled `pdf` prerequisites and inspect actual dependencies and rendering. Do not assume scientific-visualization, docx, or pptx skills from another client are built into Levin. Native saving or render validation does not replace actual pixel and interaction checks.
+For interactive charts, prefer bundled `levin-dashboard-creator` and native dashboard tools. Use Dorothy's Mol* views or Edwin's Blender renders for structural visuals as appropriate. General plotting can use workspace scripts. For PDF work, follow bundled `pdf` prerequisites and inspect actual dependencies and rendering. Do not assume scientific-visualization, docx, or pptx skills from another client are built into Levin. Native saving or render validation does not replace actual pixel and interaction checks.

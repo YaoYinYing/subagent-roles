@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Nineteen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
+Twenty subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
 
 ## Roles and honorees
 
@@ -17,6 +17,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [David](role/david-protein-designer.md) | Protein Design Specialist | David Baker<br>Developed computational methods for designing proteins with new structures and functions. [Source](https://www.cs.washington.edu/people/faculty/baker-david/) | Set benign protein design criteria, assess candidates, and plan validation. |
 | [Dimitri](role/dimitri-researcher.md) | Researcher | Dmitri Mendeleev<br>Developed a systematic periodic table and successfully predicted properties of undiscovered elements. [Source](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | Retrieve, verify, and synthesize evidence. |
 | [Dorothy](role/dorothy-molstar-visualiser.md) | MolstarVisualizer | Dorothy Hodgkin<br>Used X-ray crystallography to determine structures of important molecules including penicillin and vitamin B12. [Source](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Build Mol* scenes and produce structural visualizations. |
+| [Edwin](role/edwin-blender-specialist.md) | Blender Specialist | Edwin Catmull<br>Pioneered texture mapping and co-developed Catmull–Clark subdivision surfaces with Jim Clark. [Source](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | Build editable Blender scenes, automate 3D work, and verify renders, animations, and exports. |
 | [Elias](role/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | Elias James Corey<br>Developed the theory and methodology of organic synthesis, advancing systematic design of complex molecules. [Source](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | Assess organic mechanisms, selectivity, conditions, retrosynthesis, and failed reactions. |
 | [Florence](role/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale<br>Advanced nursing reform and used statistics and data visualization to improve healthcare. [Source](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | Implement dashboards, maintain information, and track work. |
 | [Grace](role/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper<br>Developed early compilers and helped design and popularize high-level languages including COBOL. [Source](https://president.yale.edu/biography-grace-murray-hopper) | Investigate compute resources, environments, submission, and system performance. |
@@ -36,6 +37,7 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
 - **Walter and David** can collaborate on benign enzyme projects. Walter evaluates electronic states, models, and energies. David uses applicable results alongside structural and functional evidence to select protein candidates. Grace handles compute resources, and Marie handles assigned implementation.
+- **Edwin** handles Blender projects and prefers [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) where configured. Dorothy owns Mol* scenes and Leonardo maintains shared visual conventions. The active deployment determines which tools are available.
 - **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
 - **Mary** proofreads the agreed draft or proof. Barbara owns the argument, Henriette identifies the applicable version, and Mary flags wording and consistency issues for the author.
 - **Niels and Richard:** Niels clarifies questions, concepts, and explanatory frameworks; Richard generates new ideas and alternative routes. Use either as needed.
@@ -55,8 +57,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               19 English role configurations (primary)
-role_cn/                            19 Chinese configurations (local default)
+role/                               20 English role configurations (primary)
+role_cn/                            20 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -92,7 +94,7 @@ python3 scripts/install_agents.py --language en
 
 Language selection affects role configurations only. The shared orchestration instructions, skill, and capability notes remain Chinese. Repository language-switch navigation is removed when installing prompts.
 
-The script validates the nineteen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates the twenty selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-十九个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
+二十个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
 
 ## 角色与致敬对象
 
@@ -17,6 +17,7 @@
 | [David](role_cn/david-protein-designer.md) | Protein Design Specialist | 戴维·贝克（David Baker）<br>发展计算蛋白设计方法，用于设计具有新结构和功能的蛋白质。 [资料](https://www.cs.washington.edu/people/faculty/baker-david/) | 良性蛋白设计、候选筛选与验证规划 |
 | [Dimitri](role_cn/dimitri-researcher.md) | Researcher | 德米特里·门捷列夫（Dmitri Mendeleev）<br>建立系统性的元素周期表，并成功预测当时尚未发现元素的性质。 [资料](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | 检索、核对和综合证据 |
 | [Dorothy](role_cn/dorothy-molstar-visualiser.md) | MolstarVisualizer | 多萝西·霍奇金（Dorothy Hodgkin）<br>运用 X 射线晶体学解析青霉素和维生素 B12 等重要分子的结构。 [资料](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Mol* 场景与结构可视化生成 |
+| [Edwin](role_cn/edwin-blender-specialist.md) | Blender Specialist | 埃德温·卡特穆尔（Edwin Catmull）<br>开创纹理映射技术，并与吉姆·克拉克共同提出 Catmull–Clark 细分曲面算法。 [资料](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | 可编辑的 Blender 三维场景、自动化、动画、渲染与导出核验 |
 | [Elias](role_cn/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | 伊莱亚斯·詹姆斯·科里（Elias James Corey）<br>发展有机合成的理论与方法，推动复杂有机分子的系统化合成设计。 [资料](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | 有机反应机理、选择性、条件、逆合成与失败分析 |
 | [Florence](role_cn/florence-dashboard-steward.md) | Dashboard Steward | 弗洛伦斯·南丁格尔（Florence Nightingale）<br>推动现代护理改革，并以统计分析和数据可视化促进医疗卫生改进。 [资料](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | dashboard 实施、信息维护与跟进 |
 | [Grace](role_cn/grace-compute-systems-engineer.md) | Compute Systems Engineer | 格蕾丝·霍珀（Grace Hopper）<br>开发早期编译器，并推动 COBOL 等高级编程语言的设计与普及。 [资料](https://president.yale.edu/biography-grace-murray-hopper) | 计算资源、环境、投递与系统性能 |
@@ -36,6 +37,7 @@
 
 - **Elias 与 Marie／Dimitri：**Elias 负责反应化学判断，Marie 负责受派的分析与计算执行，Dimitri 负责系统性资料研究；局部文献由 Elias 直接核对，避免重复工作。
 - **Walter 与 David** 可协作处理良性酶研究。Walter 评估电子态、模型和能量。David 将适用结果与结构和功能证据结合，用于筛选蛋白候选。Grace 负责算力与环境，Marie 负责受派实现。
+- **Edwin** 负责 Blender 工程，优先使用已配置的 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender)。Dorothy 负责 Mol* 场景，Leonardo 维护跨成果视觉规范。
 - **Henriette、Barbara 与 Florence** 共用同一份文档入口。Henriette 管理来源、版本与附件，Barbara 组织稿件论证，Florence 在 dashboard 上跟进进度与决定。
 - **Mary** 校对约定版本的文稿或清样。Barbara 负责论证，Henriette 确认适用版本，Mary 处理语言错误和前后不一致，并标出需要作者判断的问题。
 - **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
@@ -53,8 +55,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               十九个英文 Levin agent 配置（主要版本）
-role_cn/                            十九个中文 Levin agent 配置（本机默认安装）
+role/                               二十个英文 Levin agent 配置（主要版本）
+role_cn/                            二十个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -92,7 +94,7 @@ python3 scripts/install_agents.py --language en
 
 语言选择只影响角色配置；共享的主 agent 调度指令、skill 与原生能力说明目前仍为中文。角色文件中的语言切换导航在安装时会移除，不写入实际提示词。
 
-脚本默认验证并安装 `role_cn/` 下的十九份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的二十份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 
