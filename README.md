@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Seventeen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
+Nineteen subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
 
 ## Roles and honorees
 
@@ -14,6 +14,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Alan](role/alan-project-auditor.md) | Auditor | Alan Turing<br>Introduced the Turing machine model, laying foundations for computability theory and computer science. [Source](https://plato.stanford.edu/entries/turing/) | Independently audit artifacts and supporting evidence. |
 | [Albert](role/albert-reviewer.md) | Reviewer | Albert Einstein<br>Developed special relativity and explained the photoelectric effect through the light-quantum hypothesis. [Source](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html) | Reflect on methods and strategy at consequential milestones. |
 | [Barbara](role/barbara-paper-narrative-editor.md) | Paper Narrative Editor | Barbara McClintock<br>Discovered transposable elements through maize genetics, showing that genetic elements can move within a genome. [Source](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | Organize manuscript contributions, arguments, and figure roles. |
+| [David](role/david-protein-designer.md) | Protein Design Specialist | David Baker<br>Developed computational methods for designing proteins with new structures and functions. [Source](https://www.cs.washington.edu/people/faculty/baker-david/) | Set benign protein design criteria, assess candidates, and plan validation. |
 | [Dimitri](role/dimitri-researcher.md) | Researcher | Dmitri Mendeleev<br>Developed a systematic periodic table and successfully predicted properties of undiscovered elements. [Source](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | Retrieve, verify, and synthesize evidence. |
 | [Dorothy](role/dorothy-molstar-visualiser.md) | MolstarVisualizer | Dorothy Hodgkin<br>Used X-ray crystallography to determine structures of important molecules including penicillin and vitamin B12. [Source](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Build Mol* scenes and produce structural visualizations. |
 | [Elias](role/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | Elias James Corey<br>Developed the theory and methodology of organic synthesis, advancing systematic design of complex molecules. [Source](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | Assess organic mechanisms, selectivity, conditions, retrosynthesis, and failed reactions. |
@@ -27,12 +28,14 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Niels](role/niels-conceptualizer.md) | Conceptualizer | Niels Bohr<br>Proposed the Bohr atomic model, using quantized orbits to explain atomic structure and spectra. [Source](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | Clarify questions, concepts, and candidate explanations. |
 | [Richard](role/richard-brainstormer.md) | Brainstormer | Richard Feynman<br>Developed quantum electrodynamics and introduced Feynman diagrams to simplify interaction calculations. [Source](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | Generate new ideas, alternative routes, and informative explorations. |
 | [Rosalind](role/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin<br>Produced crucial X-ray diffraction evidence that helped establish the double-helical structure of DNA. [Source](https://www.kcl.ac.uk/people/rosalind-franklin) | Independently inspect structural correspondence and visual communication. |
+| [Walter](role/walter-quantum-chemist.md) | Quantum Chemist | Walter Kohn<br>Developed density functional theory, a foundation for electronic-structure calculations. [Source](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | Choose and validate electronic-structure methods, reaction paths, and QM/MM models. |
 
 Role files contain YAML frontmatter and complete prompts. Filenames begin with the person's name; the `name` field is Levin's role identifier. Installation uses that identifier to avoid duplicate identities. Tool settings must match the actual environment.
 
 ### Key boundaries
 
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
+- **Walter and David** can collaborate on benign enzyme projects. Walter evaluates electronic states, models, and energies. David uses applicable results alongside structural and functional evidence to select protein candidates. Grace handles compute resources, and Marie handles assigned implementation.
 - **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
 - **Mary** proofreads the agreed draft or proof. Barbara owns the argument, Henriette identifies the applicable version, and Mary flags wording and consistency issues for the author.
 - **Niels and Richard:** Niels clarifies questions, concepts, and explanatory frameworks; Richard generates new ideas and alternative routes. Use either as needed.
@@ -52,8 +55,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               17 English role configurations (primary)
-role_cn/                            17 Chinese configurations (local default)
+role/                               19 English role configurations (primary)
+role_cn/                            19 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -89,7 +92,7 @@ python3 scripts/install_agents.py --language en
 
 Language selection affects role configurations only. The shared orchestration instructions, skill, and capability notes remain Chinese. Repository language-switch navigation is removed when installing prompts.
 
-The script validates the seventeen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates the nineteen selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 

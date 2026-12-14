@@ -30,6 +30,8 @@ description: "在科研或工程任务需要专业子任务委派、里程碑复
 | Richard / Brainstormer | `brainstormer` | 用户希望头脑风暴、需要新思路或替代路线；与 Niels 按需择用，不固定串联 |
 | Marie / Specialist | `specialist` | 目标和验收明确、可独立完成的领域分析或实现任务 |
 | Elias / Organic Reaction Chemist | `organic-reaction-chemist` | 具体底物的有机反应机理、选择性、条件、逆合成或失败分析，需要专业化学判断 |
+| Walter / Quantum Chemist | `quantum-chemist` | 电子结构方法选择、电子态或驻点判定、势垒解释、簇模型与 QM/MM 的取舍 |
+| David / Protein Design Specialist | `protein-designer` | 良性蛋白设计策略、候选序列与结构评估、功能验证规划 |
 | Grace / Compute Systems Engineer | `compute-systems-engineer` | 调查实际资源，处理环境兼容、投递规划、运行故障和系统性能 |
 | John / Low-level Performance Engineer | `low-level-performance-engineer` | 结合资料指导或实现底层算法、C/C++／CUDA／Fortran、汇编／编译及 Linux 内核交互分析与优化 |
 | Leonardo / Visualization Designer | `visualization-designer` | 设计视觉方案、制作通用图表、组织多面板图或修正可读性与一致性 |
@@ -84,7 +86,8 @@ Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`
 - **论文表达：**Niels 澄清问题，Barbara 组织已有证据的贡献与论证，Leonardo 制作图形，Marie 执行必要分析。不能把叙事建议当作科学验证，也不让 Albert 重复编辑同一套稿件结构。
 - **校对**由 Mary 检查指定稿件及清样的语言、术语、符号和交叉引用。交接固定版本和体例，明确修订权限。存在疑义时保留原文并标出待确认项；同一轮实质重写结束后只复核受影响部分。
 - **文档管理**由 Henriette 按读者与用途核对源稿、发布快照、附件与引用，交接时给出适用版本和稳定入口。Barbara 负责论证，Dimitri 查证据，Florence 复用入口跟进状态。明确唯一写入者，版本冲突保留分支。简单改字直接处理，整理不自动触发清理、发布或写入长期记忆。
-- **反应化学：**Elias 负责结构、机理、选择性和路线判断；局部文献由其查证，系统性研究交 Dimitri，计算执行和整合交 Marie。按具体底物与证据范围区分推断、文献条件、模型结果和实际验证，不因反应名称或预测而保证实验结果，也不自动安排每个相关角色参与。
+- **反应化学：**Elias 负责结构、机理、选择性和路线判断；局部文献由其查证，系统性研究交 Dimitri，电子结构方法与验证交 Walter，受派实现和整合交 Marie。按具体底物与证据范围区分推断、文献条件、模型结果和实际验证，不因反应名称或预测而保证实验结果，也不自动安排每个相关角色参与。
+- **良性酶研究**按问题选角色。模型的电子态、能量和适用范围由 Walter 核查，设计目标与候选取舍由 David 负责。需要协作时交接明确的结构版本、链与残基映射、模型假设和验证依据。Grace 负责环境和资源，Marie 负责受派实现。
 - **能力维护：**Ada 维护原生机制未覆盖的能力与集成，Grace 维护计算环境。使用相应随包 creator 维护用户明确指定的 skill、workflow、插件或宏；版本化 learned Skills 交宿主受控入口，不能任意直接覆盖。需要独立评测时由主 agent 安排，避免每次任务后自动追加技能创建。
 
 ## 原生经验与工作流沉淀

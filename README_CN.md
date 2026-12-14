@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-十七个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
+十九个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
 
 ## 角色与致敬对象
 
@@ -14,6 +14,7 @@
 | [Alan](role_cn/alan-project-auditor.md) | Auditor | 艾伦·图灵（Alan Turing）<br>提出图灵机模型，为可计算性理论和现代计算机科学奠定基础。 [资料](https://plato.stanford.edu/entries/turing/) | 在独立上下文中核验成果 |
 | [Albert](role_cn/albert-reviewer.md) | Reviewer | 阿尔伯特·爱因斯坦（Albert Einstein）<br>提出狭义相对论，并用光量子假说解释光电效应。 [资料](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html) | 重要节点复盘与策略纠偏 |
 | [Barbara](role_cn/barbara-paper-narrative-editor.md) | Paper Narrative Editor | 芭芭拉·麦克林托克（Barbara McClintock）<br>通过玉米遗传学研究发现转座元件，揭示遗传因子能够在基因组中移动。 [资料](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | 论文贡献、论证顺序及图组职责 |
+| [David](role_cn/david-protein-designer.md) | Protein Design Specialist | 戴维·贝克（David Baker）<br>发展计算蛋白设计方法，用于设计具有新结构和功能的蛋白质。 [资料](https://www.cs.washington.edu/people/faculty/baker-david/) | 良性蛋白设计、候选筛选与验证规划 |
 | [Dimitri](role_cn/dimitri-researcher.md) | Researcher | 德米特里·门捷列夫（Dmitri Mendeleev）<br>建立系统性的元素周期表，并成功预测当时尚未发现元素的性质。 [资料](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | 检索、核对和综合证据 |
 | [Dorothy](role_cn/dorothy-molstar-visualiser.md) | MolstarVisualizer | 多萝西·霍奇金（Dorothy Hodgkin）<br>运用 X 射线晶体学解析青霉素和维生素 B12 等重要分子的结构。 [资料](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Mol* 场景与结构可视化生成 |
 | [Elias](role_cn/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | 伊莱亚斯·詹姆斯·科里（Elias James Corey）<br>发展有机合成的理论与方法，推动复杂有机分子的系统化合成设计。 [资料](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | 有机反应机理、选择性、条件、逆合成与失败分析 |
@@ -27,12 +28,14 @@
 | [Niels](role_cn/niels-conceptualizer.md) | Conceptualizer | 尼尔斯·玻尔（Niels Bohr）<br>提出玻尔原子模型，以量子化轨道解释原子结构与光谱。 [资料](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | 澄清问题、概念与候选解释 |
 | [Richard](role_cn/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
 | [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
+| [Walter](role_cn/walter-quantum-chemist.md) | Quantum Chemist | 沃尔特·科恩（Walter Kohn）<br>发展密度泛函理论，为电子结构计算奠定基础。 [资料](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | 电子结构方法、反应路径与 QM/MM 建模验证 |
 
 角色文件包括 YAML 配置头和提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
 
 ### 关键分工
 
 - **Elias 与 Marie／Dimitri：**Elias 负责反应化学判断，Marie 负责受派的分析与计算执行，Dimitri 负责系统性资料研究；局部文献由 Elias 直接核对，避免重复工作。
+- **Walter 与 David** 可协作处理良性酶研究。Walter 评估电子态、模型和能量。David 将适用结果与结构和功能证据结合，用于筛选蛋白候选。Grace 负责算力与环境，Marie 负责受派实现。
 - **Henriette、Barbara 与 Florence** 共用同一份文档入口。Henriette 管理来源、版本与附件，Barbara 组织稿件论证，Florence 在 dashboard 上跟进进度与决定。
 - **Mary** 校对约定版本的文稿或清样。Barbara 负责论证，Henriette 确认适用版本，Mary 处理语言错误和前后不一致，并标出需要作者判断的问题。
 - **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
@@ -50,8 +53,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               十七个英文 Levin agent 配置（主要版本）
-role_cn/                            十七个中文 Levin agent 配置（本机默认安装）
+role/                               十九个英文 Levin agent 配置（主要版本）
+role_cn/                            十九个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -89,7 +92,7 @@ python3 scripts/install_agents.py --language en
 
 语言选择只影响角色配置；共享的主 agent 调度指令、skill 与原生能力说明目前仍为中文。角色文件中的语言切换导航在安装时会移除，不写入实际提示词。
 
-脚本默认验证并安装 `role_cn/` 下的十七份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的十九份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 
