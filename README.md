@@ -78,7 +78,7 @@ Use the complete file for a new agent. For manual updates, retain local model fi
 
 ## Local installation
 
-The installer targets the macOS Levin data directory, normally `~/Library/Application Support/Levin Harness/`. It requires Python 3.8+, Ruby's standard YAML library, and an existing Levin `agents/` directory and `rules-memory/store.sqlite`.
+The installer targets the macOS Levin data directory, normally `~/Library/Application Support/Levin Harness/`. It requires Python 3.8+ and Ruby's standard YAML library. On first install it creates `agents/` in the existing Levin profile.
 
 **Local installation defaults to the Chinese templates in `role_cn/`.** Run from the repository root:
 
@@ -93,6 +93,18 @@ python3 scripts/install_agents.py --language en
 ```
 
 Language selection affects role configurations only. The shared orchestration instructions, skill, and capability notes remain Chinese. Repository language-switch navigation is removed when installing prompts.
+
+If Levin uses a different profile directory, pass that directory to the installer.
+
+```bash
+python3 scripts/install_agents.py --app-data "/path/to/Levin profile"
+```
+
+A full install requires Levin's initialized `rules-memory/store.sqlite`. If the installer reports a missing or incompatible rule store, verify the printed profile path and open Levin with that profile. Use `--agents-only` to install the role files while skipping orchestration rules. The output and installation record show `rules_status: skipped` for this mode.
+
+```bash
+python3 scripts/install_agents.py --agents-only
+```
 
 The script validates the twenty selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 

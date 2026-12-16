@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -75,7 +77,10 @@ class PreserveModelSettings(unittest.TestCase):
     def test_explicit_english_install_keeps_models_and_selects_english(self):
         self.check_full_install('en')
 
-    def check_full_install(self, language):
+    def test_first_full_install_creates_agents_directory(self):
+        self.check_full_install('cn', first_install=True)
+
+    def check_full_install(self, language, first_install=False):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / 'repo'
             root.mkdir()
@@ -84,12 +89,15 @@ class PreserveModelSettings(unittest.TestCase):
                 for source in (INSTALLER.ROOT / directory).glob('*.md'):
                     shutil.copy2(source, root / directory / source.name)
             shutil.copy2(INSTALLER.ROOT / 'main-agent-orchestration.md', root / 'main-agent-orchestration.md')
-            dest = Path(temporary) / 'installed'
-            dest.mkdir()
+            profile = Path(temporary) / 'Levin Profile #1'
+            dest = profile / 'agents'
             existing = document('model: provider/local-model\nmodelConfigId: chosen-profile\n', 'old body')
-            (dest / 'researcher.md').write_bytes(existing)
-            (dest / 'project-auditor.md').write_bytes(document(body='previous auditor'))
-            db = Path(temporary) / 'rules.sqlite'
+            if not first_install:
+                dest.mkdir(parents=True)
+                (dest / 'researcher.md').write_bytes(existing)
+                (dest / 'project-auditor.md').write_bytes(document(body='previous auditor'))
+            db = profile / 'rules-memory' / 'store.sqlite'
+            db.parent.mkdir(parents=True)
             with sqlite3.connect(db) as connection:
                 connection.executescript('''
                     CREATE TABLE rule_memory_entries (
@@ -100,19 +108,25 @@ class PreserveModelSettings(unittest.TestCase):
                     CREATE TABLE memory_preferences (id INTEGER PRIMARY KEY,mode TEXT);
                     INSERT INTO memory_settings VALUES ('personal','automatic',1);
                 ''')
-            with patch.multiple(INSTALLER, ROOT=root, DEST=dest, DB=db):
+            with patch.multiple(INSTALLER, ROOT=root, APP_DATA=profile):
                 with contextlib.redirect_stdout(io.StringIO()):
-                    if language == 'cn':
+                    if language == 'cn' and not first_install:
                         INSTALLER.main()
                     else:
-                        INSTALLER.main(language=language)
+                        INSTALLER.main(language=language, app_data=profile)
             installed = (dest / 'researcher.md').read_bytes()
-            self.assertEqual(INSTALLER.model_field_blocks(installed), INSTALLER.model_field_blocks(existing))
-            self.assertEqual(INSTALLER.model_field_blocks((dest / 'project-auditor.md').read_bytes()), {})
+            if not first_install:
+                self.assertEqual(INSTALLER.model_field_blocks(installed), INSTALLER.model_field_blocks(existing))
+                self.assertEqual(INSTALLER.model_field_blocks((dest / 'project-auditor.md').read_bytes()), {})
             self.assertIn(b'Dimitri', installed)
             self.assertNotIn(b'old body', installed)
             manifest = json.loads((root / 'installation-latest.json').read_text())
             directory = INSTALLER.ROLE_DIRECTORIES[language]
+            self.assertEqual(manifest['rules_status'], 'installed')
+            self.assertEqual(manifest['rules_database'], str(db))
+            with sqlite3.connect(db) as connection:
+                self.assertEqual(connection.execute('SELECT count(*) FROM rule_memory_entries').fetchone()[0],
+                                 manifest['rules_count'])
             self.assertEqual(manifest['role_language'], language)
             self.assertEqual(manifest['role_source_directory'], directory)
             self.assertTrue(all(Path(row['source']).parent.name == directory
@@ -128,6 +142,57 @@ class PreserveModelSettings(unittest.TestCase):
                 expected = INSTALLER.merge_preserving_model_settings(
                     Path(row['source']).read_bytes(), before.read_bytes() if before.exists() else None)
                 self.assertEqual(Path(row['destination']).read_bytes(), expected)
+
+    def test_missing_or_uninitialized_rule_store_has_no_side_effects(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            profile = root / 'Levin Profile'
+            profile.mkdir()
+            db = profile / 'rules-memory' / 'store.sqlite'
+            with patch.object(INSTALLER, 'ROOT', root):
+                with self.assertRaisesRegex(FileNotFoundError, 'store.sqlite.*--agents-only'):
+                    INSTALLER.main(app_data=profile)
+                self.assertFalse(db.exists())
+                db.parent.mkdir()
+                db.touch()
+                with self.assertRaisesRegex(ValueError, 'compatible Levin rule store.*store.sqlite'):
+                    INSTALLER.main(app_data=profile)
+                self.assertEqual(db.stat().st_size, 0)
+            self.assertFalse((profile / 'agents').exists())
+            self.assertFalse((root / 'backups').exists())
+            self.assertFalse((root / 'installation-latest.json').exists())
+
+    def test_agents_only_cli_uses_explicit_profile_without_creating_database(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            script = root / 'scripts' / 'install_agents.py'
+            script.parent.mkdir()
+            shutil.copy2(INSTALLER.__file__, script)
+            shutil.copytree(INSTALLER.ROOT / 'role_cn', root / 'role_cn')
+            profile = root / 'Levin Profile #1'
+            profile.mkdir()
+            args = [sys.executable, str(script), '--app-data', str(profile)]
+            full_install = subprocess.run(args, capture_output=True, text=True, check=False)
+            self.assertNotEqual(full_install.returncode, 0)
+            self.assertIn('store.sqlite', full_install.stderr)
+            self.assertIn('--agents-only', full_install.stderr)
+            self.assertNotIn('Traceback', full_install.stderr)
+            result = subprocess.run([*args, '--agents-only'], capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(result.stdout)['rules_status'], 'skipped')
+            manifest = json.loads((root / 'installation-latest.json').read_text())
+            self.assertEqual(manifest['rules_count'], 0)
+            self.assertIsNone(manifest['rules_database'])
+            self.assertEqual(len(list((profile / 'agents').glob('*.md'))), len(manifest['roles']))
+            self.assertFalse((profile / 'rules-memory').exists())
+
+    def test_agent_destination_file_is_reported_before_install(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            profile = Path(temporary)
+            dest = profile / 'agents'
+            dest.write_text('existing file')
+            with self.assertRaisesRegex(NotADirectoryError, 'agent destination.*agents'):
+                INSTALLER.main(app_data=profile, agents_only=True)
+            self.assertEqual(dest.read_text(), 'existing file')
 
     def test_bilingual_templates_share_identities_and_configuration(self):
         chinese = {row['name']: Path(row['path']) for row in INSTALLER.load_roles()}

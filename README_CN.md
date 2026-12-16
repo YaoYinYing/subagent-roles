@@ -78,7 +78,7 @@ installation-latest.json             本机安装记录，Git 忽略
 
 ## 本机同步
 
-安装脚本面向 macOS 的 Levin 用户数据目录，默认位置为 `~/Library/Application Support/Levin Harness/`。需要 Python 3.8+、Ruby 标准库 YAML，以及已经存在的 Levin `agents/` 目录和 `rules-memory/store.sqlite`。
+安装脚本面向 macOS 的 Levin 用户数据目录，默认位置为 `~/Library/Application Support/Levin Harness/`。需要 Python 3.8+ 和 Ruby 标准库 YAML。首次安装时，脚本会在已有的 Levin 用户数据目录中创建缺失的 `agents/`。
 
 在仓库根目录执行：
 
@@ -93,6 +93,18 @@ python3 scripts/install_agents.py --language en
 ```
 
 语言选择只影响角色配置；共享的主 agent 调度指令、skill 与原生能力说明目前仍为中文。角色文件中的语言切换导航在安装时会移除，不写入实际提示词。
+
+如果 Levin 使用自定义用户数据目录，用 `--app-data` 指定该目录。
+
+```bash
+python3 scripts/install_agents.py --app-data "/path/to/Levin profile"
+```
+
+完整安装要求 Levin 已初始化 `rules-memory/store.sqlite`。若脚本报告规则库缺失或不兼容，请核对提示中的路径，并用目标配置启动 Levin。需要先安装角色文件、跳过主 agent 调度规则时，使用 `--agents-only`。运行输出和安装记录会标明 `rules_status: skipped`。
+
+```bash
+python3 scripts/install_agents.py --agents-only
+```
 
 脚本默认验证并安装 `role_cn/` 下的二十份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 

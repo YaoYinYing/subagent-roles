@@ -19,12 +19,11 @@ import subprocess
 import tempfile
 import unicodedata
 import uuid
+from contextlib import closing
 
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_DATA = Path.home() / 'Library/Application Support/Levin Harness'
-DEST = APP_DATA / 'agents'
-DB = APP_DATA / 'rules-memory/store.sqlite'
 PREFIX = 'Levin 多角色调度'
 MODEL_FIELDS = ('model', 'modelConfigId')
 ROLE_DIRECTORIES = {'cn': 'role_cn', 'en': 'role'}
@@ -166,16 +165,89 @@ def build_rules():
     return rules
 
 
-def main(language='cn'):
-    roles, rules = load_roles(language), build_rules()
-    assert DEST.is_dir() and DB.is_file()
+def check_rule_store(db):
+    guidance = (
+        'Open Levin with the intended profile to initialize its rule store, '
+        'or pass --app-data for a different profile. Use --agents-only to install just the roles.'
+    )
+    if not db.is_file():
+        raise FileNotFoundError(f'Levin rule database not found at {db}. {guidance}')
+    try:
+        with closing(sqlite3.connect(db.as_uri() + '?mode=ro', uri=True, timeout=10)) as connection:
+            connection.execute('''
+                SELECT id, scope, kind, title, content, category, status, revision,
+                       createdAt, updatedAt, origin, sources, fingerprint
+                FROM rule_memory_entries LIMIT 0
+            ''')
+            connection.execute('SELECT scope, mode, generation FROM memory_settings LIMIT 0')
+            connection.execute('SELECT id, mode FROM memory_preferences LIMIT 0')
+    except sqlite3.Error as error:
+        raise ValueError(f'Cannot read a compatible Levin rule store at {db}. {guidance} SQLite reported {error}.') from error
+
+
+def stage_rules(connection, backup, rules):
+    connection.execute('BEGIN IMMEDIATE')
+    managed_ids = [rule['id'] for rule in rules]
+    placeholders = ','.join('?' for _ in managed_ids)
+    previous = [dict(row) for row in connection.execute(
+        f'SELECT * FROM rule_memory_entries WHERE id IN ({placeholders})', managed_ids)]
+    assert all(row['scope'] == 'personal' and row['kind'] == 'rule'
+               and row['title'].startswith(PREFIX) for row in previous)
+    existing_size = connection.execute(
+        f"SELECT coalesce(sum(length(title)+length(content)),0) FROM rule_memory_entries "
+        f"WHERE scope='personal' AND kind='rule' AND status='active' AND id NOT IN ({placeholders})",
+        managed_ids).fetchone()[0]
+    assert existing_size + sum(len(r['title']) + len(r['content']) for r in rules) <= 12000
+    settings = connection.execute(
+        "SELECT * FROM memory_settings WHERE scope='personal'").fetchone()
+    state = {'managed_rule_ids': managed_ids, 'previous_rules': previous,
+             'previous_settings': dict(settings) if settings else None}
+    atomic_write(backup / 'rule-state-before.json',
+                 (json.dumps(state, ensure_ascii=False, indent=2) + '\n').encode())
+    atomic_write(backup / 'rules-after.json',
+                 (json.dumps(rules, ensure_ascii=False, indent=2) + '\n').encode())
+    now = int(datetime.datetime.now(datetime.timezone.utc).timestamp() * 1000)
+    old_by_id = {row['id']: row for row in previous}
+    for rule in rules:
+        old = old_by_id.get(rule['id'])
+        values = {**rule, 'revision': old['revision'] + 1 if old else 1,
+                  'createdAt': old['createdAt'] if old else now, 'updatedAt': now}
+        connection.execute('''
+            INSERT INTO rule_memory_entries
+            (id,scope,kind,title,content,category,status,revision,createdAt,updatedAt,origin,sources,fingerprint)
+            VALUES (:id,:scope,:kind,:title,:content,:category,:status,:revision,:createdAt,:updatedAt,:origin,:sources,:fingerprint)
+            ON CONFLICT(id) DO UPDATE SET title=excluded.title,content=excluded.content,
+            category=excluded.category,status=excluded.status,revision=excluded.revision,
+            updatedAt=excluded.updatedAt,fingerprint=excluded.fingerprint
+        ''', values)
+    preference = connection.execute('SELECT mode FROM memory_preferences WHERE id=1').fetchone()
+    mode = settings['mode'] if settings else preference['mode'] if preference else 'automatic'
+    connection.execute('''INSERT INTO memory_settings (scope,mode,generation) VALUES ('personal',?,1)
+        ON CONFLICT(scope) DO UPDATE SET generation=generation+1''', (mode,))
+
+
+def main(language='cn', app_data=None, agents_only=False):
+    profile = Path(app_data if app_data is not None else APP_DATA).expanduser().absolute()
+    agents_dir = profile / 'agents'
+    db = profile / 'rules-memory/store.sqlite'
+    if not profile.is_dir():
+        raise FileNotFoundError(
+            f'Levin user data directory not found at {profile}. '
+            'Open Levin to initialize its profile, or pass --app-data with the actual directory.')
+    if (agents_dir.exists() or agents_dir.is_symlink()) and not agents_dir.is_dir():
+        raise NotADirectoryError(f'Levin agent destination is not a directory at {agents_dir}.')
+    if not agents_only:
+        check_rule_store(db)
+    roles = load_roles(language)
+    rules = [] if agents_only else build_rules()
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     backup = ROOT / 'backups' / stamp
     (backup / 'agents').mkdir(parents=True)
     os.chmod(backup, 0o700)
     manifest = {
         'created_at_utc': stamp, 'status': 'prepared',
-        'destination': str(DEST), 'rules_database': str(DB),
+        'destination': str(agents_dir), 'rules_database': None if agents_only else str(db),
+        'rules_status': 'skipped' if agents_only else 'pending',
         'backup_directory': str(backup), 'roles': [],
         'runtime_reload_verified': False,
         'preserved_destination_fields': list(MODEL_FIELDS),
@@ -185,7 +257,7 @@ def main(language='cn'):
     prepared_files = {}
     for role in roles:
         source = Path(role['path'])
-        dest = DEST / (role['name'] + '.md')
+        dest = agents_dir / (role['name'] + '.md')
         original = dest.read_bytes() if dest.exists() else None
         if original is not None:
             shutil.copy2(dest, backup / 'agents' / dest.name)
@@ -200,32 +272,15 @@ def main(language='cn'):
             'preserved_fields': list(MODEL_FIELDS) if original is not None else [],
         })
 
-    connection = sqlite3.connect(DB, timeout=10)
-    connection.row_factory = sqlite3.Row
+    connection = None
     changed_files = []
     try:
-        connection.execute('BEGIN IMMEDIATE')
-        managed_ids = [rule['id'] for rule in rules]
-        placeholders = ','.join('?' for _ in managed_ids)
-        previous = [dict(row) for row in connection.execute(
-            f'SELECT * FROM rule_memory_entries WHERE id IN ({placeholders})', managed_ids)]
-        assert all(row['scope'] == 'personal' and row['kind'] == 'rule'
-                   and row['title'].startswith(PREFIX) for row in previous)
-        existing_size = connection.execute(
-            f"SELECT coalesce(sum(length(title)+length(content)),0) FROM rule_memory_entries "
-            f"WHERE scope='personal' AND kind='rule' AND status='active' AND id NOT IN ({placeholders})",
-            managed_ids).fetchone()[0]
-        assert existing_size + sum(len(r['title']) + len(r['content']) for r in rules) <= 12000
-        settings = connection.execute(
-            "SELECT * FROM memory_settings WHERE scope='personal'").fetchone()
-        state = {'managed_rule_ids': managed_ids, 'previous_rules': previous,
-                 'previous_settings': dict(settings) if settings else None}
-        atomic_write(backup / 'rule-state-before.json',
-                     (json.dumps(state, ensure_ascii=False, indent=2) + '\n').encode())
+        if not agents_only:
+            connection = sqlite3.connect(db.as_uri() + '?mode=rw', uri=True, timeout=10)
+            connection.row_factory = sqlite3.Row
+            stage_rules(connection, backup, rules)
         atomic_write(backup / 'installation.json',
                      (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode())
-        atomic_write(backup / 'rules-after.json',
-                     (json.dumps(rules, ensure_ascii=False, indent=2) + '\n').encode())
         for entry in manifest['roles']:
             dest, source = Path(entry['destination']), Path(entry['source'])
             actual = digest(dest.read_bytes()) if dest.exists() else None
@@ -234,27 +289,11 @@ def main(language='cn'):
             data = prepared_files[str(dest)]
             atomic_write(dest, data, dest.stat().st_mode & 0o777 if dest.exists() else 0o600)
             changed_files.append(entry)
-        now = int(datetime.datetime.now(datetime.timezone.utc).timestamp() * 1000)
-        old_by_id = {row['id']: row for row in previous}
-        for rule in rules:
-            old = old_by_id.get(rule['id'])
-            values = {**rule, 'revision': old['revision'] + 1 if old else 1,
-                      'createdAt': old['createdAt'] if old else now, 'updatedAt': now}
-            connection.execute('''
-                INSERT INTO rule_memory_entries
-                (id,scope,kind,title,content,category,status,revision,createdAt,updatedAt,origin,sources,fingerprint)
-                VALUES (:id,:scope,:kind,:title,:content,:category,:status,:revision,:createdAt,:updatedAt,:origin,:sources,:fingerprint)
-                ON CONFLICT(id) DO UPDATE SET title=excluded.title,content=excluded.content,
-                category=excluded.category,status=excluded.status,revision=excluded.revision,
-                updatedAt=excluded.updatedAt,fingerprint=excluded.fingerprint
-            ''', values)
-        preference = connection.execute('SELECT mode FROM memory_preferences WHERE id=1').fetchone()
-        mode = settings['mode'] if settings else preference['mode'] if preference else 'automatic'
-        connection.execute('''INSERT INTO memory_settings VALUES ('personal',?,1)
-            ON CONFLICT(scope) DO UPDATE SET generation=generation+1''', (mode,))
-        connection.commit()
+        if connection is not None:
+            connection.commit()
     except BaseException:
-        connection.rollback()
+        if connection is not None:
+            connection.rollback()
         for entry in reversed(changed_files):
             dest = Path(entry['destination'])
             if digest(dest.read_bytes()) != entry['after_sha256']:
@@ -266,15 +305,18 @@ def main(language='cn'):
                              dest.stat().st_mode & 0o777)
         raise
     finally:
-        connection.close()
+        if connection is not None:
+            connection.close()
 
     manifest.update(status='installed', rule_ids=[rule['id'] for rule in rules],
+                    rules_status='skipped' if agents_only else 'installed',
                     rules_count=len(rules),
                     rules_characters=sum(len(rule['title']) + len(rule['content']) for rule in rules))
     payload = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
     atomic_write(backup / 'installation.json', payload)
     atomic_write(ROOT / 'installation-latest.json', payload)
     print(json.dumps({'status': 'installed', 'roles': len(roles), 'rules': len(rules),
+                      'rules_status': manifest['rules_status'],
                       'backup': str(backup), 'runtime_reload_verified': False}, ensure_ascii=False))
 
 
@@ -283,4 +325,12 @@ if __name__ == '__main__':
     parser.add_argument('--language', choices=tuple(ROLE_DIRECTORIES), default='cn',
                         help='Role language to install; defaults to Chinese (role_cn/). '
                              'The shared orchestration rules remain Chinese.')
-    main(language=parser.parse_args().language)
+    parser.add_argument('--app-data', type=Path, default=APP_DATA,
+                        help='Path to the existing Levin user data directory.')
+    parser.add_argument('--agents-only', action='store_true',
+                        help='Install role files without opening or updating the rule database.')
+    args = parser.parse_args()
+    try:
+        main(language=args.language, app_data=args.app_data, agents_only=args.agents_only)
+    except (OSError, ValueError, sqlite3.Error) as error:
+        parser.exit(1, f'Levin installation failed: {error}\n')
