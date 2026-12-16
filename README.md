@@ -80,7 +80,23 @@ Use the complete file for a new agent. For manual updates, retain local model fi
 
 ## Local installation
 
-The installer targets the macOS Levin data directory, normally `~/Library/Application Support/Levin Harness/`. It requires Python 3.8+ and Ruby's standard YAML library. On first install it creates `agents/` in the existing Levin profile.
+Requires Python 3.8+ and an existing Levin profile. These commands download and run the current GitHub installer. They install Chinese roles and main-agent orchestration rules by default.
+
+**macOS / Linux**
+
+```bash
+python3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing/subagent-roles/main/scripts/install_agents.py'; exec(compile(urllib.request.urlopen(u, timeout=30).read(), u, 'exec'), {'__name__':'__main__','__file__':'install_agents.py'})" --download
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing/subagent-roles/main/scripts/install_agents.py'; exec(compile(urllib.request.urlopen(u, timeout=30).read(), u, 'exec'), {'__name__':'__main__','__file__':'install_agents.py'})" --download
+```
+
+Append `--language en`, `--app-data "path"`, or `--agents-only` as needed. This installation saves backups and records under `subagent-roles/` inside the Levin profile. The defaults are `~/Library/Application Support/Levin Harness` on macOS, `%APPDATA%\Levin Harness` on Windows, and `${XDG_CONFIG_HOME:-~/.config}/Levin Harness` on Linux. Use `--app-data` for a custom profile.
+
+### Install from a local checkout
 
 **Local installation defaults to the Chinese templates in `role_cn/`.** Run from the repository root:
 

@@ -80,7 +80,23 @@ installation-latest.json             本机安装记录，Git 忽略
 
 ## 本机同步
 
-安装脚本面向 macOS 的 Levin 用户数据目录，默认位置为 `~/Library/Application Support/Levin Harness/`。需要 Python 3.8+ 和 Ruby 标准库 YAML。首次安装时，脚本会在已有的 Levin 用户数据目录中创建缺失的 `agents/`。
+需要 Python 3.8+ 和已有的 Levin 用户数据目录。以下命令从 GitHub 下载并运行当前安装器，默认安装中文角色及主 agent 调度规则。
+
+**macOS / Linux**
+
+```bash
+python3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing/subagent-roles/main/scripts/install_agents.py'; exec(compile(urllib.request.urlopen(u, timeout=30).read(), u, 'exec'), {'__name__':'__main__','__file__':'install_agents.py'})" --download
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing/subagent-roles/main/scripts/install_agents.py'; exec(compile(urllib.request.urlopen(u, timeout=30).read(), u, 'exec'), {'__name__':'__main__','__file__':'install_agents.py'})" --download
+```
+
+可在命令末尾添加 `--language en`、`--app-data "路径"` 或 `--agents-only`。一行安装的备份与记录保存在 Levin 数据目录下的 `subagent-roles/`。默认按平台查找 Levin 数据目录，分别为 macOS 的 `~/Library/Application Support/Levin Harness`、Windows 的 `%APPDATA%\Levin Harness` 和 Linux 的 `${XDG_CONFIG_HOME:-~/.config}/Levin Harness`。自定义配置使用 `--app-data`。
+
+### 从本地仓库安装
 
 在仓库根目录执行：
 

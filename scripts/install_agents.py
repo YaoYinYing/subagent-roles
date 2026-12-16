@@ -3,7 +3,7 @@
 
 Does not restart Levin, modify its application package, or rewrite config.json.
 Uses atomic file replacement and one SQLite transaction; backs up affected rows
-and existing role files before mutation. Requires Ruby's standard YAML library.
+and existing role files before mutation.
 Existing agents retain their exact model/modelConfigId fields, including absence.
 """
 import datetime
@@ -15,15 +15,33 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
-import subprocess
+import sys
 import tempfile
 import unicodedata
 import uuid
 from contextlib import closing
+from urllib.request import urlopen
+from zipfile import BadZipFile, ZipFile
+from io import BytesIO
 
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_DATA = Path.home() / 'Library/Application Support/Levin Harness'
+def default_app_data():
+    override = os.environ.get('LEVIN_HARNESS_USER_DATA_DIR')
+    if override:
+        return Path(override)
+    home = Path.home()
+    if sys.platform == 'darwin':
+        base = home / 'Library/Application Support'
+    elif sys.platform == 'win32':
+        base = Path(os.environ.get('APPDATA') or home / 'AppData/Roaming')
+    else:
+        base = Path(os.environ.get('XDG_CONFIG_HOME') or home / '.config')
+    return base / 'Levin Harness'
+
+
+APP_DATA = default_app_data()
+REPO_ARCHIVE = 'https://codeload.github.com/YaoYinYing/subagent-roles/zip/refs/heads/main'
 PREFIX = 'Levin 多角色调度'
 MODEL_FIELDS = ('model', 'modelConfigId')
 ROLE_DIRECTORIES = {'cn': 'role_cn', 'en': 'role'}
@@ -110,34 +128,38 @@ def atomic_write(path, data, mode=0o600):
 def load_roles(language='cn'):
     if language not in ROLE_DIRECTORIES:
         raise ValueError(f'Unsupported role language: {language}')
-    script = r'''
-require 'yaml'
-require 'json'
-puts JSON.generate(ARGV.map do |p|
-  text = File.read(p)
-  parts = text.split(/^---\s*$\n?/, 3)
-  raise "Missing frontmatter: #{p}" unless parts.length == 3
-  h = YAML.safe_load(parts[1])
-  raise "Missing description: #{p}" unless h['description'].is_a?(String) && !h['description'].strip.empty?
-  %w[model modelConfigId].each { |key| raise "Expected blank #{key}: #{p}" unless h.key?(key) && h[key].nil? }
-  raise "Disabled role: #{p}" if h['enabled'] == false
-  raise "Empty body: #{p}" if parts[2].strip.empty?
-  {'path' => p, 'name' => h.fetch('name')}
-end)
-'''
-    directory = ROOT / ROLE_DIRECTORIES[language]
-    paths = sorted(directory.glob('*.md'))
-    roles = json.loads(subprocess.check_output(
-        ['ruby', '-e', script, *map(str, paths)], text=True))
-    assert roles, f'No agent templates found in {directory.name}/'
-    assert len({role['name'] for role in roles}) == len(roles), 'Duplicate agent names'
-    for role in roles:
-        assert re.fullmatch(r'[a-z][a-z0-9-]+', role['name'])
+    roles = []
+    names = set()
+    for path in sorted((ROOT / ROLE_DIRECTORIES[language]).glob('*.md')):
+        _, header, remainder = frontmatter_parts(path.read_bytes())
+        fields = {}
+        for line in header:
+            if not line.strip() or line.lstrip().startswith('#'):
+                continue
+            match = re.fullmatch(r'([A-Za-z][A-Za-z0-9]*):[ \t]*(.*?)\s*', line)
+            if not match or match[1] in fields:
+                raise ValueError(f'Unsupported or duplicate template field in {path}: {line.strip()}')
+            fields[match[1]] = match[2]
+        name = fields.get('name', '')
+        description = fields.get('description', 'null')
+        if not re.fullmatch(r'[a-z][a-z0-9-]+', name) or name in names:
+            raise ValueError(f'Invalid or duplicate role name in {path}')
+        description = json.loads(description)
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError(f'Missing description in {path}')
+        if any(fields.get(key) not in ('', 'null', '~') for key in MODEL_FIELDS):
+            raise ValueError(f'Expected blank model fields in {path}')
+        if fields.get('enabled') == 'false' or not ''.join(remainder[1:]).strip():
+            raise ValueError(f'Disabled or empty role in {path}')
+        names.add(name)
+        roles.append({'name': name, 'path': str(path)})
+    if not roles:
+        raise ValueError(f'No role templates found in {ROOT / ROLE_DIRECTORIES[language]}')
     return roles
 
 
 def build_rules():
-    text = (ROOT / 'main-agent-orchestration.md').read_text()
+    text = (ROOT / 'main-agent-orchestration.md').read_text(encoding='utf-8')
     chunks, current = [], ''
     for paragraph in text.strip().split('\n\n'):
         assert len(paragraph) < 1700, 'Oversized indivisible rule paragraph'
@@ -226,7 +248,7 @@ def stage_rules(connection, backup, rules):
         ON CONFLICT(scope) DO UPDATE SET generation=generation+1''', (mode,))
 
 
-def main(language='cn', app_data=None, agents_only=False):
+def main(language='cn', app_data=None, agents_only=False, state_dir=None):
     profile = Path(app_data if app_data is not None else APP_DATA).expanduser().absolute()
     agents_dir = profile / 'agents'
     db = profile / 'rules-memory/store.sqlite'
@@ -241,7 +263,8 @@ def main(language='cn', app_data=None, agents_only=False):
     roles = load_roles(language)
     rules = [] if agents_only else build_rules()
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
-    backup = ROOT / 'backups' / stamp
+    state_dir = ROOT if state_dir is None else state_dir
+    backup = state_dir / 'backups' / stamp
     (backup / 'agents').mkdir(parents=True)
     os.chmod(backup, 0o700)
     manifest = {
@@ -314,10 +337,34 @@ def main(language='cn', app_data=None, agents_only=False):
                     rules_characters=sum(len(rule['title']) + len(rule['content']) for rule in rules))
     payload = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
     atomic_write(backup / 'installation.json', payload)
-    atomic_write(ROOT / 'installation-latest.json', payload)
+    atomic_write(state_dir / 'installation-latest.json', payload)
     print(json.dumps({'status': 'installed', 'roles': len(roles), 'rules': len(rules),
                       'rules_status': manifest['rules_status'],
                       'backup': str(backup), 'runtime_reload_verified': False}, ensure_ascii=False))
+
+
+def install_download(language, app_data, agents_only):
+    """Stage only the reviewed layout of role templates and rules from GitHub."""
+    global ROOT
+    profile = app_data.expanduser().absolute()
+    with urlopen(REPO_ARCHIVE, timeout=30) as response:
+        archive_data = response.read(4 * 1024 * 1024 + 1)
+    if len(archive_data) > 4 * 1024 * 1024:
+        raise ValueError('Role archive is unexpectedly large.')
+    folder = ROLE_DIRECTORIES[language]
+    previous_root = ROOT
+    with tempfile.TemporaryDirectory(prefix='levin-roles-') as temporary, ZipFile(BytesIO(archive_data)) as archive:
+        ROOT = Path(temporary)
+        try:
+            for member in archive.infolist():
+                relative = member.filename[len('subagent-roles-main/'):] if member.filename.startswith('subagent-roles-main/') else ''
+                if relative == 'main-agent-orchestration.md' or re.fullmatch(folder + r'/[a-z0-9-]+\.md', relative):
+                    if member.file_size > 256 * 1024:
+                        raise ValueError(f'Oversized template in archive: {relative}')
+                    atomic_write(ROOT / relative, archive.read(member))
+            main(language, profile, agents_only, state_dir=profile / 'subagent-roles')
+        finally:
+            ROOT = previous_root
 
 
 if __name__ == '__main__':
@@ -329,8 +376,11 @@ if __name__ == '__main__':
                         help='Path to the existing Levin user data directory.')
     parser.add_argument('--agents-only', action='store_true',
                         help='Install role files without opening or updating the rule database.')
+    parser.add_argument('--download', action='store_true',
+                        help='Fetch templates from GitHub and keep backups in the Levin profile.')
     args = parser.parse_args()
     try:
-        main(language=args.language, app_data=args.app_data, agents_only=args.agents_only)
-    except (OSError, ValueError, sqlite3.Error) as error:
+        install = install_download if args.download else main
+        install(args.language, args.app_data, args.agents_only)
+    except (OSError, ValueError, sqlite3.Error, BadZipFile) as error:
         parser.exit(1, f'Levin installation failed: {error}\n')
