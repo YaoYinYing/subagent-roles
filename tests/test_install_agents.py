@@ -3,6 +3,7 @@ import importlib.util
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sqlite3
@@ -27,6 +28,19 @@ def document(fields='', body='new role body', newline='\n'):
 class PreserveModelSettings(unittest.TestCase):
     def setUp(self):
         self.source = document('model:\nmodelConfigId:\n')
+
+    def test_linux_prefers_native_profile_name(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            with patch.object(sys, 'platform', 'linux'), patch.dict(
+                    os.environ, {'XDG_CONFIG_HOME': str(base)}, clear=True):
+                native = base / 'levin-harness'
+                legacy = base / 'Levin Harness'
+                self.assertEqual(INSTALLER.default_app_data(), native)
+                legacy.mkdir()
+                self.assertEqual(INSTALLER.default_app_data(), legacy)
+                native.mkdir()
+                self.assertEqual(INSTALLER.default_app_data(), native)
 
     def test_configured_values_survive_and_role_body_updates(self):
         existing = document('model: "provider/model" # chosen locally\nmodelConfigId: profile-id\n', 'old body')

@@ -94,7 +94,7 @@ python3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYi
 py -3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing/subagent-roles/main/scripts/install_agents.py'; exec(compile(urllib.request.urlopen(u, timeout=30).read(), u, 'exec'), {'__name__':'__main__','__file__':'install_agents.py'})" --download
 ```
 
-Append `--language en`, `--app-data "path"`, or `--agents-only` as needed. This installation saves backups and records under `subagent-roles/` inside the Levin profile. The defaults are `~/Library/Application Support/Levin Harness` on macOS, `%APPDATA%\Levin Harness` on Windows, and `${XDG_CONFIG_HOME:-~/.config}/Levin Harness` on Linux. Use `--app-data` for a custom profile.
+Append `--language en`, `--app-data "path"`, or `--agents-only` as needed. This installation saves backups and records under `subagent-roles/` inside the Levin profile. The defaults are `~/Library/Application Support/Levin Harness` on macOS, `%APPDATA%\Levin Harness` on Windows, and `${XDG_CONFIG_HOME:-~/.config}/levin-harness` on Linux. Use `--app-data` for a custom profile.
 
 ### Install from a local checkout
 

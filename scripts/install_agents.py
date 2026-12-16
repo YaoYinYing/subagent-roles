@@ -37,6 +37,9 @@ def default_app_data():
         base = Path(os.environ.get('APPDATA') or home / 'AppData/Roaming')
     else:
         base = Path(os.environ.get('XDG_CONFIG_HOME') or home / '.config')
+        native = base / 'levin-harness'
+        legacy = base / 'Levin Harness'
+        return legacy if not native.exists() and legacy.is_dir() else native
     return base / 'Levin Harness'
 
 

@@ -94,7 +94,7 @@ python3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYi
 py -3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing/subagent-roles/main/scripts/install_agents.py'; exec(compile(urllib.request.urlopen(u, timeout=30).read(), u, 'exec'), {'__name__':'__main__','__file__':'install_agents.py'})" --download
 ```
 
-可在命令末尾添加 `--language en`、`--app-data "路径"` 或 `--agents-only`。一行安装的备份与记录保存在 Levin 数据目录下的 `subagent-roles/`。默认按平台查找 Levin 数据目录，分别为 macOS 的 `~/Library/Application Support/Levin Harness`、Windows 的 `%APPDATA%\Levin Harness` 和 Linux 的 `${XDG_CONFIG_HOME:-~/.config}/Levin Harness`。自定义配置使用 `--app-data`。
+可在命令末尾添加 `--language en`、`--app-data "路径"` 或 `--agents-only`。一行安装的备份与记录保存在 Levin 数据目录下的 `subagent-roles/`。默认按平台查找 Levin 数据目录，分别为 macOS 的 `~/Library/Application Support/Levin Harness`、Windows 的 `%APPDATA%\Levin Harness` 和 Linux 的 `${XDG_CONFIG_HOME:-~/.config}/levin-harness`。自定义配置使用 `--app-data`。
 
 ### 从本地仓库安装
 
