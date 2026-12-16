@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Twenty subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
+Twenty-one subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
 
 ## Roles and honorees
 
@@ -23,6 +23,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Grace](role/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper<br>Developed early compilers and helped design and popularize high-level languages including COBOL. [Source](https://president.yale.edu/biography-grace-murray-hopper) | Investigate compute resources, environments, submission, and system performance. |
 | [Henriette](role/henriette-document-manager.md) | Document Manager | Henriette Avram<br>Led the development of Machine-Readable Cataloging (MARC), enabling libraries to exchange bibliographic records electronically. [Source](https://www.loc.gov/loc/lcib/0605/avram.html) | Identify authoritative versions, maintain document links and provenance, and prepare archives and handoffs. |
 | [John](role/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann<br>Advanced stored-program computer architecture, helping establish the basis of modern computer design. [Source](https://www.ias.edu/ideas/electronic-computer-project) | Optimize algorithms, C/C++, CUDA, Fortran, assembly, and Linux kernel interactions. |
+| [Justin](role/justin-methods-instructor.md) | Tutorial Writer & Methods Instructor | Justin A. Lemkul<br>Authored GROMACS tutorials that teach protein molecular dynamics through reproducible exercises. [Source](https://doi.org/10.1021/acs.jpcb.4c04901) | Write hands-on tutorials, teach methods, and explain troubleshooting and result interpretation. |
 | [Leonardo](role/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci<br>Connected art and science through painting, anatomy, and engineering, leaving extensive observational and invention notebooks. [Source](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | Design coherent visuals, general charts, and cross-artifact consistency. |
 | [Marie](role/marie-specialist.md) | Specialist | Marie Curie<br>Pioneered radioactivity research and jointly discovered polonium and radium with Pierre Curie. [Source](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | Implement and validate bounded specialist tasks. |
 | [Mary](role/mary-proofreader.md) | Proofreader | Mary Somerville<br>Made mathematical astronomy more accessible through her exposition of Laplace’s work and explained the connections among the physical sciences. [Source](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | Proofread Chinese and English manuscripts, preserve scientific meaning, and flag discrepancies for the author. |
@@ -40,6 +41,7 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 - **Edwin** handles Blender projects and prefers [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) where configured. Dorothy owns Mol* scenes and Leonardo maintains shared visual conventions. The active deployment determines which tools are available.
 - **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
 - **Mary** proofreads the agreed draft or proof. Barbara owns the argument, Henriette identifies the applicable version, and Mary flags wording and consistency issues for the author.
+- **Justin** turns methods and verified workflows into worked examples for readers. Domain specialists validate the underlying method, and Ada maintains executable skills and workflows.
 - **Niels and Richard:** Niels clarifies questions, concepts, and explanatory frameworks; Richard generates new ideas and alternative routes. Use either as needed.
 - **Albert and Alan:** Albert reflects on methods and strategy at milestones; Alan independently checks specified artifacts and evidence.
 - **Marie, Grace, and John:** Marie owns domain methods and application implementation, Grace owns resources, environments, and system performance, and John owns low-level algorithms, code, compilation, and Linux kernel mechanism analysis. The main agent assigns ownership, reuses baselines, and requires correctness and actual performance evidence.
@@ -57,8 +59,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               20 English role configurations (primary)
-role_cn/                            20 Chinese configurations (local default)
+role/                               21 English role configurations (primary)
+role_cn/                            21 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -106,7 +108,7 @@ A full install requires Levin's initialized `rules-memory/store.sqlite`. If the 
 python3 scripts/install_agents.py --agents-only
 ```
 
-The script validates the twenty selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates the twenty-one selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 
