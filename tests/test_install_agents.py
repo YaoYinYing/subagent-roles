@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -23,6 +24,27 @@ SPEC.loader.exec_module(INSTALLER)
 def document(fields='', body='new role body', newline='\n'):
     return ('---\nname: test-role\n' + fields + 'skills: true\n---\n\n' + body + '\n').replace(
         '\n', newline).encode()
+
+
+class RoleCatalog(unittest.TestCase):
+    def test_readmes_link_all_roles_in_name_order(self):
+        for language, readme in [('en', 'README.md'), ('cn', 'README_CN.md')]:
+            paths = [Path(role['path']) for role in INSTALLER.load_roles(language)]
+            expected = sorted((p.stem.split('-')[0].capitalize(),
+                               p.relative_to(INSTALLER.ROOT).as_posix()) for p in paths)
+            text = (INSTALLER.ROOT / readme).read_text(encoding='utf-8')
+            links = re.findall(r'^\| \[([^\]]+)\]\((role(?:_cn)?/[^)]+)\)', text, re.M)
+            self.assertEqual(links, expected, readme)
+
+    def test_main_guide_and_skill_route_to_installed_roles(self):
+        expected = [(Path(r['path']).stem.split('-')[0].capitalize(), r['name'])
+                    for r in INSTALLER.load_roles()]
+        guide = (INSTALLER.ROOT / 'main-agent-orchestration.md').read_text(encoding='utf-8')
+        skill = (INSTALLER.ROOT / 'skills/levin-agent-orchestration/SKILL.md').read_text(
+            encoding='utf-8')
+        self.assertCountEqual(re.findall(r'^- (\w+) / `([\w-]+)` ', guide, re.M), expected)
+        self.assertCountEqual(re.findall(r'^\| (\w+) / [^|]+\| `([\w-]+)` \|', skill, re.M),
+                              expected)
 
 
 class PreserveModelSettings(unittest.TestCase):
@@ -220,8 +242,8 @@ class PreserveModelSettings(unittest.TestCase):
             en_header = INSTALLER.frontmatter_parts(en)[1]
             self.assertEqual([line for line in cn_header if not line.startswith('description:')],
                              [line for line in en_header if not line.startswith('description:')])
-            self.assertIn(b'../role/', cn)
-            self.assertIn(b'../role_cn/', en)
+            self.assertIn(f'../role/{cn_path.name})'.encode(), cn)
+            self.assertIn(f'../role_cn/{cn_path.name})'.encode(), en)
 
     def test_navigation_is_removed_while_model_settings_are_preserved(self):
         marker = ('<!-- role-language:start -->\n'

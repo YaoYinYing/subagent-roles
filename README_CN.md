@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-二十一个以科学家名字命名的 subagent、主 agent 调度指令，以及可复用的调度 skill。按任务需要选择角色，不把全部角色串成固定流水线。
+本仓库提供 25 个以科学家和发明家名字命名的 subagent，以及主 agent 调度指令和配套 skill。主 agent 根据任务选择角色，每份成果只指定一位写入者。
 
 ## 角色与致敬对象
 
@@ -20,14 +20,18 @@
 | [Edwin](role_cn/edwin-blender-specialist.md) | Blender Specialist | 埃德温·卡特穆尔（Edwin Catmull）<br>开创纹理映射技术，并与吉姆·克拉克共同提出 Catmull–Clark 细分曲面算法。 [资料](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | 可编辑的 Blender 三维场景、自动化、动画、渲染与导出核验 |
 | [Elias](role_cn/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | 伊莱亚斯·詹姆斯·科里（Elias James Corey）<br>发展有机合成的理论与方法，推动复杂有机分子的系统化合成设计。 [资料](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | 有机反应机理、选择性、条件、逆合成与失败分析 |
 | [Florence](role_cn/florence-dashboard-steward.md) | Dashboard Steward | 弗洛伦斯·南丁格尔（Florence Nightingale）<br>推动现代护理改革，并以统计分析和数据可视化促进医疗卫生改进。 [资料](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | dashboard 实施、信息维护与跟进 |
+| [Gottfried](role_cn/gottfried-legal-analyst.md) | Legal Analyst | 戈特弗里德·威廉·莱布尼茨（Gottfried Wilhelm Leibniz）<br>曾参与美因茨罗马民法的修订，发展了沿用至今的微积分记号。 [资料](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/) | 合同起草与审改、权属与许可分析、合规核查和争议准备 |
 | [Grace](role_cn/grace-compute-systems-engineer.md) | Compute Systems Engineer | 格蕾丝·霍珀（Grace Hopper）<br>开发早期编译器，并推动 COBOL 等高级编程语言的设计与普及。 [资料](https://president.yale.edu/biography-grace-murray-hopper) | 计算资源、环境、投递与系统性能 |
+| [Hedy](role_cn/hedy-patent-drafter.md) | Patent Drafter | 海蒂·拉玛（Hedy Lamarr）<br>与乔治·安泰尔共同发明了采用跳频技术的无线通信系统。 [资料](https://www.invent.org/inductees/hedy-lamarr) | 专利技术交底、权利要求书、说明书、修改依据核对与审查意见答复草拟 |
 | [Henriette](role_cn/henriette-document-manager.md) | Document Manager | 亨丽埃特·阿夫拉姆（Henriette Avram）<br>主导开发机读编目格式（MARC），让图书馆能够以电子方式交换书目记录。 [资料](https://www.loc.gov/loc/lcib/0605/avram.html) | 文档编目、版本溯源、跨文档引用维护与归档交接 |
 | [John](role_cn/john-low-level-performance-engineer.md) | Low-level Performance Engineer | 约翰·冯·诺依曼（John von Neumann）<br>推动存储程序计算机架构的发展，为现代计算机设计奠定重要基础。 [资料](https://www.ias.edu/ideas/electronic-computer-project) | C/C++、CUDA、Fortran、汇编、Linux 内核与底层算法优化 |
 | [Justin](role_cn/justin-methods-instructor.md) | Tutorial Writer & Methods Instructor | 贾斯汀·莱姆库尔（Justin A. Lemkul）<br>编写 GROMACS 教程，用可复现的练习教授蛋白质分子动力学模拟。 [资料](https://doi.org/10.1021/acs.jpcb.4c04901) | 教程写作、方法教学、实操答疑与结果解读 |
 | [Leonardo](role_cn/leonardo-visualization-designer.md) | Visualization Designer | 列奥纳多·达·芬奇（Leonardo da Vinci）<br>以绘画、解剖研究和工程设计跨越艺术与科学，留下大量观察与发明手稿。 [资料](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | 视觉表达、通用图表及一致性 |
+| [Margaret](role_cn/margaret-software-copyright.md) | Software Copyright Registration Specialist | 玛格丽特·汉密尔顿（Margaret Hamilton）<br>带领团队开发阿波罗计划的机载飞行软件，推动软件工程理念的普及。 [资料](https://science.nasa.gov/people/margaret-hamilton/) | 中国大陆软著登记申请、程序与文档鉴别材料编排、版本核对及补正 |
 | [Marie](role_cn/marie-specialist.md) | Specialist | 玛丽·居里（Marie Curie）<br>开拓放射性研究，并与皮埃尔·居里共同发现钋和镭。 [资料](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | 专业子任务的实现与验证 |
 | [Mary](role_cn/mary-proofreader.md) | Proofreader | 玛丽·萨默维尔（Mary Somerville）<br>通过阐释拉普拉斯的著作普及数学天文学，并撰文说明各物理学科之间的联系。 [资料](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | 中英双语校对、术语与引用一致性检查、作者待确认项 |
 | [Niels](role_cn/niels-conceptualizer.md) | Conceptualizer | 尼尔斯·玻尔（Niels Bohr）<br>提出玻尔原子模型，以量子化轨道解释原子结构与光谱。 [资料](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | 澄清问题、概念与候选解释 |
+| [Rachel](role_cn/rachel-humanizer.md) | Humanizer | 蕾切尔·卡森（Rachel Carson）<br>在《寂静的春天》中向公众阐明滥用农药对人类和野生动物的危害。 [资料](https://www.fws.gov/history-of-fws) | 参照作者改稿习惯润色中英文原稿，改善语气、节奏和衔接，保留事实与限定条件 |
 | [Richard](role_cn/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
 | [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
 | [Walter](role_cn/walter-quantum-chemist.md) | Quantum Chemist | 沃尔特·科恩（Walter Kohn）<br>发展密度泛函理论，为电子结构计算奠定基础。 [资料](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | 电子结构方法、反应路径与 QM/MM 建模验证 |
@@ -40,7 +44,8 @@
 - **Walter 与 David** 可协作处理良性酶研究。Walter 评估电子态、模型和能量。David 将适用结果与结构和功能证据结合，用于筛选蛋白候选。Grace 负责算力与环境，Marie 负责受派实现。
 - **Edwin** 负责 Blender 工程，优先使用已配置的 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender)。Dorothy 负责 Mol* 场景，Leonardo 维护跨成果视觉规范。
 - **Henriette、Barbara 与 Florence** 共用同一份文档入口。Henriette 管理来源、版本与附件，Barbara 组织稿件论证，Florence 在 dashboard 上跟进进度与决定。
-- **Mary** 校对约定版本的文稿或清样。Barbara 负责论证，Henriette 确认适用版本，Mary 处理语言错误和前后不一致，并标出需要作者判断的问题。
+- **Rachel** 根据目标读者和作者自己的改稿样本润色行文。**Mary** 查错并核对术语、数字与引用的一致性。只要求润色时，由 Rachel 直接交稿。
+- **Hedy** 负责专利交底与申请草稿，**Margaret** 负责软著登记与补正。**Gottfried** 处理合同、权属、许可和合规问题。例如，准备软件登记材料交 Margaret，判断能否公开仓库交 Gottfried。各角色按需核对法域和适用日期，起草不包含对外提交。
 - **Justin** 把方法和已验证的工作流程整理成供读者实作的教程。领域专家负责方法判断，Ada 维护可执行的 skill 和 workflow。
 - **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
 - **Albert 与 Alan：**Albert 在重要节点复盘方法与策略；Alan 在独立上下文中核验指定成果和证据。
@@ -57,8 +62,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               二十一个英文 Levin agent 配置（主要版本）
-role_cn/                            二十一个中文 Levin agent 配置（本机默认安装）
+role/                               25 个英文 Levin agent 配置（主要版本）
+role_cn/                            25 个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -124,7 +129,7 @@ python3 scripts/install_agents.py --app-data "/path/to/Levin profile"
 python3 scripts/install_agents.py --agents-only
 ```
 
-脚本默认验证并安装 `role_cn/` 下的二十一份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的 25 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 
@@ -150,6 +155,6 @@ python3 scripts/install_agents.py --agents-only
 python3 -B -m unittest discover -s tests -v
 ```
 
-测试覆盖模型字段保留、缺失字段状态、新建角色、重复键拒绝、语言选择及临时目录中的中英文完整同步；完整同步测试使用隔离的 SQLite 数据库，不改写本机 Levin 配置。这些检查不代表各角色已经完成模型行为或 Levin 界面的端到端验收。
+测试核对双语角色链接、排列顺序与调度标识，并覆盖模型字段保留、缺失字段状态、新建角色、重复键拒绝和语言选择。完整同步测试使用临时目录和隔离的 SQLite 数据库，不改写本机 Levin 配置。这些检查未覆盖实际模型行为或 Levin 界面。
 
 角色分工借鉴了本地 Claude Science 0.1.73 中的角色和 skill 工作流。Ada 与 Barbara 是本项目设计的角色，不表示该应用包含同名内置 agent。

@@ -75,6 +75,8 @@ Lessons、用户 Rules、用户管理的普通 skill、learned Skill 与 workflo
 - Walter 和 David 按需通过 Knowledge、文献和可用的结构入口查证。量化引擎、蛋白设计模型、结构预测运行时及模型版本均需另行核对。底层工具是否就绪由实际接口和目标环境确认。
 - Florence 维护当前状态与成果入口，不将临时进度、TODO 或每次轮询写成 Lessons。
 - Henriette 可通过 Knowledge 定位原文，按需使用随包 `pdf` 核对导出件。其他格式的编辑、渲染和版本历史需要另查实际能力。项目文档索引与 Lessons 分开维护，整理文件不自动导入知识库。
+- Rachel 直接对照目标稿和获准使用的作者修订样本，Mary 按需校对清样。`humanizer` 是角色标识，运行时无需本机同名 skill。样本不自动转为长期记忆或学习材料。
+- Hedy、Margaret 和 Gottfried 可通过公开网络核对主管机关原文，按需使用随包 `pdf` 检查文书。先确认材料可传递的范围，检索词不得透露未公开技术或个人信息。上述能力不提供专利数据库订阅、登记系统账户、电子签章或代办权限。
 - Dorothy、Rosalind 使用真实 Mol* 状态和图像，分别负责制作与独立检查。
 - Edwin 优先使用用户已配置的外部 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender)。该接口独立于上述随包清单。按当前部署的使用说明核对工具和权限。适配器可能提供 `preflight`、`scene_info`、`run_blender_script`、`capture_viewport` 和 `export_scene`，上游直连可能提供 `get_addon_status`、`get_scene_info`、`execute_blender_code` 和 `look`。仅使用当前会话已暴露的那组接口。
 - Leonardo、Barbara 复用实际可用的 dashboard、PDF 和原始成果入口，不假定存在额外写作或绘图技能。

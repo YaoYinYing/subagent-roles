@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-Twenty-one subagents named in honor of scientists, a main-agent orchestration guide, and a reusable orchestration skill. Select roles when useful rather than routing every task through a fixed pipeline.
+This repository includes 25 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
 
 ## Roles and honorees
 
@@ -20,14 +20,18 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Edwin](role/edwin-blender-specialist.md) | Blender Specialist | Edwin Catmull<br>Pioneered texture mapping and co-developed Catmull–Clark subdivision surfaces with Jim Clark. [Source](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | Build editable Blender scenes, automate 3D work, and verify renders, animations, and exports. |
 | [Elias](role/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | Elias James Corey<br>Developed the theory and methodology of organic synthesis, advancing systematic design of complex molecules. [Source](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | Assess organic mechanisms, selectivity, conditions, retrosynthesis, and failed reactions. |
 | [Florence](role/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale<br>Advanced nursing reform and used statistics and data visualization to improve healthcare. [Source](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | Implement dashboards, maintain information, and track work. |
+| [Gottfried](role/gottfried-legal-analyst.md) | Legal Analyst | Gottfried Wilhelm Leibniz<br>Worked on revising Roman civil law for Mainz and developed notation still used in differential and integral calculus. [Source](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/) | Draft and review contracts, assess ownership, licensing and compliance, and prepare for disputes. |
 | [Grace](role/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper<br>Developed early compilers and helped design and popularize high-level languages including COBOL. [Source](https://president.yale.edu/biography-grace-murray-hopper) | Investigate compute resources, environments, submission, and system performance. |
+| [Hedy](role/hedy-patent-drafter.md) | Patent Drafter | Hedy Lamarr<br>Co-invented a frequency-hopping radio communication system with George Antheil. [Source](https://www.invent.org/inductees/hedy-lamarr) | Draft invention disclosures, claims, specifications, and responses to office actions. Trace claims to the original disclosure. |
 | [Henriette](role/henriette-document-manager.md) | Document Manager | Henriette Avram<br>Led the development of Machine-Readable Cataloging (MARC), enabling libraries to exchange bibliographic records electronically. [Source](https://www.loc.gov/loc/lcib/0605/avram.html) | Identify authoritative versions, maintain document links and provenance, and prepare archives and handoffs. |
 | [John](role/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann<br>Advanced stored-program computer architecture, helping establish the basis of modern computer design. [Source](https://www.ias.edu/ideas/electronic-computer-project) | Optimize algorithms, C/C++, CUDA, Fortran, assembly, and Linux kernel interactions. |
 | [Justin](role/justin-methods-instructor.md) | Tutorial Writer & Methods Instructor | Justin A. Lemkul<br>Authored GROMACS tutorials that teach protein molecular dynamics through reproducible exercises. [Source](https://doi.org/10.1021/acs.jpcb.4c04901) | Write hands-on tutorials, teach methods, and explain troubleshooting and result interpretation. |
 | [Leonardo](role/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci<br>Connected art and science through painting, anatomy, and engineering, leaving extensive observational and invention notebooks. [Source](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | Design coherent visuals, general charts, and cross-artifact consistency. |
+| [Margaret](role/margaret-software-copyright.md) | Software Copyright Registration Specialist | Margaret Hamilton<br>Led the team that developed Apollo’s onboard flight software and helped popularize software engineering. [Source](https://science.nasa.gov/people/margaret-hamilton/) | Prepare software copyright registrations and corrections for mainland China, matching forms and deposits to the actual release. |
 | [Marie](role/marie-specialist.md) | Specialist | Marie Curie<br>Pioneered radioactivity research and jointly discovered polonium and radium with Pierre Curie. [Source](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | Implement and validate bounded specialist tasks. |
 | [Mary](role/mary-proofreader.md) | Proofreader | Mary Somerville<br>Made mathematical astronomy more accessible through her exposition of Laplace’s work and explained the connections among the physical sciences. [Source](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | Proofread Chinese and English manuscripts, preserve scientific meaning, and flag discrepancies for the author. |
 | [Niels](role/niels-conceptualizer.md) | Conceptualizer | Niels Bohr<br>Proposed the Bohr atomic model, using quantized orbits to explain atomic structure and spectra. [Source](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | Clarify questions, concepts, and candidate explanations. |
+| [Rachel](role/rachel-humanizer.md) | Humanizer | Rachel Carson<br>Explained in *Silent Spring* how the indiscriminate use of pesticides harms people and wildlife. [Source](https://www.fws.gov/history-of-fws) | Edit Chinese and English drafts for natural phrasing and rhythm while preserving the author’s voice, evidence, and uncertainty. |
 | [Richard](role/richard-brainstormer.md) | Brainstormer | Richard Feynman<br>Developed quantum electrodynamics and introduced Feynman diagrams to simplify interaction calculations. [Source](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | Generate new ideas, alternative routes, and informative explorations. |
 | [Rosalind](role/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin<br>Produced crucial X-ray diffraction evidence that helped establish the double-helical structure of DNA. [Source](https://www.kcl.ac.uk/people/rosalind-franklin) | Independently inspect structural correspondence and visual communication. |
 | [Walter](role/walter-quantum-chemist.md) | Quantum Chemist | Walter Kohn<br>Developed density functional theory, a foundation for electronic-structure calculations. [Source](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | Choose and validate electronic-structure methods, reaction paths, and QM/MM models. |
@@ -40,7 +44,8 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 - **Walter and David** can collaborate on benign enzyme projects. Walter evaluates electronic states, models, and energies. David uses applicable results alongside structural and functional evidence to select protein candidates. Grace handles compute resources, and Marie handles assigned implementation.
 - **Edwin** handles Blender projects and prefers [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) where configured. Dorothy owns Mol* scenes and Leonardo maintains shared visual conventions. The active deployment determines which tools are available.
 - **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
-- **Mary** proofreads the agreed draft or proof. Barbara owns the argument, Henriette identifies the applicable version, and Mary flags wording and consistency issues for the author.
+- **Rachel** edits prose for the intended audience using the author’s own revisions when available. **Mary** checks errors and consistency in terms, numbers, and references. For a style edit alone, Rachel delivers the revised draft directly.
+- **Hedy** drafts patent documents. **Margaret** prepares software copyright applications and corrections. **Gottfried** handles contracts, ownership, licensing, and compliance. For example, ask Margaret for a registration package and Gottfried whether the repository can be made public. Check the applicable jurisdiction and date. A drafting request grants no authority to file.
 - **Justin** turns methods and verified workflows into worked examples for readers. Domain specialists validate the underlying method, and Ada maintains executable skills and workflows.
 - **Niels and Richard:** Niels clarifies questions, concepts, and explanatory frameworks; Richard generates new ideas and alternative routes. Use either as needed.
 - **Albert and Alan:** Albert reflects on methods and strategy at milestones; Alan independently checks specified artifacts and evidence.
@@ -59,8 +64,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               21 English role configurations (primary)
-role_cn/                            21 Chinese configurations (local default)
+role/                               25 English role configurations (primary)
+role_cn/                            25 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -124,7 +129,7 @@ A full install requires Levin's initialized `rules-memory/store.sqlite`. If the 
 python3 scripts/install_agents.py --agents-only
 ```
 
-The script validates the twenty-one selected configurations, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates all 25 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 
@@ -151,6 +156,6 @@ Invocation depends on host tools and available roles. Prompts cannot create back
 python3 -B -m unittest discover -s tests -v
 ```
 
-Tests cover model-field preservation, absent fields, new agents, duplicate-key rejection, language selection, and isolated installation. Installation tests use temporary directories and SQLite databases without changing real Levin configuration. These checks do not establish end-to-end model behavior or UI acceptance.
+Tests check bilingual role links, alphabetical order, and dispatch identifiers. They also cover model-field preservation, absent fields, new agents, duplicate-key rejection, and language selection. Installation tests use temporary directories and SQLite databases without changing real Levin configuration. These checks do not establish end-to-end model behavior or UI acceptance.
 
 Role boundaries draw inspiration from roles and skill workflows found in a local Claude Science 0.1.73 package. Ada and Barbara are roles designed for this project, not claims that the app bundles agents with those names.
