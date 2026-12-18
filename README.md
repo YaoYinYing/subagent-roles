@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-This repository includes 25 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
+This repository includes 29 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
 
 ## Roles and honorees
 
@@ -24,16 +24,20 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Grace](role/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper<br>Developed early compilers and helped design and popularize high-level languages including COBOL. [Source](https://president.yale.edu/biography-grace-murray-hopper) | Investigate compute resources, environments, submission, and system performance. |
 | [Hedy](role/hedy-patent-drafter.md) | Patent Drafter | Hedy Lamarr<br>Co-invented a frequency-hopping radio communication system with George Antheil. [Source](https://www.invent.org/inductees/hedy-lamarr) | Draft invention disclosures, claims, specifications, and responses to office actions. Trace claims to the original disclosure. |
 | [Henriette](role/henriette-document-manager.md) | Document Manager | Henriette Avram<br>Led the development of Machine-Readable Cataloging (MARC), enabling libraries to exchange bibliographic records electronically. [Source](https://www.loc.gov/loc/lcib/0605/avram.html) | Identify authoritative versions, maintain document links and provenance, and prepare archives and handoffs. |
+| [Jacques](role/jacques-molecular-biologist.md) | Molecular Biologist | Jacques Monod<br>Developed the operon model with François Jacob to explain how groups of genes are regulated together. [Source](https://www.pasteur.fr/en/about-us/jacques-monod-1910-1976) | Interpret molecular genetics and gene regulation, tracing evidence from nucleic acids to proteins and phenotypes. |
 | [John](role/john-low-level-performance-engineer.md) | Low-level Performance Engineer | John von Neumann<br>Advanced stored-program computer architecture, helping establish the basis of modern computer design. [Source](https://www.ias.edu/ideas/electronic-computer-project) | Optimize algorithms, C/C++, CUDA, Fortran, assembly, and Linux kernel interactions. |
 | [Justin](role/justin-methods-instructor.md) | Tutorial Writer & Methods Instructor | Justin A. Lemkul<br>Authored GROMACS tutorials that teach protein molecular dynamics through reproducible exercises. [Source](https://doi.org/10.1021/acs.jpcb.4c04901) | Write hands-on tutorials, teach methods, and explain troubleshooting and result interpretation. |
 | [Leonardo](role/leonardo-visualization-designer.md) | Visualization Designer | Leonardo da Vinci<br>Connected art and science through painting, anatomy, and engineering, leaving extensive observational and invention notebooks. [Source](https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks) | Design coherent visuals, general charts, and cross-artifact consistency. |
+| [Manfred](role/manfred-biophysicist.md) | Biophysicist | Manfred Eigen<br>Developed relaxation methods for measuring the rates of extremely fast chemical reactions. [Source](https://www.mpinat.mpg.de/643737/portrait) | Interpret biophysical measurements and simulations, assess kinetic and thermodynamic models, and quantify uncertainty. |
 | [Margaret](role/margaret-software-copyright.md) | Software Copyright Registration Specialist | Margaret Hamilton<br>Led the team that developed Apollo’s onboard flight software and helped popularize software engineering. [Source](https://science.nasa.gov/people/margaret-hamilton/) | Prepare software copyright registrations and corrections for mainland China, matching forms and deposits to the actual release. |
 | [Marie](role/marie-specialist.md) | Specialist | Marie Curie<br>Pioneered radioactivity research and jointly discovered polonium and radium with Pierre Curie. [Source](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | Implement and validate bounded specialist tasks. |
 | [Mary](role/mary-proofreader.md) | Proofreader | Mary Somerville<br>Made mathematical astronomy more accessible through her exposition of Laplace’s work and explained the connections among the physical sciences. [Source](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | Proofread Chinese and English manuscripts, preserve scientific meaning, and flag discrepancies for the author. |
+| [Max](role/max-biochemist-structural-biologist.md) | Biochemist & Structural Biologist | Max Perutz<br>Used X-ray crystallography to resolve the three-dimensional structure of hemoglobin and the arrangement of its four subunits and heme groups. [Source](https://www.nobelprize.org/uploads/2018/06/perutz-lecture.pdf#page=13) | Relate biochemical measurements to local structural evidence for binding, catalysis, allostery, and assembly. |
 | [Niels](role/niels-conceptualizer.md) | Conceptualizer | Niels Bohr<br>Proposed the Bohr atomic model, using quantized orbits to explain atomic structure and spectra. [Source](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | Clarify questions, concepts, and candidate explanations. |
 | [Rachel](role/rachel-humanizer.md) | Humanizer | Rachel Carson<br>Explained in *Silent Spring* how the indiscriminate use of pesticides harms people and wildlife. [Source](https://www.fws.gov/history-of-fws) | Edit Chinese and English drafts for natural phrasing and rhythm while preserving the author’s voice, evidence, and uncertainty. |
 | [Richard](role/richard-brainstormer.md) | Brainstormer | Richard Feynman<br>Developed quantum electrodynamics and introduced Feynman diagrams to simplify interaction calculations. [Source](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | Generate new ideas, alternative routes, and informative explorations. |
 | [Rosalind](role/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin<br>Produced crucial X-ray diffraction evidence that helped establish the double-helical structure of DNA. [Source](https://www.kcl.ac.uk/people/rosalind-franklin) | Independently inspect structural correspondence and visual communication. |
+| [Stanley](role/stanley-molecular-cloning-specialist.md) | Molecular Cloning Specialist | Stanley Norman Cohen<br>Pioneered recombinant DNA cloning with Herbert Boyer, helping lay the foundations of modern biotechnology. [Source](https://iti.stanford.edu/profiles/stanley-cohen) | Explain cloning concepts, trace samples and construct versions, and interpret existing maps, gel images, and sequencing reports. |
 | [Walter](role/walter-quantum-chemist.md) | Quantum Chemist | Walter Kohn<br>Developed density functional theory, a foundation for electronic-structure calculations. [Source](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | Choose and validate electronic-structure methods, reaction paths, and QM/MM models. |
 
 Role files contain YAML frontmatter and complete prompts. Filenames begin with the person's name; the `name` field is Levin's role identifier. Installation uses that identifier to avoid duplicate identities. Tool settings must match the actual environment.
@@ -41,6 +45,8 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 ### Key boundaries
 
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
+- **Max** connects structural details to biochemical function. **Manfred** checks what measurements or simulations can quantify. Ask Manfred whether a curve supports a rate estimate and Max whether a conformation explains the change in rate. Dorothy builds Mol* scenes and Rosalind inspects the images.
+- **Jacques** interprets gene expression, regulation, and phenotype. **Stanley** checks clone identity, reference versions, and the scope of existing reports. When sample identity is already established, send expression questions directly to Jacques.
 - **Walter and David** can collaborate on benign enzyme projects. Walter evaluates electronic states, models, and energies. David uses applicable results alongside structural and functional evidence to select protein candidates. Grace handles compute resources, and Marie handles assigned implementation.
 - **Edwin** handles Blender projects and prefers [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) where configured. Dorothy owns Mol* scenes and Leonardo maintains shared visual conventions. The active deployment determines which tools are available.
 - **Henriette, Barbara, and Florence** share stable document links. Henriette tracks sources, versions, and attachments. Barbara shapes the argument. Florence uses those links to report progress and decisions on the dashboard.
@@ -64,8 +70,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               25 English role configurations (primary)
-role_cn/                            25 Chinese configurations (local default)
+role/                               29 English role configurations (primary)
+role_cn/                            29 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -129,7 +135,7 @@ A full install requires Levin's initialized `rules-memory/store.sqlite`. If the 
 python3 scripts/install_agents.py --agents-only
 ```
 
-The script validates all 25 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates all 29 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 
