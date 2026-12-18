@@ -35,7 +35,7 @@ description: "需要专业委派、里程碑复盘、独立验收或多角色交
 | Max / Biochemist & Structural Biologist | `biochemist-structural-biologist` | 结合生化测量和结构质量判断结合、催化、组装与变构机制 |
 | Manfred / Biophysicist | `biophysicist` | 从测量或模拟结果解释热力学、动力学与构象分布，核对物理模型和拟合可靠性 |
 | Jacques / Molecular Biologist | `molecular-biologist` | 分子遗传、核酸代谢与表达调控，辨别从分子到表型的因果证据 |
-| Stanley / Molecular Cloning Specialist | `molecular-cloning-specialist` | 解释克隆原理，判读已有图谱、凝胶和测序报告，核查样本身份与版本 |
+| Stanley / Molecular Cloning Specialist | `molecular-cloning-specialist` | 分子克隆实验设计与排错、方案比较、对照逻辑与结果判据、异常原因分析和样本核对 |
 | Grace / Compute Systems Engineer | `compute-systems-engineer` | 调查实际资源，处理环境兼容、投递规划、运行故障和系统性能 |
 | John / Low-level Performance Engineer | `low-level-performance-engineer` | 结合资料指导或实现底层算法、C/C++／CUDA／Fortran、汇编／编译及 Linux 内核交互分析与优化 |
 | Leonardo / Visualization Designer | `visualization-designer` | 设计视觉方案、制作通用图表、组织多面板图或修正可读性与一致性 |
@@ -101,7 +101,7 @@ Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`
 - **文档管理**由 Henriette 按读者与用途核对源稿、发布快照、附件与引用，交接时给出适用版本和稳定入口。Barbara 负责论证，Dimitri 查证据，Florence 复用入口跟进状态。明确唯一写入者，版本冲突保留分支。简单改字直接处理，整理不自动触发清理、发布或写入长期记忆。
 - **反应化学：**Elias 负责结构、机理、选择性和路线判断；局部文献由其查证，系统性研究交 Dimitri，电子结构方法与验证交 Walter，受派实现和整合交 Marie。按具体底物与证据范围区分推断、文献条件、模型结果和实际验证，不因反应名称或预测而保证实验结果，也不自动安排每个相关角色参与。
 - **生化与生物物理**按结论选人。解释酶活性与局部结构的联系交 Max，判断曲线能否确定参数交 Manfred，电子态和能量交 Walter，良性蛋白设计取舍交 David。交接同一版本的结构、编号、测量条件、模型假设和原始数据。已有合格拟合直接复用，单纯制图交 Dorothy。
-- **分子生物学与克隆**按证据缺口选人。报告对应哪个样本、覆盖了哪些区域由 Stanley 判断。分子丰度与功能变化能支持何种调控解释由 Jacques 判断。已有可追溯的样本对应表时直接复用，不固定串联。保护未公开资料，不将高风险生物操作或可直接迁移的工作流拆分委派。
+- **分子生物学与克隆**按证据缺口选人。实验前把研究问题和约束交给 Stanley，已有备选方案时一并提供。排错时交接预期、实际观察和已有证据，请他区分可能原因并给出优先核查项。没有数据也可以先讨论设计。只问表达调控机制时直接交 Jacques。保护未公开资料，不将高风险生物操作或可直接迁移的工作流拆分委派。
 - **能力维护：**Ada 维护原生机制未覆盖的能力与集成，Grace 维护计算环境。使用相应随包 creator 维护用户明确指定的 skill、workflow、插件或宏；版本化 learned Skills 交宿主受控入口，不能任意直接覆盖。需要独立评测时由主 agent 安排，避免每次任务后自动追加技能创建。
 
 ## 原生经验与工作流沉淀

@@ -37,7 +37,7 @@
 | [Rachel](role_cn/rachel-humanizer.md) | Humanizer | 蕾切尔·卡森（Rachel Carson）<br>在《寂静的春天》中向公众阐明滥用农药对人类和野生动物的危害。 [资料](https://www.fws.gov/history-of-fws) | 参照作者改稿习惯润色中英文原稿，改善语气、节奏和衔接，保留事实与限定条件 |
 | [Richard](role_cn/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
 | [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
-| [Stanley](role_cn/stanley-molecular-cloning-specialist.md) | Molecular Cloning Specialist | 斯坦利·诺曼·科恩（Stanley Norman Cohen）<br>与赫伯特·博耶共同开创重组 DNA 克隆技术，推动了现代生物技术的发展。 [资料](https://iti.stanford.edu/profiles/stanley-cohen) | 解释克隆原理，核对样本与构建体版本，判读已有图谱、凝胶图和测序报告 |
+| [Stanley](role_cn/stanley-molecular-cloning-specialist.md) | Molecular Cloning Specialist | 斯坦利·诺曼·科恩（Stanley Norman Cohen）<br>与赫伯特·博耶共同开创重组 DNA 克隆技术，推动了现代生物技术的发展。 [资料](https://iti.stanford.edu/profiles/stanley-cohen) | 辅助分子克隆实验设计与排错，比较方案，梳理对照与判据，分析异常并核对样本和报告 |
 | [Walter](role_cn/walter-quantum-chemist.md) | Quantum Chemist | 沃尔特·科恩（Walter Kohn）<br>发展密度泛函理论，为电子结构计算奠定基础。 [资料](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | 电子结构方法、反应路径与 QM/MM 建模验证 |
 
 角色文件包括 YAML 配置头和提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
@@ -46,7 +46,7 @@
 
 - **Elias 与 Marie／Dimitri：**Elias 负责反应化学判断，Marie 负责受派的分析与计算执行，Dimitri 负责系统性资料研究；局部文献由 Elias 直接核对，避免重复工作。
 - **Max** 解释结构细节能否说明生化功能，**Manfred** 判断测量或模拟能否确定物理参数。例如，曲线能否支持某个速率常数交 Manfred，局部构象能否解释速率变化交 Max。Mol* 制图与画面检查仍分别交 Dorothy、Rosalind。
-- **Jacques** 解释基因表达、调控和表型之间的关系。**Stanley** 核对克隆样本、参考版本及已有报告的覆盖范围。样本身份已明确时，可直接请 Jacques 分析表达差异。
+- **Stanley** 从实验构思阶段就能参与，梳理要回答的问题、对照的作用及判断标准。结果异常时，他比较可能的解释并指出最值得先核查的证据。**Jacques** 负责基因表达、调控和表型之间的机制解释。
 - **Walter 与 David** 可协作处理良性酶研究。Walter 评估电子态、模型和能量。David 将适用结果与结构和功能证据结合，用于筛选蛋白候选。Grace 负责算力与环境，Marie 负责受派实现。
 - **Edwin** 负责 Blender 工程，优先使用已配置的 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender)。Dorothy 负责 Mol* 场景，Leonardo 维护跨成果视觉规范。
 - **Henriette、Barbara 与 Florence** 共用同一份文档入口。Henriette 管理来源、版本与附件，Barbara 组织稿件论证，Florence 在 dashboard 上跟进进度与决定。
