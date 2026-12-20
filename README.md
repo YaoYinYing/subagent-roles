@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-This repository includes 31 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
+This repository includes 34 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
 
 ## Roles and honorees
 
@@ -14,11 +14,13 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Alan](role/alan-project-auditor.md) | Auditor | Alan Turing<br>Introduced the Turing machine model, laying foundations for computability theory and computer science. [Source](https://plato.stanford.edu/entries/turing/) | Independently audit artifacts and supporting evidence. |
 | [Albert](role/albert-reviewer.md) | Reviewer | Albert Einstein<br>Developed special relativity and explained the photoelectric effect through the light-quantum hypothesis. [Source](https://www.uzh.ch/en/researchinnovation/excellence/nobelprize/einstein.html) | Reflect on methods and strategy at consequential milestones. |
 | [Barbara](role/barbara-paper-narrative-editor.md) | Paper Narrative Editor | Barbara McClintock<br>Discovered transposable elements through maize genetics, showing that genetic elements can move within a genome. [Source](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | Organize manuscript contributions, arguments, and figure roles. |
+| [Ben](role/ben-ui-ux-designer.md) | UI/UX Designer | Ben Shneiderman<br>Formulated principles for direct manipulation interfaces and invented treemaps to display hierarchical data. [Source](https://www.cs.umd.edu/~ben/about.html) | Design accessible user flows, layouts, and component states. Prototype and check key interactions. |
 | [David](role/david-protein-designer.md) | Protein Design Specialist | David Baker<br>Developed computational methods for designing proteins with new structures and functions. [Source](https://www.cs.washington.edu/people/faculty/baker-david/) | Set benign protein design criteria, assess candidates, and plan validation. |
 | [Dimitri](role/dimitri-researcher.md) | Researcher | Dmitri Mendeleev<br>Developed a systematic periodic table and successfully predicted properties of undiscovered elements. [Source](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | Retrieve, verify, and synthesize evidence. |
 | [Don](role/don-product-manager.md) | Product Manager | Donald A. Norman<br>Advanced human-centered design and helped product teams apply cognitive science to everyday user experiences. [Source](https://jacobs.ucsd.edu/people/profile/donald-norman) | Prioritize user needs, scope releases, define acceptance scenarios, and evaluate product outcomes. |
 | [Dorothy](role/dorothy-molstar-visualiser.md) | MolstarVisualizer | Dorothy Hodgkin<br>Used X-ray crystallography to determine structures of important molecules including penicillin and vitamin B12. [Source](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Build Mol* scenes and produce structural visualizations. |
 | [Edwin](role/edwin-blender-specialist.md) | Blender Specialist | Edwin Catmull<br>Pioneered texture mapping and co-developed Catmull–Clark subdivision surfaces with Jim Clark. [Source](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | Build editable Blender scenes, automate 3D work, and verify renders, animations, and exports. |
+| [Elaine](role/elaine-software-test-engineer.md) | Software Test Engineer | Elaine Weyuker<br>Advanced software testing research by comparing the effectiveness and cost of testing methods in industrial settings. [Source](https://www.computer.org/profiles/elaine-weyuker) | Reproduce defects, design and run regression tests, and document failures and coverage gaps. |
 | [Elias](role/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | Elias James Corey<br>Developed the theory and methodology of organic synthesis, advancing systematic design of complex molecules. [Source](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | Assess organic mechanisms, selectivity, conditions, retrosynthesis, and failed reactions. |
 | [Florence](role/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale<br>Advanced nursing reform and used statistics and data visualization to improve healthcare. [Source](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | Implement dashboards, maintain information, and track work. |
 | [Fred](role/fred-software-architect.md) | Software Architect | Frederick P. Brooks Jr.<br>Led IBM’s System/360 and OS/360 projects and drew on those experiences to write *The Mythical Man-Month*. [Source](https://www.siggraph.org/remembering/remembering-frederick-p-brooks-jr/) | Design and review module boundaries, interface contracts, state ownership, migration, and recovery. |
@@ -35,6 +37,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Marie](role/marie-specialist.md) | Specialist | Marie Curie<br>Pioneered radioactivity research and jointly discovered polonium and radium with Pierre Curie. [Source](https://www.sciencehistory.org/education/scientific-biographies/marie-sklodowska-curie/) | Implement and validate bounded specialist tasks. |
 | [Mary](role/mary-proofreader.md) | Proofreader | Mary Somerville<br>Made mathematical astronomy more accessible through her exposition of Laplace’s work and explained the connections among the physical sciences. [Source](https://royalsociety.org/about-us/who-we-are/diversity-inclusion/influential-british-women-science/) | Proofread Chinese and English manuscripts, preserve scientific meaning, and flag discrepancies for the author. |
 | [Max](role/max-biochemist-structural-biologist.md) | Biochemist & Structural Biologist | Max Perutz<br>Used X-ray crystallography to resolve the three-dimensional structure of hemoglobin and the arrangement of its four subunits and heme groups. [Source](https://www.nobelprize.org/uploads/2018/06/perutz-lecture.pdf#page=13) | Relate biochemical measurements to local structural evidence for binding, catalysis, allostery, and assembly. |
+| [Michael](role/michael-code-reviewer.md) | Code Reviewer | Michael E. Fagan<br>Pioneered formal inspections of software designs and code at IBM to help teams find defects early. [Source](https://userweb.cs.txstate.edu/~rp31/papersSQ/Fagan76.pdf) | Trace code changes through their callers and report concrete defects with locations, triggers, and consequences. |
 | [Niels](role/niels-conceptualizer.md) | Conceptualizer | Niels Bohr<br>Proposed the Bohr atomic model, using quantized orbits to explain atomic structure and spectra. [Source](https://nbi.ku.dk/english/www/niels/bohr/bohratomet/) | Clarify questions, concepts, and candidate explanations. |
 | [Rachel](role/rachel-humanizer.md) | Humanizer | Rachel Carson<br>Explained in *Silent Spring* how the indiscriminate use of pesticides harms people and wildlife. [Source](https://www.fws.gov/history-of-fws) | Edit Chinese and English drafts for natural phrasing and rhythm while preserving the author’s voice, evidence, and uncertainty. |
 | [Richard](role/richard-brainstormer.md) | Brainstormer | Richard Feynman<br>Developed quantum electrodynamics and introduced Feynman diagrams to simplify interaction calculations. [Source](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | Generate new ideas, alternative routes, and informative explorations. |
@@ -46,7 +49,8 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 
 ### Key boundaries
 
-- **Don** recommends which user needs to address first, defines release scope, and writes acceptance scenarios. **Fred** evaluates decisions that span components. Ask Don what users should see after reconnecting and Fred how to recover the original job without submitting it twice. When the requirements and contracts are clear, Marie can implement the change directly.
+- **Don** defines the user need and acceptance criteria. **Ben** designs the interaction. **Fred** evaluates decisions that span components. For example, Don specifies that users must be able to recover their original job after a disconnect. Ben designs the pending state and recovery action. Fred determines how the system identifies the job and prevents duplicate submissions.
+- **Elaine** reproduces failures in controlled tests. **Michael** traces defects to code changes. Elaine might drop an acknowledgment and count submissions after reconnection. Michael might identify the branch that now resubmits a job instead of looking it up. Choose the role that answers the open question. If Marie’s own checks already answer it, stop there.
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
 - **Max** connects structural details to biochemical function. **Manfred** checks what measurements or simulations can quantify. Ask Manfred whether a curve supports a rate estimate and Max whether a conformation explains the change in rate. Dorothy builds Mol* scenes and Rosalind inspects the images.
 - **Stanley** can start with a research question, clarifying what controls address and how to judge outcomes. For unexpected results, he weighs competing explanations and identifies the most informative evidence to check first. **Jacques** interprets mechanisms linking gene expression, regulation, and phenotype.
@@ -73,8 +77,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               31 English role configurations (primary)
-role_cn/                            31 Chinese configurations (local default)
+role/                               34 English role configurations (primary)
+role_cn/                            34 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -138,7 +142,7 @@ A full install requires Levin's initialized `rules-memory/store.sqlite`. If the 
 python3 scripts/install_agents.py --agents-only
 ```
 
-The script validates all 31 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates all 34 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 
