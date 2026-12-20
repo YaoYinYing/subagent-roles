@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-本仓库提供 29 个以科学家和发明家名字命名的 subagent，以及主 agent 调度指令和配套 skill。主 agent 根据任务选择角色，每份成果只指定一位写入者。
+本仓库提供 31 个以科学家和发明家名字命名的 subagent，以及主 agent 调度指令和配套 skill。主 agent 根据任务选择角色，每份成果只指定一位写入者。
 
 ## 角色与致敬对象
 
@@ -16,10 +16,12 @@
 | [Barbara](role_cn/barbara-paper-narrative-editor.md) | Paper Narrative Editor | 芭芭拉·麦克林托克（Barbara McClintock）<br>通过玉米遗传学研究发现转座元件，揭示遗传因子能够在基因组中移动。 [资料](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | 论文贡献、论证顺序及图组职责 |
 | [David](role_cn/david-protein-designer.md) | Protein Design Specialist | 戴维·贝克（David Baker）<br>发展计算蛋白设计方法，用于设计具有新结构和功能的蛋白质。 [资料](https://www.cs.washington.edu/people/faculty/baker-david/) | 良性蛋白设计、候选筛选与验证规划 |
 | [Dimitri](role_cn/dimitri-researcher.md) | Researcher | 德米特里·门捷列夫（Dmitri Mendeleev）<br>建立系统性的元素周期表，并成功预测当时尚未发现元素的性质。 [资料](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | 检索、核对和综合证据 |
+| [Don](role_cn/don-product-manager.md) | Product Manager | 唐纳德·诺曼（Donald A. Norman）<br>推动以人为中心的设计，将认知科学用于改善人们使用日常产品的体验。 [资料](https://jacobs.ucsd.edu/people/profile/donald-norman) | 分析需求与用户反馈，建议版本优先级和范围，明确验收场景与效果评估方法 |
 | [Dorothy](role_cn/dorothy-molstar-visualiser.md) | MolstarVisualizer | 多萝西·霍奇金（Dorothy Hodgkin）<br>运用 X 射线晶体学解析青霉素和维生素 B12 等重要分子的结构。 [资料](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Mol* 场景与结构可视化生成 |
 | [Edwin](role_cn/edwin-blender-specialist.md) | Blender Specialist | 埃德温·卡特穆尔（Edwin Catmull）<br>开创纹理映射技术，并与吉姆·克拉克共同提出 Catmull–Clark 细分曲面算法。 [资料](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | 可编辑的 Blender 三维场景、自动化、动画、渲染与导出核验 |
 | [Elias](role_cn/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | 伊莱亚斯·詹姆斯·科里（Elias James Corey）<br>发展有机合成的理论与方法，推动复杂有机分子的系统化合成设计。 [资料](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | 有机反应机理、选择性、条件、逆合成与失败分析 |
 | [Florence](role_cn/florence-dashboard-steward.md) | Dashboard Steward | 弗洛伦斯·南丁格尔（Florence Nightingale）<br>推动现代护理改革，并以统计分析和数据可视化促进医疗卫生改进。 [资料](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | dashboard 实施、信息维护与跟进 |
+| [Fred](role_cn/fred-software-architect.md) | Software Architect | 小弗雷德里克·布鲁克斯（Frederick P. Brooks Jr.）<br>领导 IBM System/360 和 OS/360 项目，在《人月神话》中总结大型软件工程的经验。 [资料](https://www.siggraph.org/remembering/remembering-frederick-p-brooks-jr/) | 软件架构设计与评审、模块边界、接口契约、状态归属、兼容迁移与故障恢复 |
 | [Gottfried](role_cn/gottfried-legal-analyst.md) | Legal Analyst | 戈特弗里德·威廉·莱布尼茨（Gottfried Wilhelm Leibniz）<br>曾参与美因茨罗马民法的修订，发展了沿用至今的微积分记号。 [资料](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/) | 合同起草与审改、权属与许可分析、合规核查和争议准备 |
 | [Grace](role_cn/grace-compute-systems-engineer.md) | Compute Systems Engineer | 格蕾丝·霍珀（Grace Hopper）<br>开发早期编译器，并推动 COBOL 等高级编程语言的设计与普及。 [资料](https://president.yale.edu/biography-grace-murray-hopper) | 计算资源、环境、投递与系统性能 |
 | [Hedy](role_cn/hedy-patent-drafter.md) | Patent Drafter | 海蒂·拉玛（Hedy Lamarr）<br>与乔治·安泰尔共同发明了采用跳频技术的无线通信系统。 [资料](https://www.invent.org/inductees/hedy-lamarr) | 专利技术交底、权利要求书、说明书、修改依据核对与审查意见答复草拟 |
@@ -44,6 +46,7 @@
 
 ### 关键分工
 
+- **Don** 建议先解决哪些用户问题，明确版本范围和验收标准。**Fred** 评估跨模块的技术方案。例如，断线后用户应该看到什么交 Don，如何找回原任务并避免重复提交交 Fred。需求和接口都已确定时，可直接交 Marie 实现。
 - **Elias 与 Marie／Dimitri：**Elias 负责反应化学判断，Marie 负责受派的分析与计算执行，Dimitri 负责系统性资料研究；局部文献由 Elias 直接核对，避免重复工作。
 - **Max** 解释结构细节能否说明生化功能，**Manfred** 判断测量或模拟能否确定物理参数。例如，曲线能否支持某个速率常数交 Manfred，局部构象能否解释速率变化交 Max。Mol* 制图与画面检查仍分别交 Dorothy、Rosalind。
 - **Stanley** 从实验构思阶段就能参与，梳理要回答的问题、对照的作用及判断标准。结果异常时，他比较可能的解释并指出最值得先核查的证据。**Jacques** 负责基因表达、调控和表型之间的机制解释。
@@ -68,8 +71,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               29 个英文 Levin agent 配置（主要版本）
-role_cn/                            29 个中文 Levin agent 配置（本机默认安装）
+role/                               31 个英文 Levin agent 配置（主要版本）
+role_cn/                            31 个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -135,7 +138,7 @@ python3 scripts/install_agents.py --app-data "/path/to/Levin profile"
 python3 scripts/install_agents.py --agents-only
 ```
 
-脚本默认验证并安装 `role_cn/` 下的 29 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的 31 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 

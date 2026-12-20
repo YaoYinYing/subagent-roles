@@ -1,6 +1,6 @@
 ---
 name: levin-agent-orchestration
-description: "需要专业委派、里程碑复盘、独立验收或多角色交接时，为 Levin 主 agent 选择角色并避免重复调用。适用于科研、工程、写作、专利、软著与法务任务。简单直接任务不需要委派。"
+description: "需要专业委派、里程碑复盘、独立验收或多角色交接时，为 Levin 主 agent 选择角色并避免重复调用。适用于科研、产品需求、软件架构、工程、写作、专利、软著与法务任务。简单直接任务不需要委派。"
 ---
 
 # Levin 多角色调度
@@ -29,6 +29,8 @@ description: "需要专业委派、里程碑复盘、独立验收或多角色交
 | Niels / Conceptualizer | `conceptualizer` | 研究问题或概念尚不清楚，不同解释将改变方向 |
 | Richard / Brainstormer | `brainstormer` | 用户希望头脑风暴、需要新思路或替代路线；与 Niels 按需择用，不固定串联 |
 | Marie / Specialist | `specialist` | 目标和验收明确、可独立完成的领域分析或实现任务 |
+| Don / Product Manager | `product-manager` | 用户痛点与需求优先级、版本范围、产品需求文档（PRD）、验收场景与效果评估 |
+| Fred / Software Architect | `software-architect` | 跨模块架构、接口契约、状态归属、方案评审、故障恢复、兼容迁移与回退 |
 | Elias / Organic Reaction Chemist | `organic-reaction-chemist` | 具体底物的有机反应机理、选择性、条件、逆合成或失败分析，需要专业化学判断 |
 | Walter / Quantum Chemist | `quantum-chemist` | 电子结构方法选择、电子态或驻点判定、势垒解释、簇模型与 QM/MM 的取舍 |
 | David / Protein Design Specialist | `protein-designer` | 良性蛋白设计策略、候选序列与结构评估、功能验证规划 |
@@ -91,6 +93,8 @@ Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`
 
 ## 容易重复的协作
 
+- **产品决策**交 Don。提供用户原话、场景、已有证据、明确约束和待选项。要的是首版取舍时，交付范围与验收场景即可。概念含义不清交 Niels，单纯发散交 Richard，进度跟进交 Florence。主 agent 保留资源分配和对外承诺权，独立验收按需交 Alan。
+- **架构决策**交 Fred。提供已定行为、受影响的调用方、实际代码或接口版本与兼容要求。只在需求影响架构时复用 Don 的结论，契约明确的局部修复直接实现或交 Marie。资源瓶颈交 Grace，底层热点交 John。不要让产品、架构和实现成为每个改动的固定三步。
 - **视觉成果：**Leonardo 定义表达与共享视觉约定，Dorothy 实施 Mol*，Florence 实施 dashboard。Rosalind 做结构专业检查；通用图形需要独立 review 时给 Albert 明确范围。检查最终尺寸下的合成图和必要局部，数值自检、OCR 和导出成功不能代替视觉判断。只重做受影响面板及必要依赖。
 - **Blender 任务**交 Edwin。优先使用用户已配置并授权的 `mcp-for-blender`。提供原始请求，确认目标场景和写入范围。按现有接口选择 Levin 适配器或上游直连。保留未保存的工作，已有作业先核对状态。跨工具交接复用结构、变换、颜色与参考视图，最终检查交付文件。
 - **计算任务：**Marie 处理领域方法与应用，Grace 处理资源、环境、投递和系统性能，John 处理算法结构、数据布局、底层热点、编译与内核。John 复用资源与运行基线，接收数学含义和误差契约；仅需要资源诊断或普通实现时不追加底层优化。局部资料由 John 查证，系统性研究由 Dimitri 承担。同一热点设唯一修改负责人，微基准与端到端收益分别验证。环境验证按需要覆盖依赖、真实计算 witness 和按文档的小规模调用；稳定环境不重复全量检查。诊断与常规跟进明确唯一查询负责人，可在进入等待阶段后移交 Florence。

@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-This repository includes 29 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
+This repository includes 31 subagents named for scientists and inventors, a main-agent orchestration guide, and a reusable skill. The main agent selects roles by task and assigns one writer to each deliverable.
 
 ## Roles and honorees
 
@@ -16,10 +16,12 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Barbara](role/barbara-paper-narrative-editor.md) | Paper Narrative Editor | Barbara McClintock<br>Discovered transposable elements through maize genetics, showing that genetic elements can move within a genome. [Source](https://www.cshl.edu/personal-collections/barbara-mcclintock/) | Organize manuscript contributions, arguments, and figure roles. |
 | [David](role/david-protein-designer.md) | Protein Design Specialist | David Baker<br>Developed computational methods for designing proteins with new structures and functions. [Source](https://www.cs.washington.edu/people/faculty/baker-david/) | Set benign protein design criteria, assess candidates, and plan validation. |
 | [Dimitri](role/dimitri-researcher.md) | Researcher | Dmitri Mendeleev<br>Developed a systematic periodic table and successfully predicted properties of undiscovered elements. [Source](https://www.rsc.org/news/2019/january/finding-the-periodic-table) | Retrieve, verify, and synthesize evidence. |
+| [Don](role/don-product-manager.md) | Product Manager | Donald A. Norman<br>Advanced human-centered design and helped product teams apply cognitive science to everyday user experiences. [Source](https://jacobs.ucsd.edu/people/profile/donald-norman) | Prioritize user needs, scope releases, define acceptance scenarios, and evaluate product outcomes. |
 | [Dorothy](role/dorothy-molstar-visualiser.md) | MolstarVisualizer | Dorothy Hodgkin<br>Used X-ray crystallography to determine structures of important molecules including penicillin and vitamin B12. [Source](https://www.oumnh.ox.ac.uk/learn-dorothy-crowfoot-hodgkin) | Build Mol* scenes and produce structural visualizations. |
 | [Edwin](role/edwin-blender-specialist.md) | Blender Specialist | Edwin Catmull<br>Pioneered texture mapping and co-developed Catmull–Clark subdivision surfaces with Jim Clark. [Source](https://awards.acm.org/binaries/content/assets/press-releases/2020/march/turing-award-2019.pdf#page=2) | Build editable Blender scenes, automate 3D work, and verify renders, animations, and exports. |
 | [Elias](role/elias-organic-reaction-chemist.md) | Organic Reaction Chemist | Elias James Corey<br>Developed the theory and methodology of organic synthesis, advancing systematic design of complex molecules. [Source](https://www.harvard.edu/about/history/nobel-laureates/chemistry/) | Assess organic mechanisms, selectivity, conditions, retrosynthesis, and failed reactions. |
 | [Florence](role/florence-dashboard-steward.md) | Dashboard Steward | Florence Nightingale<br>Advanced nursing reform and used statistics and data visualization to improve healthcare. [Source](https://rss.org.uk/news-publication/news-publications/2020/general-news/rss-unveils-florence-nightingale-bicentenary-celeb/) | Implement dashboards, maintain information, and track work. |
+| [Fred](role/fred-software-architect.md) | Software Architect | Frederick P. Brooks Jr.<br>Led IBM’s System/360 and OS/360 projects and drew on those experiences to write *The Mythical Man-Month*. [Source](https://www.siggraph.org/remembering/remembering-frederick-p-brooks-jr/) | Design and review module boundaries, interface contracts, state ownership, migration, and recovery. |
 | [Gottfried](role/gottfried-legal-analyst.md) | Legal Analyst | Gottfried Wilhelm Leibniz<br>Worked on revising Roman civil law for Mainz and developed notation still used in differential and integral calculus. [Source](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/) | Draft and review contracts, assess ownership, licensing and compliance, and prepare for disputes. |
 | [Grace](role/grace-compute-systems-engineer.md) | Compute Systems Engineer | Grace Hopper<br>Developed early compilers and helped design and popularize high-level languages including COBOL. [Source](https://president.yale.edu/biography-grace-murray-hopper) | Investigate compute resources, environments, submission, and system performance. |
 | [Hedy](role/hedy-patent-drafter.md) | Patent Drafter | Hedy Lamarr<br>Co-invented a frequency-hopping radio communication system with George Antheil. [Source](https://www.invent.org/inductees/hedy-lamarr) | Draft invention disclosures, claims, specifications, and responses to office actions. Trace claims to the original disclosure. |
@@ -44,6 +46,7 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 
 ### Key boundaries
 
+- **Don** recommends which user needs to address first, defines release scope, and writes acceptance scenarios. **Fred** evaluates decisions that span components. Ask Don what users should see after reconnecting and Fred how to recover the original job without submitting it twice. When the requirements and contracts are clear, Marie can implement the change directly.
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
 - **Max** connects structural details to biochemical function. **Manfred** checks what measurements or simulations can quantify. Ask Manfred whether a curve supports a rate estimate and Max whether a conformation explains the change in rate. Dorothy builds Mol* scenes and Rosalind inspects the images.
 - **Stanley** can start with a research question, clarifying what controls address and how to judge outcomes. For unexpected results, he weighs competing explanations and identifies the most informative evidence to check first. **Jacques** interprets mechanisms linking gene expression, regulation, and phenotype.
@@ -70,8 +73,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               29 English role configurations (primary)
-role_cn/                            29 Chinese configurations (local default)
+role/                               31 English role configurations (primary)
+role_cn/                            31 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    Orchestration skill (Chinese)
 tests/                              Installer regression tests
@@ -135,7 +138,7 @@ A full install requires Levin's initialized `rules-memory/store.sqlite`. If the 
 python3 scripts/install_agents.py --agents-only
 ```
 
-The script validates all 29 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates all 31 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 
