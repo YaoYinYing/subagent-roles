@@ -27,6 +27,11 @@ def document(fields='', body='new role body', newline='\n'):
 
 
 class RoleCatalog(unittest.TestCase):
+    SKILLS = {
+        'en': 'skills/levin-agent-orchestration/SKILL.md',
+        'cn': 'skills_cn/levin-agent-orchestration/SKILL.md',
+    }
+
     def test_readmes_link_all_roles_in_name_order(self):
         for language, readme in [('en', 'README.md'), ('cn', 'README_CN.md')]:
             paths = [Path(role['path']) for role in INSTALLER.load_roles(language)]
@@ -36,15 +41,37 @@ class RoleCatalog(unittest.TestCase):
             links = re.findall(r'^\| \[([^\]]+)\]\((role(?:_cn)?/[^)]+)\)', text, re.M)
             self.assertEqual(links, expected, readme)
 
-    def test_main_guide_and_skill_route_to_installed_roles(self):
+    def test_readmes_link_both_skills(self):
+        for readme in ('README.md', 'README_CN.md'):
+            text = (INSTALLER.ROOT / readme).read_text(encoding='utf-8')
+            links = re.findall(r'\[[^\]]+\]\((?:\./)?([^)#]+)(?:#[^)]*)?\)', text)
+            for path in self.SKILLS.values():
+                self.assertIn(path, links, readme)
+
+    def test_bilingual_skill_frontmatter(self):
+        for language, path in self.SKILLS.items():
+            with self.subTest(path=path):
+                header = INSTALLER.frontmatter_parts((INSTALLER.ROOT / path).read_bytes())[1]
+                fields = {key: value.strip().strip("\"'") for key, value in
+                          re.findall(r'^(name|description):(.*)$', ''.join(header), re.M)}
+                self.assertEqual(fields['name'], Path(path).parent.name)
+                description = fields['description']
+                self.assertNotEqual(description.lower(), 'null')
+                if language == 'cn':
+                    self.assertRegex(description, r'[\u4e00-\u9fff]')
+                else:
+                    self.assertRegex(description, r'[A-Za-z]')
+                    self.assertNotRegex(description, r'[\u4e00-\u9fff]')
+
+    def test_main_guide_and_skills_route_to_installed_roles(self):
         expected = [(Path(r['path']).stem.split('-')[0].capitalize(), r['name'])
                     for r in INSTALLER.load_roles()]
         guide = (INSTALLER.ROOT / 'main-agent-orchestration.md').read_text(encoding='utf-8')
-        skill = (INSTALLER.ROOT / 'skills/levin-agent-orchestration/SKILL.md').read_text(
-            encoding='utf-8')
         self.assertCountEqual(re.findall(r'^- (\w+) / `([\w-]+)` ', guide, re.M), expected)
-        self.assertCountEqual(re.findall(r'^\| (\w+) / [^|]+\| `([\w-]+)` \|', skill, re.M),
-                              expected)
+        for path in self.SKILLS.values():
+            skill = (INSTALLER.ROOT / path).read_text(encoding='utf-8')
+            routes = re.findall(r'^\| *(\w+) */ *[^|\n]+\| *`([\w-]+)` *\|', skill, re.M)
+            self.assertCountEqual(routes, expected, path)
 
 
 class PreserveModelSettings(unittest.TestCase):

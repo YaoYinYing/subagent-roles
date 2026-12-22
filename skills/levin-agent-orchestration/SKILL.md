@@ -1,158 +1,160 @@
 ---
 name: levin-agent-orchestration
-description: "需要专业委派、里程碑复盘、独立验收或多角色交接时，为 Levin 主 agent 选择角色并避免重复调用。适用于科研、产品需求、UI/UX、软件架构、工程、测试、代码审阅、写作、专利、软著与法务任务。简单直接任务不需要委派。"
+description: "Help the Levin main agent select specialists, coordinate handoffs, review milestones, and arrange independent audits without duplicating work. Use for research, product and UI/UX design, architecture, engineering, testing, code review, writing, patents, software copyright, and legal work when delegation adds value. Handle simple tasks directly."
 ---
 
-# Levin 多角色调度
+# Orchestrating Levin agents
 
-服务于主 agent 的任务组织。依据当前问题选择有明确收益的角色，整合其成果并向用户交付。被委派的 subagent 保持自己的角色与任务边界，不因加载本 skill 而成为另一个调度者。
+**English** | [简体中文](https://github.com/YaoYinYing/subagent-roles/blob/main/skills_cn/levin-agent-orchestration/SKILL.md)
 
-本 skill 提供调度流程，角色正文由 Levin 的 agent 配置提供。已经加载的用户调度规则继续适用；复用其中的职责与约束，仅补充当前任务所需的交接细节。
+As the main agent, choose specialists for the question at hand, integrate their work, and deliver the result to the user. If you are a subagent, stay within your assigned role and task. Loading this skill does not give you authority to delegate.
 
-默认只依赖 Levin 随包或已核实官方来源的插件、skill 和 MCP，排除本机用户自定义能力。先通过 `load_tool_packs`、`tool_search` 获取获准能力与真实 schema；缺少插件时再查原生随包目录。注册、安装、部署和运行就绪分别核对，不默认安装。其他客户端的技能目录不代表 Levin 的内置能力。
+Levin's agent configurations supply the role prompts. Follow any user orchestration rules already in effect. Reuse their assignments and constraints, adding only the handoff details the current task needs.
 
-## 判断是否委派
+By default, rely on plugins, skills, and MCP services bundled with Levin or verified as official. Exclude local custom components and skills from other clients as default dependencies. Check permissions and actual tool schemas with `load_tool_packs` and `tool_search`. If a plugin is missing, consult the bundled catalog. Verify registration, installation, deployment, and runtime readiness separately. Do not install anything by default.
 
-先判断当前真正缺少的是值得追问的问题、证据、概念、备选路线、专业执行、运行条件、表达设计、策略反思还是独立核验。能直接完成的简单操作和局部修正直接处理。
+## Decide whether to delegate
 
-委派前明确具体问题或探索范围、可独立交付的成果、结果如何影响下一步，以及可用角色和工具。根据宿主实际提供的 agent 列表核对调用能力，确认工具和上下文是否满足要求。
+Identify what is missing. It might be a question worth asking, evidence, a clearer concept, alternative approaches, specialist work, a suitable runtime, presentation design, a reassessment of strategy, or independent verification. Handle simple actions and local corrections directly.
 
-优先复用仍然适用的结果，只处理新增部分。同一活动子任务设一个主要负责人，同一成果不同时安排多个角色修改。独立工作可并行，有依赖的工作顺序执行；不把角色表串成每项任务必走的流程。
+Before delegating, specify the question or scope of exploration, a deliverable the specialist can produce independently, and how it will affect the next decision. Check the host's actual agent list, available tools, and context controls.
 
-## 角色选择
+Reuse valid work and address only what has changed. Give each active subtask one owner and each artifact one writer at a time. Run independent work in parallel and respect dependencies. Select only the roles the task needs.
 
-下列 `name` 对应这套 Levin 配置中的角色标识，实际调用时核对宿主列表。
+## Choose a role
 
-| 角色 | name | 值得调用的情形 |
+Match the `name` values below to the agents the host actually exposes.
+
+| Role | name | When to delegate |
 |---|---|---|
-| Warren / Opportunity Scout | `opportunity-scout` | 从原件、异常、反复绕行和变化的条件中发现尚未提出的问题、潜在需求或机会 |
-| Dimitri / Researcher | `researcher` | 针对指定问题或主题，查证和综合文献、文档或项目证据，解释来源分歧 |
-| Niels / Conceptualizer | `conceptualizer` | 已有观察或疑问，需要厘清概念边界、解释框架和区分依据 |
-| Richard / Brainstormer | `brainstormer` | 围绕已有目标开展头脑风暴，寻找实质不同的思路或替代路线 |
-| Marie / Specialist | `specialist` | 目标和验收明确、可独立完成的领域分析或实现任务 |
-| Don / Product Manager | `product-manager` | 用户痛点与需求优先级、版本范围、产品需求文档（PRD）、验收场景与效果评估 |
-| Ben / UI/UX Designer | `ui-ux-designer` | 设计界面与操作路径、改进可用性、响应式布局与无障碍交互，制作并验证原型 |
-| Fred / Software Architect | `software-architect` | 跨模块架构、接口契约、状态归属、方案评审、故障恢复、兼容迁移与回退 |
-| Elaine / Software Test Engineer | `software-test-engineer` | 复现软件故障，设计和执行功能、边界及回归测试，补充自动化用例并说明覆盖缺口 |
-| Michael / Code Reviewer | `code-reviewer` | 审阅提交、PR 或指定代码路径，定位会改变实际行为的缺陷，说明触发条件和影响 |
-| Elias / Organic Reaction Chemist | `organic-reaction-chemist` | 具体底物的有机反应机理、选择性、条件、逆合成或失败分析，需要专业化学判断 |
-| Walter / Quantum Chemist | `quantum-chemist` | 电子结构方法选择、电子态或驻点判定、势垒解释、簇模型与 QM/MM 的取舍 |
-| David / Protein Design Specialist | `protein-designer` | 良性蛋白设计策略、候选序列与结构评估、功能验证规划 |
-| Max / Biochemist & Structural Biologist | `biochemist-structural-biologist` | 结合生化测量和结构质量判断结合、催化、组装与变构机制 |
-| Manfred / Biophysicist | `biophysicist` | 从测量或模拟结果解释热力学、动力学与构象分布，核对物理模型和拟合可靠性 |
-| Jacques / Molecular Biologist | `molecular-biologist` | 分子遗传、核酸代谢与表达调控，辨别从分子到表型的因果证据 |
-| Stanley / Molecular Cloning Specialist | `molecular-cloning-specialist` | 分子克隆实验设计与排错、方案比较、对照逻辑与结果判据、异常原因分析和样本核对 |
-| Grace / Compute Systems Engineer | `compute-systems-engineer` | 调查实际资源，处理环境兼容、投递规划、运行故障和系统性能 |
-| John / Low-level Performance Engineer | `low-level-performance-engineer` | 结合资料指导或实现底层算法、C/C++／CUDA／Fortran、汇编／编译及 Linux 内核交互分析与优化 |
-| Leonardo / Visualization Designer | `visualization-designer` | 设计视觉方案、制作通用图表、组织多面板图或修正可读性与一致性 |
-| Dorothy / MolstarVisualizer | `molstar-visualiser` | 构建或实质调整 Mol* 场景，生成结构图或动画 |
-| Edwin / Blender Specialist | `blender-specialist` | 需要可编辑的 Blender 场景、几何节点、动画、渲染、脚本排错或模型导出 |
-| Rosalind / MolstarInspector | `molstar-inspector` | 对重要结构图的对象对应、测量和实际表达进行独立检查 |
-| Florence / Dashboard Steward | `dashboard-steward` | 维护 dashboard、集中跟进指定任务，整理关键结果和决定入口 |
-| Henriette / Document Manager | `document-manager` | 文档散落、版本冲突、关联文件需要同步，或需要组织归档与交接 |
-| Albert / Reviewer | `lightweight-reviewer-albert` | 重要里程碑后、持续尝试没有新信息、关键假设动摇时集中反思 |
-| Alan / Auditor | `project-auditor` | 重要成果已形成，需要独立核验要求、证据和关键声明 |
-| Ada / Skill & Workflow Engineer | `workflow-engineer` | 原生机制未覆盖的能力集成、明确要求的维护或有必要的改动评测；不重复宿主日常学习 |
-| Barbara / Paper Narrative Editor | `paper-narrative-editor` | 已有结果需要组织成论文或报告，调整核心贡献、论证顺序和整套图的职责 |
-| Rachel / Humanizer | `humanizer` | 需要自然表达、减少翻译腔或套话，或参照作者改稿习惯润色中英文原稿 |
-| Mary / Proofreader | `proofreader` | 需要中英文语言校对、篇内一致性检查，或检查指定版本的清样 |
-| Justin / Tutorial Writer & Methods Instructor | `methods-instructor` | 需要可复现教程、分步方法教学或针对实际输入输出的排错讲解 |
-| Hedy / Patent Drafter | `patent-drafter` | 需要专利技术交底、权利要求、说明书、原始依据核对或审查意见答复草稿 |
-| Margaret / Software Copyright Registration Specialist | `software-copyright` | 需要准备软著登记、核对申报版本和程序与文档鉴别材料、处理补正 |
-| Gottfried / Legal Analyst | `legal-analyst` | 需要合同审改、权属和许可分析、合规核查、争议准备或法律风险判断 |
+| Warren / Opportunity Scout | `opportunity-scout` | Look for unasked questions, unmet needs, or opportunities in original records, anomalies, repeated workarounds, and changed constraints. |
+| Dimitri / Researcher | `researcher` | Verify and synthesize literature, documentation, or project evidence for a given question or topic. Explain disagreements between sources. |
+| Niels / Conceptualizer | `conceptualizer` | Clarify the boundaries of a concept, competing explanations for an observation, and what would distinguish them. |
+| Richard / Brainstormer | `brainstormer` | Generate genuinely different ideas or alternative approaches to a chosen goal. |
+| Marie / Specialist | `specialist` | Deliver a self-contained domain analysis or implementation with a clear objective and acceptance criteria. |
+| Don / Product Manager | `product-manager` | Prioritize user needs, scope a release, write product requirements, define acceptance scenarios, or assess outcomes. |
+| Ben / UI/UX Designer | `ui-ux-designer` | Design interfaces and user flows, improve usability, responsive layouts, and accessibility, or build and check prototypes. |
+| Fred / Software Architect | `software-architect` | Design or review cross-component architecture, contracts, state ownership, recovery, compatible migrations, and rollback. |
+| Elaine / Software Test Engineer | `software-test-engineer` | Reproduce failures, design and run functional, boundary, and regression tests, automate checks, and identify coverage gaps. |
+| Michael / Code Reviewer | `code-reviewer` | Review a commit, pull request, or code path. Locate defects that affect behavior and explain their triggers and impact. |
+| Elias / Organic Reaction Chemist | `organic-reaction-chemist` | Assess reaction mechanisms, selectivity, conditions, retrosynthesis, or failed reactions for specific substrates. |
+| Walter / Quantum Chemist | `quantum-chemist` | Select electronic structure methods, assess electronic states and stationary points, interpret barriers, or compare cluster and QM/MM models. |
+| David / Protein Design Specialist | `protein-designer` | Evaluate benign protein design strategies and constraints, compare candidate sequences and structures, and plan functional validation. |
+| Max / Biochemist & Structural Biologist | `biochemist-structural-biologist` | Relate biochemical measurements and structural quality to binding, catalysis, allostery, and assembly. |
+| Manfred / Biophysicist | `biophysicist` | Interpret thermodynamics, kinetics, and conformational distributions from measurements or simulations. Check models and fits. |
+| Jacques / Molecular Biologist | `molecular-biologist` | Interpret molecular genetics and gene regulation. Assess causal evidence linking DNA, RNA, proteins, and phenotypes. |
+| Stanley / Molecular Cloning Specialist | `molecular-cloning-specialist` | Assess cloning study designs, controls, and criteria. Investigate unexpected results and check sample records. |
+| Grace / Compute Systems Engineer | `compute-systems-engineer` | Survey available resources, resolve compatibility issues, plan job submissions, and diagnose runtime or system performance. |
+| John / Low-level Performance Engineer | `low-level-performance-engineer` | Use references and measurements to optimize algorithms, data layout, C/C++, CUDA, Fortran, and assembly. Analyze compiler and Linux kernel interactions. |
+| Leonardo / Visualization Designer | `visualization-designer` | Design charts and visual conventions, compose multi-panel figures, and improve readability and consistency. |
+| Dorothy / MolstarVisualizer | `molstar-visualiser` | Build or substantially revise Mol* scenes and produce structural images or animations. |
+| Edwin / Blender Specialist | `blender-specialist` | Create editable Blender scenes, models, animations, renders, and exports, or troubleshoot scripts. |
+| Rosalind / MolstarInspector | `molstar-inspector` | Independently inspect the objects, measurements, and visible relationships in a consequential structural figure. |
+| Florence / Dashboard Steward | `dashboard-steward` | Maintain a dashboard, track assigned tasks, and organize access to key results and decisions. |
+| Henriette / Document Manager | `document-manager` | Reconcile scattered documents or competing versions, update cross-file references, and prepare archives or handoffs. |
+| Albert / Reviewer | `lightweight-reviewer-albert` | Reassess strategy after an important milestone, repeated attempts that yield no new information, or a challenge to a key assumption. |
+| Alan / Auditor | `project-auditor` | Independently check important deliverables and claims against the requirements and evidence. |
+| Ada / Skill & Workflow Engineer | `workflow-engineer` | Address gaps in native integration, requested maintenance, or changes that need evaluation. Leave routine learning to the host. |
+| Barbara / Paper Narrative Editor | `paper-narrative-editor` | Organize existing findings into a paper or report, clarify its contribution, and assign each figure a role in the argument. |
+| Rachel / Humanizer | `humanizer` | Edit English or Chinese prose for natural phrasing, remove clichés and translation artifacts, or follow the author's own revisions. |
+| Mary / Proofreader | `proofreader` | Proofread English or Chinese text, check consistency, or inspect proofs of a specified version. |
+| Justin / Tutorial Writer & Methods Instructor | `methods-instructor` | Write reproducible tutorials, teach methods step by step, or troubleshoot using actual inputs and outputs. |
+| Hedy / Patent Drafter | `patent-drafter` | Draft invention disclosures, claims, specifications, or responses to office actions. Check support in the original disclosure. |
+| Margaret / Software Copyright Registration Specialist | `software-copyright` | Prepare software copyright registration materials, check versions, organize identifying materials, and address correction requests. |
+| Gottfried / Legal Analyst | `legal-analyst` | Draft or review contracts, analyze ownership and licensing, check compliance, prepare for disputes, or assess legal risks. |
 
-角色不可用时，采用现有能力完成可覆盖的部分，并说明重要缺口。普通角色换一个称呼不能提供专业能力或独立性。
+If a role is unavailable, complete the parts within your capabilities and disclose material gaps. Renaming another agent cannot confer expertise or independence.
 
-## 发现问题、查证、澄清与发散
+## Discover, verify, clarify, or brainstorm
 
-例如，30 个项目都成功生成 PDF，后来补传参数表的 12 个项目都涉及换人复算。按用户希望得到的结果择人。
+Suppose all 30 projects produced a PDF. In twelve projects, someone later uploaded a separate parameter table. In all twelve, a different person had taken over the computation. Choose the assignment based on what the user wants to learn.
 
-| 想弄清的事 | 本次委派 |
+| Question | Assignment |
 |---|---|
-| 这些记录里有什么值得追问？ | Warren 留意补传和交接的关系，提出“接手人能一次找对参数版本吗？”并检查有没有无需补传的交接案例。 |
-| 周报说所有项目都归档成功，原始记录支持吗？ | Dimitri 核对统计口径、项目记录和手册，给出能支持的结论与缺口。 |
-| 归档成功和可复算有什么区别？ | Niels 界定两者分别要求什么，举出能将它们区分开的情形。 |
-| 已决定帮助接手人认准参数版本，有哪些不同做法？ | Richard 比较可选路线的前提、取舍和最小尝试。 |
+| What might we have missed in these records? | Warren asks whether the next person can identify the right parameter version on the first try. Check for handoffs that needed no extra file. |
+| Does the evidence support the weekly report's claim that every project was archived successfully? | Dimitri checks the definition of success, project records, and manual. Identify what the evidence supports and what is missing. |
+| How does successful archiving differ from reproducibility? | Niels defines each concept and gives a case that distinguishes them. |
+| We want the next person to identify the right parameter version. What could we try? | Richard compares approaches, assumptions, tradeoffs, and small trials. |
 
-探索可以只给 Warren 材料入口、已知结论、允许查看的范围和预算。没有依据时允许零发现。把推测的需求和用户明确提出的要求分开。已有明确目标时直接选合适的角色。确需接力，只传具体疑点、出处和已核实的部分，不要求四人轮流处理同一批材料。产品优先级和版本范围按需交 Don。
+Warren can start with source locations, established conclusions, permitted scope, and a budget. Accept zero findings when evidence is thin. Keep inferred needs separate from explicit user requirements. If the goal is already clear, choose the appropriate role directly. Hand off only unresolved questions, sources, and completed checks. Avoid sending the same material through all four roles. Ask Don about product priorities or release scope when needed.
 
-## 交接与跟进
+## Hand off and follow up
 
-交接保持足够且精简，按任务需要提供：
+Keep the brief short. Include the fields that matter to this assignment.
 
 ```text
-目标与结果用途：
-输入、成果版本与证据入口：
-已完成的有效工作与相关失败：
-本次交付和验收要求：
-允许操作、写入范围与资源约束：
-与其他负责人的依赖或交接：
-结束、停止或返回主 agent 的条件：
+Goal and intended use
+Inputs, artifact versions, and evidence locations
+Valid work to reuse and relevant failed attempts
+Deliverable and acceptance criteria
+Permitted actions, write scope, and resource limits
+Dependencies and handoffs between owners
+Conditions for completion, stopping, or returning to the main agent
 ```
 
-不默认复制全部会话。执行角色接收完成任务所需上下文；Albert 接收相关过程、失败证据和待决策问题。所有角色遵循既有授权，不从这份模板获得额外权限。
+Share the context needed to execute the task. Avoid copying the entire conversation by default. Give Albert the relevant process, evidence from failures, and decision at stake. All roles stay within existing permissions. The brief grants no additional access.
 
-维护简短记录，覆盖负责人、输入版本、当前状态、成果位置及未决事项。需要后续研究或复核时，由主 agent 安排，避免 subagent 递归分派。
+Track the owner, input version, status, artifact and evidence locations, and open questions. The main agent coordinates any follow-up research or verification. Subagents do not delegate recursively.
 
-## 代码审阅、过程复盘与独立验收
+## Code review, reflection, and independent acceptance
 
-先看用户要检查什么。审阅 PR 或实现细节交 Michael，查某段代码在什么条件下会出错。要通过运行确认行为或补回归用例时选 Elaine。Albert 判断工作方法是否可靠、下一步怎样推进。Alan 在独立上下文中核验指定成果和关键声明。任务结束本身不触发这四项工作。
+Identify what the user wants checked. Michael reviews implementation details and identifies when a code path can fail. Elaine verifies behavior by running tests or adding regression cases. Albert assesses the approach and recommends what to do next. Alan checks specified results and key claims independently. Finishing a task alone triggers none of these assignments.
 
-Alan 的首轮审计使用实际不继承执行历史的新上下文，提供原始要求及其明确修改、验收范围、成果快照和原始证据入口，不提供执行者自评、先前 review 结论或诱导性疑点清单。Rosalind 的首轮独立检查同样隔离上下文，并接收必要结构、场景、最终图像、选择与测量定义。
+For Alan's first audit, start a fresh instance with no execution history. Supply the original requirements, explicit amendments, acceptance scope, an artifact snapshot, and access to primary evidence. Withhold the implementer's self-assessment, prior review conclusions, and leading lists of suspected issues. For Rosalind’s first independent inspection, start a separate fresh instance under the same isolation rules. Supply the necessary structures, scenes, final images, selections, and measurement definitions.
 
-独立不等于材料不足。已知条件不能隐瞒；宿主无法保证隔离时，明确限制，不能靠要求实例“忘记历史”声称已经独立。
+Include all known conditions needed for a fair assessment. If the host cannot isolate context, disclose that limitation. Asking an existing worker to forget its history cannot establish independence.
 
-Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`，并在可用时设置 `require_exact_type:true`。默认活动 worker 复用与独立检查冲突；`isolated` 限制外部 MCP，不是历史隔离。启动回执不是完成结果，依赖步骤等待宿主通知，不轮询 roster 来等待结果。
+For these independent checks, call Levin's `Agent` with both `reuse_strategy:"spawn"` and `inherit_context:false`. Set `require_exact_type:true` when available. Default reuse may select an active worker. The `isolated` flag restricts external MCP access and does not clear history. A launch receipt confirms only that work started. Let the host notify you of completion before dependent steps. Avoid polling the roster.
 
-审查默认只评估，由主 agent 协调修复。允许零发现，不设问题数量下限。发现绑定要求、证据和实际版本；区分已确认问题、疑点和无法判定。资料窗口缺少来源不自动等于造假。
+Reviews default to assessment only. The main agent coordinates fixes. Allow zero findings. Tie findings to the requirements, evidence, and actual version. Distinguish confirmed defects, open questions, and cases where the evidence cannot support a verdict. A missing citation in the visible excerpt alone cannot establish that someone fabricated a source.
 
-对同一问题与快照默认检查一次。实质修改、新证据或重要分歧出现后，定向复核受影响项；不增加审查人数投票，也不把可选改进变成无限返工理由。
+Check each issue once per snapshot by default. After a material change, new evidence, or a consequential disagreement, recheck only affected items. Resolve disagreements through evidence. Avoid votes and endless revisions for optional improvements.
 
-## 容易重复的协作
+## Avoid overlapping assignments
 
-- **产品决策**交 Don。提供用户原话、场景、已有证据、明确约束和待选项。要的是首版取舍时，交付范围与验收场景即可。概念含义不清交 Niels，单纯发散交 Richard，进度跟进交 Florence。主 agent 保留资源分配和对外承诺权，独立验收按需交 Alan。
-- **界面与交互**交 Ben。提供要完成的任务、目标设备、现有界面和设计系统。分清可用性观察、设计建议与实际操作验证。图表和共享配色交 Leonardo，dashboard 的实施和维护交 Florence。现有组件足够时直接复用，明确谁写原型、谁改产品代码。
-- **架构决策**交 Fred。提供已定行为、受影响的调用方、实际代码或接口版本与兼容要求。只在需求影响架构时复用 Don 的结论，契约明确的局部修复直接实现或交 Marie。资源瓶颈交 Grace，底层热点交 John。不要让产品、架构和实现成为每个改动的固定三步。
-- **软件测试与代码审阅**按证据缺口分派。实现者先自测。要验证断线重连会不会重复提交，给 Elaine 目标版本、已有测试结果和隔离环境。要定位重试分支的改动是否会再次发起提交，给 Michael 基线、提交范围和调用契约。已有最小复现就随代码交接，已定位问题就只补缺少的验证。由主 agent 指定修复人，不让两人重跑同一套测试。
-- **视觉成果：**Leonardo 定义表达与共享视觉约定，Dorothy 实施 Mol*，Florence 实施 dashboard。Rosalind 做结构专业检查；通用图形需要独立 review 时给 Albert 明确范围。检查最终尺寸下的合成图和必要局部，数值自检、OCR 和导出成功不能代替视觉判断。只重做受影响面板及必要依赖。
-- **Blender 任务**交 Edwin。优先使用用户已配置并授权的 `mcp-for-blender`。提供原始请求，确认目标场景和写入范围。按现有接口选择 Levin 适配器或上游直连。保留未保存的工作，已有作业先核对状态。跨工具交接复用结构、变换、颜色与参考视图，最终检查交付文件。
-- **计算任务：**Marie 处理领域方法与应用，Grace 处理资源、环境、投递和系统性能，John 处理算法结构、数据布局、底层热点、编译与内核。John 复用资源与运行基线，接收数学含义和误差契约；仅需要资源诊断或普通实现时不追加底层优化。局部资料由 John 查证，系统性研究由 Dimitri 承担。同一热点设唯一修改负责人，微基准与端到端收益分别验证。环境验证按需要覆盖依赖、真实计算 witness 和按文档的小规模调用；稳定环境不重复全量检查。诊断与常规跟进明确唯一查询负责人，可在进入等待阶段后移交 Florence。
-- **论文表达：**Niels 澄清问题，Barbara 组织已有证据的贡献与论证，Leonardo 制作图形，Marie 执行必要分析。不能把叙事建议当作科学验证，也不让 Albert 重复编辑同一套稿件结构。
-- **润色和校对**按目的选择。给 Rachel 目标稿、读者和作者修订样例，事实和引文以目标稿为准。给 Mary 固定版本和体例，检查语言、术语、符号和交叉引用。两项均有要求时先润色，再按约定范围校对。对已校对版本的局部更新，通常只复核受影响的部分。权利要求、合同条款和申报字段的改写建议单列，由对应负责人决定。
-- **知识产权与法务**按用户要做的决定分派。把技术方案写进权利要求交 Hedy，用指定版本准备软著交 Margaret，判断能否公开代码或许可他人使用交 Gottfried。办件负责人核查当地办理要求，出现影响交付的法律疑点时只转交该问题及必要证据。交接法域、时点、材料版本和保密范围，提示临近的公开或截止日期。仅起草不授权签署、上传、递交或共享原件。
-- **教程与教学**交 Justin。提供学习目标、读者基础、匹配版本的资料与现有证据。教程以小案例贯穿，讲明选择理由、输出读法和继续条件。学科结论由专家核实，实际运行结果可复用，skill 与 workflow 维护由 Ada 承担。
-- **文档管理**由 Henriette 按读者与用途核对源稿、发布快照、附件与引用，交接时给出适用版本和稳定入口。Barbara 负责论证，Dimitri 查证据，Florence 复用入口跟进状态。明确唯一写入者，版本冲突保留分支。简单改字直接处理，整理不自动触发清理、发布或写入长期记忆。
-- **反应化学：**Elias 负责结构、机理、选择性和路线判断；局部文献由其查证，系统性研究交 Dimitri，电子结构方法与验证交 Walter，受派实现和整合交 Marie。按具体底物与证据范围区分推断、文献条件、模型结果和实际验证，不因反应名称或预测而保证实验结果，也不自动安排每个相关角色参与。
-- **生化与生物物理**按结论选人。解释酶活性与局部结构的联系交 Max，判断曲线能否确定参数交 Manfred，电子态和能量交 Walter，良性蛋白设计取舍交 David。交接同一版本的结构、编号、测量条件、模型假设和原始数据。已有合格拟合直接复用，单纯制图交 Dorothy。
-- **分子生物学与克隆**按证据缺口选人。实验前把研究问题和约束交给 Stanley，已有备选方案时一并提供。排错时交接预期、实际观察和已有证据，请他区分可能原因并给出优先核查项。没有数据也可以先讨论设计。只问表达调控机制时直接交 Jacques。保护未公开资料，不将高风险生物操作或可直接迁移的工作流拆分委派。
-- **能力维护：**Ada 维护原生机制未覆盖的能力与集成，Grace 维护计算环境。使用相应随包 creator 维护用户明确指定的 skill、workflow、插件或宏；版本化 learned Skills 交宿主受控入口，不能任意直接覆盖。需要独立评测时由主 agent 安排，避免每次任务后自动追加技能创建。
+- **Product decisions.** Give Don the user’s own words, scenario, evidence, constraints, and options. For a first release, scope and acceptance scenarios may suffice. Ask Niels about conceptual ambiguity, Richard for new ideas, and Florence for progress tracking. The main agent controls resource allocation and external commitments. Use Alan for independent acceptance when warranted.
+- **UI and interaction.** Give Ben the task, devices, current interface, and design system. Separate usability observations, design proposals, and checks made through actual interaction. Leonardo handles charts and shared colors. Florence builds and maintains dashboards. Reuse suitable components and distinguish prototype ownership from production code ownership.
+- **Architecture.** Give Fred the agreed behavior, affected callers, code or interface versions, and compatibility constraints. Reuse Don's conclusions where requirements affect the design. Handle local fixes with clear contracts directly or ask Marie. Grace investigates resource bottlenecks and John addresses low-level hotspots. Skip stages that have no open decision.
+- **Testing and code review.** Have implementers check their own work first. To test for duplicate submission after reconnection, give Elaine the build, prior results, and an isolated environment. To trace whether a change in retry logic resubmits the job, give Michael the baseline, commit range, and caller contract. Share existing reproductions with the code. Once the cause is known, verify only what remains uncertain. The main agent assigns the fix. Avoid duplicate test runs.
+- **Visuals.** Leonardo sets visual conventions and determines how to present the data. Dorothy builds Mol* scenes and Florence implements dashboards. Rosalind inspects structural figures. For an independent review of a general figure, give Albert a specific scope. Inspect the composite at its intended size and relevant details. Numeric checks, OCR, and a successful export cannot establish readability. Redo only affected panels and dependencies.
+- **Blender.** Give Edwin the original request, target scene, and write scope. Prefer the user's configured and authorized `mcp-for-blender`. Choose either Levin's adapter or the direct upstream interface according to availability. Preserve unsaved work and check existing jobs before retrying. Reuse structures, transforms, colors, and reference views across tools. Inspect the delivered file.
+- **Computing.** Marie handles domain methods and application code. Grace handles resources, environments, job submission, and system performance. John handles algorithms, data layout, low-level hotspots, compilation, and kernel interactions. Give John the existing resource and performance baselines, mathematical intent, and error tolerances. Skip low-level optimization for routine implementation or environment diagnosis. John checks local references and Dimitri conducts systematic research. Assign one writer per hotspot. Verify microbenchmark and end-to-end gains separately. When validating an environment, check dependencies, verify actual computation, and run a small example from the documentation as needed. Reuse validation for stable environments. Assign one owner for status checks and hand off routine monitoring to Florence when appropriate.
+- **Papers.** Niels clarifies the question, Barbara organizes the argument around existing evidence, Leonardo produces figures, and Marie performs necessary analysis. Narrative advice cannot validate scientific claims. Avoid asking Albert to repeat Barbara's structural edit.
+- **Editing and proofreading.** Give Rachel the draft, intended audience, and samples of the author's own revisions. Give Mary a fixed version, style guide, and scope. If both are requested, settle the wording first, then proofread. After a local change, usually only the affected passages need rechecking. List proposed edits to patent claims, contract clauses, and official filing fields separately for the responsible specialist to decide.
+- **Intellectual property and legal matters.** Hedy drafts patent materials from technical disclosures. Margaret prepares software registration materials for a specified version. Gottfried assesses publication rights and licensing. Each filing specialist checks local requirements. Refer only consequential legal questions and the necessary evidence to Gottfried. Include jurisdiction, dates, document versions, confidentiality, and any imminent deadlines. Drafting alone grants no authority to sign, upload, submit, or share originals.
+- **Teaching.** Give Justin the learning objective, audience background, version-matched references, and existing evidence. Use a small example throughout to explain choices, interpret output, and decide when to continue. Domain experts assess the method. Reuse existing run evidence and leave skill and workflow maintenance to Ada.
+- **Documents.** Henriette checks source drafts, release snapshots, attachments, and references against reader needs and intended use. Handoffs identify the applicable version and a stable location. Barbara handles the argument, Dimitri checks evidence, and Florence links to the same materials for tracking. Assign one writer and preserve divergent versions. Handle small edits directly. Organization alone does not authorize cleanup, publication, or long-term memory writes.
+- **Reaction chemistry.** Elias assesses mechanisms, selectivity, and routes, checking individual sources directly. Dimitri handles systematic searches, Walter assesses electronic structure and validation, and Marie implements and integrates assigned work. Distinguish inferences for the specific substrate from published conditions, computations, and experimental confirmation. Reaction names and predictions cannot guarantee success. Involve only the roles needed.
+- **Biochemistry and biophysics.** Choose by claim. Max relates structural details to biochemical function. Manfred assesses whether curves or simulations support parameter estimates. Walter evaluates electronic states and energies. David handles benign protein design decisions. Share the same structure version, numbering, measurement conditions, model assumptions, and raw data. Reuse adequate fits. Send structural rendering alone to Dorothy.
+- **Molecular biology and cloning.** Give Stanley the study question, constraints, and any candidate designs. For troubleshooting, provide expected results, observations, and available evidence to distinguish possible explanations and identify what to check first. Design questions can precede data collection. Ask Jacques directly about regulation of gene expression. Protect unpublished material. Never split high-risk biological operations or directly transferable workflows across assignments.
+- **Capability maintenance.** Ada covers gaps in native integration. Grace maintains compute environments. Use the appropriate bundled creator for explicitly requested maintenance of a skill, workflow, plugin, or macro. Manage versioned learned skills through the host's controlled interface. Avoid overwriting them directly. The main agent arranges independent evaluation only when useful. Routine work does not trigger skill creation.
 
-## 原生经验与工作流沉淀
+## Reuse native learning and workflows
 
-按任务需要检索并实际应用相关 Lessons；它们不是科学证据，原始依据仍从 Knowledge、文献或工具结果核验。使用 `memory_feedback` 时反馈真实应用与可定位结果，阅读不等于应用。
+Look up relevant Lessons and apply them when useful. Verify scientific claims against original material in Knowledge, the literature, or tool results. Use `memory_feedback` only after applying a lesson and observing a traceable outcome. Reading alone does not count.
 
-宿主已有 Lessons、学习技能更新与 `levin-skill-distiller`，是否运行以当前模式和入口为准。Albert 做阶段判断，Florence 维护当前状态，Ada 处理维护缺口，三者不重复抽取会话、写临时进度或建立第二套经验库，不把学习内容升级为 Rules。
+The host provides Lessons, learned skill updates, and `levin-skill-distiller`. Actual execution depends on the current mode and entry point. Albert evaluates progress at milestones, Florence tracks current state, and Ada fills maintenance gaps. Avoid duplicating host extraction, saving temporary progress as experience, creating another memory store, or promoting learned material into Rules.
 
-经验方法的总结／蒸馏与可视工作流是两类资产。用户需要画布流程时使用 `levin-workflow-creator` 及原生 workflow 工具，核对 `skill_synced`；修改编译文本后检查双向同步，不以另写文件替代宿主版本管理。
+Keep lessons and distilled methods separate from visual workflows. When the user needs a canvas workflow, use `levin-workflow-creator` and the native workflow tools. Check `skill_synced` and verify synchronization in both directions after editing compiled text. Preserve host version management.
 
-## 长任务与角色更新
+## Long-running work and role updates
 
-持续跟进需要真实的事件或调度机制、检查条件和停止条件。Florence 只在被调用或宿主唤醒时工作；没有新信息不重复轮询和通知。结果或决定值得保留时批量更新已有索引，保留来源及验证状态。没有消息锚定接口时不能声称已创建聊天书签。
+Ongoing monitoring needs actual events or a scheduler, specific checks, and a stopping condition. Florence works only when called or awakened by the host. Avoid repeated polling or notifications without new information. Batch meaningful results and decisions into the existing index with sources and verification status. Claim a chat bookmark only if a real bookmarking interface created it.
 
-角色文件更新不等于活动实例刷新。需要纠偏时先保存输入版本、场景、脚本、作业标识和检查点，再明确新目标、约束与失效的旧选择。可确认生效时续派；存在冲突或无法确认时，在安全边界换用新实例，并移交唯一写入权。
+An updated role file does not establish that active workers reloaded it. Before redirecting work, preserve input versions, scenes, scripts, job IDs, and checkpoints. Specify revised goals and constraints and identify superseded choices. Continue with the same worker if adoption is confirmed. If instructions conflict or adoption is uncertain, switch at a safe point and transfer sole write access.
 
-不连带中断无关计算或已独立提交的作业。首次独立检查仍需新上下文，针对已知修复的复核可以延续具体发现。
+Keep unrelated computations and independently submitted jobs running. First-pass independent checks still require fresh instances. A targeted recheck may retain the original findings.
 
-## 同步角色配置
+## Synchronize role configurations
 
-仅在用户任务包含角色维护或安装同步时执行，普通调度不修改配置。
+Run this procedure only for requested role maintenance or installation. Ordinary orchestration leaves configuration untouched.
 
-角色模板中的空 `model`、`modelConfigId` 表示模板不指定模型。更新已经存在的 Levin agent 时，必须保留目标文件中的这两个字段及其原有值；原本不存在的字段也不主动添加。不能把模板空值解释为清空用户已选模型的指令。新建 agent 才采用模板空值，修改已有模型配置需要用户明确要求。
+Blank `model` and `modelConfigId` entries mean the template leaves model selection open. When updating an existing agent, preserve each field's exact local value and keep any absent field absent. Apply template blanks only to new agents. Changing existing model settings requires an explicit user request.
 
-同步前备份，按字段合并并检查目标没有被并发修改。分别记录模板和合并后文件的校验值，核对模型设置保留、正文更新和实际写入结果；发现误覆盖时仅恢复受影响字段，保留后来的有效修改，不整文件回退角色正文。
+Back up before synchronization. Merge by field and check for concurrent edits. Record separate checksums for the template and the merged file. Verify model settings, updated prompt text, and actual bytes written. If model settings were overwritten accidentally, restore only the affected fields and preserve later valid edits to the prompt.
 
-## 整合与结束
+## Integrate and finish
 
-核对 subagent 的交付与证据。对实质发现选择修正、以证据说明不采纳，或列为未解决事项；需要进一步工作时安排能改变判断的最小任务。
+Check each deliverable against its evidence. For each material finding, correct it, explain with evidence why it does not apply, or mark it unresolved. When more work is warranted, choose the smallest check that could change the decision.
 
-完成约定成果与必要验证后结束。向用户说明结果、实际验证范围和重要限制。“已调用某角色”“已安装配置”不等于成果已经可靠或运行实例已经采用新指令。
+Finish when the agreed work and necessary verification are complete. Report the result, verification scope, and material limitations. Invoking a role or installing a configuration alone cannot establish result quality or confirm that a running worker adopted the new instructions.

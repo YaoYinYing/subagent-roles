@@ -81,7 +81,8 @@ README_CN.md                        Chinese documentation
 role/                               35 English role configurations (primary)
 role_cn/                            35 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
-skills/levin-agent-orchestration/    Orchestration skill (Chinese)
+skills/levin-agent-orchestration/    English orchestration skill
+skills_cn/levin-agent-orchestration/ Chinese orchestration skill
 tests/                              Installer regression tests
 docs/                               Capability inventory (Chinese)
 main-agent-orchestration.md          Main-agent instructions (Chinese)
@@ -129,7 +130,7 @@ To explicitly install the English roles instead:
 python3 scripts/install_agents.py --language en
 ```
 
-Language selection affects role configurations only. The shared orchestration instructions, skill, and capability notes remain Chinese. Repository language-switch navigation is removed when installing prompts.
+`--language` selects the role templates only. The installer removes the language links from role prompts. The shared main-agent rules and capability notes remain in Chinese. Choose the [skill language](#orchestration-and-skill) separately.
 
 If Levin uses a different profile directory, pass that directory to the installer.
 
@@ -153,7 +154,14 @@ Backups live in `backups/`; the latest record is `installation-latest.json`. Bot
 
 Use the [main-agent orchestration guide (Chinese)](main-agent-orchestration.md) for role selection, handoffs, ownership, visualization collaboration, and stopping conditions, including the distinction between Albert's reflection and Alan's independent acceptance.
 
-The [orchestration skill (Chinese)](skills/levin-agent-orchestration/SKILL.md) can be installed or imported as the complete `skills/levin-agent-orchestration/` folder. The role installer does not install this skill. Skill frontmatter uses `name` and `description`, not agent model fields.
+Choose one edition of the skill and import its entire `levin-agent-orchestration/` folder into Levin.
+
+| Edition | Folder to import |
+|---|---|
+| [English](skills/levin-agent-orchestration/SKILL.md) | `skills/levin-agent-orchestration/` |
+| [简体中文](skills_cn/levin-agent-orchestration/SKILL.md) | `skills_cn/levin-agent-orchestration/` |
+
+Both editions use the same skill name, `levin-agent-orchestration`, and the same role IDs. Install only one edition per profile. The role installer leaves skills untouched. Each skill's frontmatter contains only `name` and `description`.
 
 Example request:
 
@@ -170,6 +178,6 @@ Invocation depends on host tools and available roles. Prompts cannot create back
 python3 -B -m unittest discover -s tests -v
 ```
 
-Tests check bilingual role links, alphabetical order, and dispatch identifiers. They also cover model-field preservation, absent fields, new agents, duplicate-key rejection, and language selection. Installation tests use temporary directories and SQLite databases without changing real Levin configuration. These checks do not establish end-to-end model behavior or UI acceptance.
+Tests check bilingual role links, alphabetical order, and the skill links and dispatch identifiers in both languages. They also cover model-field preservation, absent fields, new agents, duplicate-key rejection, and language selection. Installation tests use temporary directories and SQLite databases without changing real Levin configuration. These checks do not establish end-to-end model behavior or UI acceptance.
 
 Role boundaries draw inspiration from roles and skill workflows found in a local Claude Science 0.1.73 package. Ada and Barbara are roles designed for this project, not claims that the app bundles agents with those names.

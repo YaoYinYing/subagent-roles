@@ -81,7 +81,8 @@ role_cn/                            35 个中文 Levin agent 配置（本机默�
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
-skills/levin-agent-orchestration/    调度 skill
+skills/levin-agent-orchestration/    英文调度 skill
+skills_cn/levin-agent-orchestration/ 中文调度 skill
 tests/                              同步脚本回归测试
 docs/                               原生能力范围与角色接入说明
 main-agent-orchestration.md          完整主 agent 调度指令
@@ -129,7 +130,7 @@ python3 scripts/install_agents.py
 python3 scripts/install_agents.py --language en
 ```
 
-语言选择只影响角色配置；共享的主 agent 调度指令、skill 与原生能力说明目前仍为中文。角色文件中的语言切换导航在安装时会移除，不写入实际提示词。
+`--language` 只选择角色模板的语言。安装时会移除角色提示词里的语言切换链接。共享的主 agent 调度规则和原生能力说明仍为中文。[调度 skill 的语言](#调度与-skill)可单独选择。
 
 如果 Levin 使用自定义用户数据目录，用 `--app-data` 指定该目录。
 
@@ -153,7 +154,14 @@ python3 scripts/install_agents.py --agents-only
 
 主 agent 使用 [main-agent-orchestration.md](main-agent-orchestration.md)。其中区分 Albert 的过程复盘与 Alan 的独立验收，并约定交接、唯一负责人、可视化协作和停止条件。
 
-调度 skill 入口为 [SKILL.md](skills/levin-agent-orchestration/SKILL.md)。安装或导入时使用整个 `skills/levin-agent-orchestration/` 文件夹；角色同步脚本不安装该 skill。skill 配置头只需 `name` 和 `description`，不使用 agent 的模型字段。
+选择一种语言，将对应的整个 `levin-agent-orchestration/` 文件夹导入 Levin。
+
+| 版本 | 导入目录 |
+|---|---|
+| [简体中文](skills_cn/levin-agent-orchestration/SKILL.md) | `skills_cn/levin-agent-orchestration/` |
+| [English](skills/levin-agent-orchestration/SKILL.md) | `skills/levin-agent-orchestration/` |
+
+两版共用技能名 `levin-agent-orchestration` 和相同的角色标识，同一份 Levin 配置只需导入其中一版。角色同步脚本不会安装或更新 skill。两版 skill 的配置头均只包含 `name` 和 `description`。
 
 可用请求：
 
@@ -169,6 +177,6 @@ python3 scripts/install_agents.py --agents-only
 python3 -B -m unittest discover -s tests -v
 ```
 
-测试核对双语角色链接、排列顺序与调度标识，并覆盖模型字段保留、缺失字段状态、新建角色、重复键拒绝和语言选择。完整同步测试使用临时目录和隔离的 SQLite 数据库，不改写本机 Levin 配置。这些检查未覆盖实际模型行为或 Levin 界面。
+测试核对双语角色链接、排列顺序、两版 skill 的入口和调度标识，并覆盖模型字段保留、缺失字段状态、新建角色、重复键拒绝和语言选择。完整同步测试使用临时目录和隔离的 SQLite 数据库，不改写本机 Levin 配置。这些检查未覆盖实际模型行为或 Levin 界面。
 
 角色分工借鉴了本地 Claude Science 0.1.73 中的角色和 skill 工作流。Ada 与 Barbara 是本项目设计的角色，不表示该应用包含同名内置 agent。
