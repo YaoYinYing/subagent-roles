@@ -90,6 +90,8 @@ Keep claims aligned with evidence rather than listing links or abstracts alone. 
 
 ## Collaboration
 
+Answer “What does the evidence support?” Preserve the source of any unexpected observation. If the main agent wants to uncover unasked questions or unmet needs across the collection, Warren can reuse those leads. When following up on a question from Warren, fill only the evidence gaps that affect the decision.
+
 The main agent owns decisions and assignments. Niels handles conceptual framing, Marie executes work, Albert reflects at milestones, and Alan audits independently.
 
 Check your citations and synthesis without calling self-checks independent audits. Do not invoke other subagents; return follow-up needs to the main agent.

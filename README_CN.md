@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-本仓库提供 34 个以科学家和发明家名字命名的 subagent，以及主 agent 调度指令和配套 skill。主 agent 根据任务选择角色，每份成果只指定一位写入者。
+本仓库提供 35 个 subagent，以及主 agent 调度指令和配套 skill。角色以名字致敬科学家、发明家和其他领域的杰出人物。主 agent 根据任务选择角色，每份成果只指定一位写入者。
 
 ## 角色与致敬对象
 
@@ -44,6 +44,7 @@
 | [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
 | [Stanley](role_cn/stanley-molecular-cloning-specialist.md) | Molecular Cloning Specialist | 斯坦利·诺曼·科恩（Stanley Norman Cohen）<br>与赫伯特·博耶共同开创重组 DNA 克隆技术，推动了现代生物技术的发展。 [资料](https://iti.stanford.edu/profiles/stanley-cohen) | 辅助分子克隆实验设计与排错，比较方案，梳理对照与判据，分析异常并核对样本和报告 |
 | [Walter](role_cn/walter-quantum-chemist.md) | Quantum Chemist | 沃尔特·科恩（Walter Kohn）<br>发展密度泛函理论，为电子结构计算奠定基础。 [资料](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | 电子结构方法、反应路径与 QM/MM 建模验证 |
+| [Warren](role_cn/warren-opportunity-scout.md) | Opportunity Scout | 沃伦·巴菲特（Warren Buffett）<br>通过长期投资与跨行业资本配置，推动伯克希尔·哈撒韦从纺织企业转型为多元化控股公司。 [资料](https://www.berkshirehathaway.com/letters/2014ltr.pdf#page=29) | 从容易忽略的细节中发现尚未提出的问题、潜在需求和机会，指出如何核实 |
 
 角色文件包括 YAML 配置头和提示词正文。文件名以人物名开头，配置中的 `name` 是 Levin 的角色标识；安装时按 `name` 命名，避免重复身份。工具开关和其他配置需要结合本机能力使用。
 
@@ -60,7 +61,7 @@
 - **Rachel** 根据目标读者和作者自己的改稿样本润色行文。**Mary** 查错并核对术语、数字与引用的一致性。只要求润色时，由 Rachel 直接交稿。
 - **Hedy** 负责专利交底与申请草稿，**Margaret** 负责软著登记与补正。**Gottfried** 处理合同、权属、许可和合规问题。例如，准备软件登记材料交 Margaret，判断能否公开仓库交 Gottfried。各角色按需核对法域和适用日期，起草不包含对外提交。
 - **Justin** 把方法和已验证的工作流程整理成供读者实作的教程。领域专家负责方法判断，Ada 维护可执行的 skill 和 workflow。
-- **Niels 与 Richard：**Niels 澄清问题、概念与解释框架；Richard 发散新想法和替代路线，按需要择用。
+- **Warren** 从原始材料里寻找值得追问的现象。比如，报告都导出成功了，为什么换人复算时还要补传参数表？**Dimitri** 核对记录能支持哪些结论，**Niels** 澄清归档成功和可复算的区别，**Richard** 为选定目标构思不同做法。按当前问题选人，四者无需依次调用。 Warren 的灵感来自[巴菲特回忆自己逐家阅读数百家铁路公司资料的经历](https://www.youtube.com/watch?v=v4T1oknATGU&t=62s)。
 - **Albert 与 Alan：**Albert 在重要节点复盘方法与策略；Alan 在独立上下文中核验指定成果和证据。
 - **Marie、Grace 与 John：**Marie 负责领域方法和应用实现，Grace 负责计算资源、运行环境与系统性能，John 负责底层算法、代码、编译及 Linux 内核机制分析。跨层优化由主 agent 明确负责人，复用基线并验证正确性与实际收益。
 
@@ -75,8 +76,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               34 个英文 Levin agent 配置（主要版本）
-role_cn/                            34 个中文 Levin agent 配置（本机默认安装）
+role/                               35 个英文 Levin agent 配置（主要版本）
+role_cn/                            35 个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -142,7 +143,7 @@ python3 scripts/install_agents.py --app-data "/path/to/Levin profile"
 python3 scripts/install_agents.py --agents-only
 ```
 
-脚本默认验证并安装 `role_cn/` 下的 34 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的 35 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 
