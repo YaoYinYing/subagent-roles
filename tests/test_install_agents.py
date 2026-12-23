@@ -1,6 +1,6 @@
-"""Model settings belong to the installed agent, not the blank role template."""
-import importlib.util
+"""Check bilingual role catalogs and installations in temporary Levin profiles."""
 import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -13,17 +13,35 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 
 SPEC = importlib.util.spec_from_file_location(
     'install_agents', Path(__file__).resolve().parents[1] / 'scripts' / 'install_agents.py')
 INSTALLER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INSTALLER)
+GUIDES = {'cn': 'main-agent-orchestration_cn.md', 'en': 'main-agent-orchestration.md'}
 
 
 def document(fields='', body='new role body', newline='\n'):
     return ('---\nname: test-role\n' + fields + 'skills: true\n---\n\n' + body + '\n').replace(
         '\n', newline).encode()
+
+
+def create_rule_store(profile):
+    db = profile / 'rules-memory' / 'store.sqlite'
+    db.parent.mkdir(parents=True)
+    with contextlib.closing(sqlite3.connect(db)) as connection:
+        connection.executescript('''
+            CREATE TABLE rule_memory_entries (
+              id TEXT PRIMARY KEY,scope TEXT,kind TEXT,title TEXT,content TEXT,
+              category TEXT,status TEXT,revision INTEGER,createdAt INTEGER,
+              updatedAt INTEGER,origin TEXT,sources TEXT,fingerprint TEXT);
+            CREATE TABLE memory_settings (scope TEXT PRIMARY KEY,mode TEXT,generation INTEGER);
+            CREATE TABLE memory_preferences (id INTEGER PRIMARY KEY,mode TEXT);
+            INSERT INTO memory_settings VALUES ('personal','automatic',1);
+        ''')
+    return db
 
 
 class RoleCatalog(unittest.TestCase):
@@ -63,15 +81,46 @@ class RoleCatalog(unittest.TestCase):
                     self.assertRegex(description, r'[A-Za-z]')
                     self.assertNotRegex(description, r'[\u4e00-\u9fff]')
 
-    def test_main_guide_and_skills_route_to_installed_roles(self):
+    def test_bilingual_guides_link_to_each_other(self):
+        for stem in ('main-agent-orchestration', 'docs/levin-native-capabilities'):
+            for suffix, other in [('', '_cn'), ('_cn', '')]:
+                path = INSTALLER.ROOT / f'{stem}{suffix}.md'
+                target = re.escape(f'{Path(stem).name}{other}.md')
+                self.assertRegex(path.read_text(encoding='utf-8'),
+                                 rf'\[[^\]]+\]\((?:\./)?{target}\)', path)
+
+    def test_main_guides_and_skills_route_to_installed_roles(self):
         expected = [(Path(r['path']).stem.split('-')[0].capitalize(), r['name'])
                     for r in INSTALLER.load_roles()]
-        guide = (INSTALLER.ROOT / 'main-agent-orchestration.md').read_text(encoding='utf-8')
-        self.assertCountEqual(re.findall(r'^- (\w+) / `([\w-]+)` ', guide, re.M), expected)
+        for path in GUIDES.values():
+            guide = (INSTALLER.ROOT / path).read_text(encoding='utf-8')
+            self.assertCountEqual(re.findall(r'^- (\w+) / `([\w-]+)` ', guide, re.M), expected, path)
         for path in self.SKILLS.values():
             skill = (INSTALLER.ROOT / path).read_text(encoding='utf-8')
             routes = re.findall(r'^\| *(\w+) */ *[^|\n]+\| *`([\w-]+)` *\|', skill, re.M)
             self.assertCountEqual(routes, expected, path)
+
+    def test_rules_reproduce_selected_guide_without_navigation(self):
+        self.assertEqual(INSTALLER.build_rules(), INSTALLER.build_rules('cn'))
+        for language, prefix, scope in [('cn', 'Levin 多角色调度', '适用范围'),
+                                        ('en', 'Levin agent orchestration', 'Scope')]:
+            with self.subTest(language=language):
+                guide = (INSTALLER.ROOT / GUIDES[language]).read_text(encoding='utf-8')
+                body = guide.split('<!-- role-language:end -->', 1)[1].strip()
+                rules = INSTALLER.build_rules(language)
+                self.assertLessEqual(sum(INSTALLER.rule_length(r['title'] + r['content']) for r in rules),
+                                     12000)
+                chunks = []
+                for index, rule in enumerate(rules, 1):
+                    self.assertEqual(rule['title'], f'{prefix} {index}/{len(rules)}')
+                    self.assertLessEqual(INSTALLER.rule_length(rule['content']), 2000)
+                    notice, chunk = rule['content'].split('\n\n', 1)
+                    self.assertTrue(notice.startswith(scope), notice)
+                    self.assertIn('subagent', notice.lower())
+                    if language == 'en':
+                        self.assertNotRegex(rule['content'], r'[\u4e00-\u9fff]')
+                    chunks.append(chunk)
+                self.assertEqual('\n\n'.join(chunks), body)
 
 
 class PreserveModelSettings(unittest.TestCase):
@@ -151,7 +200,8 @@ class PreserveModelSettings(unittest.TestCase):
                 (root / directory).mkdir()
                 for source in (INSTALLER.ROOT / directory).glob('*.md'):
                     shutil.copy2(source, root / directory / source.name)
-            shutil.copy2(INSTALLER.ROOT / 'main-agent-orchestration.md', root / 'main-agent-orchestration.md')
+            for guide in GUIDES.values():
+                shutil.copy2(INSTALLER.ROOT / guide, root / guide)
             profile = Path(temporary) / 'Levin Profile #1'
             dest = profile / 'agents'
             existing = document('model: provider/local-model\nmodelConfigId: chosen-profile\n', 'old body')
@@ -159,18 +209,7 @@ class PreserveModelSettings(unittest.TestCase):
                 dest.mkdir(parents=True)
                 (dest / 'researcher.md').write_bytes(existing)
                 (dest / 'project-auditor.md').write_bytes(document(body='previous auditor'))
-            db = profile / 'rules-memory' / 'store.sqlite'
-            db.parent.mkdir(parents=True)
-            with sqlite3.connect(db) as connection:
-                connection.executescript('''
-                    CREATE TABLE rule_memory_entries (
-                      id TEXT PRIMARY KEY,scope TEXT,kind TEXT,title TEXT,content TEXT,
-                      category TEXT,status TEXT,revision INTEGER,createdAt INTEGER,
-                      updatedAt INTEGER,origin TEXT,sources TEXT,fingerprint TEXT);
-                    CREATE TABLE memory_settings (scope TEXT PRIMARY KEY,mode TEXT,generation INTEGER);
-                    CREATE TABLE memory_preferences (id INTEGER PRIMARY KEY,mode TEXT);
-                    INSERT INTO memory_settings VALUES ('personal','automatic',1);
-                ''')
+            db = create_rule_store(profile)
             with patch.multiple(INSTALLER, ROOT=root, APP_DATA=profile):
                 with contextlib.redirect_stdout(io.StringIO()):
                     if language == 'cn' and not first_install:
@@ -187,9 +226,13 @@ class PreserveModelSettings(unittest.TestCase):
             directory = INSTALLER.ROLE_DIRECTORIES[language]
             self.assertEqual(manifest['rules_status'], 'installed')
             self.assertEqual(manifest['rules_database'], str(db))
-            with sqlite3.connect(db) as connection:
-                self.assertEqual(connection.execute('SELECT count(*) FROM rule_memory_entries').fetchone()[0],
-                                 manifest['rules_count'])
+            self.assertEqual(manifest['rules_language'], language)
+            self.assertEqual(manifest['rules_source'], GUIDES[language])
+            expected_rules = INSTALLER.build_rules(language)
+            self.assertEqual(manifest['rules_count'], len(expected_rules))
+            with contextlib.closing(sqlite3.connect(db)) as connection:
+                rows = connection.execute('SELECT id,title,content FROM rule_memory_entries').fetchall()
+                self.assertCountEqual(rows, [(r['id'], r['title'], r['content']) for r in expected_rules])
             self.assertEqual(manifest['role_language'], language)
             self.assertEqual(manifest['role_source_directory'], directory)
             self.assertTrue(all(Path(row['source']).parent.name == directory
@@ -245,6 +288,8 @@ class PreserveModelSettings(unittest.TestCase):
             manifest = json.loads((root / 'installation-latest.json').read_text())
             self.assertEqual(manifest['rules_count'], 0)
             self.assertIsNone(manifest['rules_database'])
+            self.assertIsNone(manifest['rules_language'])
+            self.assertIsNone(manifest['rules_source'])
             self.assertEqual(len(list((profile / 'agents').glob('*.md'))), len(manifest['roles']))
             self.assertFalse((profile / 'rules-memory').exists())
 
@@ -287,6 +332,80 @@ class PreserveModelSettings(unittest.TestCase):
     def test_unknown_language_is_rejected(self):
         with self.assertRaisesRegex(ValueError, 'Unsupported role language'):
             INSTALLER.load_roles('unknown')
+        with self.assertRaisesRegex(ValueError, 'Unsupported rule language'):
+            INSTALLER.build_rules('unknown')
+
+
+class DownloadInstall(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.profile = Path(temporary.name)
+        self.db = create_rule_store(self.profile)
+        self.state = self.profile / 'subagent-roles'
+        self.agent = self.profile / 'agents' / 'researcher.md'
+
+    def download(self, language, guides=('cn', 'en'), agents_only=False):
+        archive = io.BytesIO()
+        with ZipFile(archive, 'w') as bundle:
+            files = [f'{directory}/dimitri-researcher.md' for directory in INSTALLER.ROLE_DIRECTORIES.values()]
+            for name in files + [GUIDES[key] for key in guides]:
+                bundle.write(INSTALLER.ROOT / name, f'subagent-roles-main/{name}')
+        archive.seek(0)
+        with patch.object(INSTALLER, 'urlopen', return_value=archive):
+            INSTALLER.install_download(language, self.profile, agents_only)
+
+    def test_switch_languages_preserves_user_rule_models_and_backups(self):
+        user = ('other-id', 'Levin 多角色调度 99/99', 'Keep my rule')
+        with contextlib.closing(sqlite3.connect(self.db)) as connection:
+            connection.execute('''INSERT INTO rule_memory_entries (id,title,content,scope,kind,status)
+                                  VALUES (?,?,?,'personal','rule','active')''', user)
+            connection.commit()
+        before = document('model: local/model\nmodelConfigId: my-profile\n')
+        self.agent.parent.mkdir()
+        self.agent.write_bytes(before)
+        previous = []
+        for language in ('cn', 'en', 'cn'):
+            with self.subTest(language=language), contextlib.redirect_stdout(io.StringIO()):
+                if not previous:
+                    INSTALLER.main(app_data=self.profile, state_dir=self.state)
+                else:
+                    self.download(language)
+                manifest = json.loads((self.state / 'installation-latest.json').read_bytes())
+                self.assertEqual(manifest['rules_language'], language)
+                self.assertEqual(manifest['rules_source'], GUIDES[language])
+                backup = Path(manifest['backup_directory'])
+                self.assertEqual((backup / 'agents' / self.agent.name).read_bytes(), before)
+                installed = self.agent.read_bytes()
+                self.assertEqual(INSTALLER.model_field_blocks(installed), INSTALLER.model_field_blocks(before))
+                self.assertIn('你的名字是 Dimitri' if language == 'cn' else 'You are Dimitri', installed.decode())
+                saved = json.loads((backup / 'rule-state-before.json').read_bytes())
+                self.assertCountEqual([(r['id'], r['title'], r['content']) for r in saved['previous_rules']
+                                       if r['status'] == 'active'], previous)
+                rules = INSTALLER.build_rules(language)
+                self.assertEqual(json.loads((backup / 'rules-after.json').read_bytes()), rules)
+                expected = [(r['id'], r['title'], r['content']) for r in rules]
+                with contextlib.closing(sqlite3.connect(self.db)) as connection:
+                    active = connection.execute(
+                        "SELECT id,title,content FROM rule_memory_entries WHERE status='active'").fetchall()
+                self.assertCountEqual(active, [user, *expected])
+                before, previous = installed, expected
+
+    def test_missing_selected_guide_fails_before_writes_unless_agents_only(self):
+        original = self.db.read_bytes()
+        with self.assertRaisesRegex((FileNotFoundError, ValueError), re.escape(GUIDES['cn'])):
+            self.download('cn', guides=('en',))
+        self.assertFalse(self.agent.parent.exists())
+        self.assertFalse(self.state.exists())
+        self.assertEqual(self.db.read_bytes(), original)
+        with patch.object(sqlite3, 'connect', side_effect=AssertionError), contextlib.redirect_stdout(io.StringIO()):
+            self.download('cn', guides=(), agents_only=True)
+        manifest = json.loads((self.state / 'installation-latest.json').read_bytes())
+        self.assertEqual(manifest['rules_status'], 'skipped')
+        self.assertIsNone(manifest['rules_language'])
+        self.assertIsNone(manifest['rules_source'])
+        self.assertTrue(self.agent.is_file())
+        self.assertEqual(self.db.read_bytes(), original)
 
 
 if __name__ == '__main__':

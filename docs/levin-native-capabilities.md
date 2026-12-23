@@ -1,91 +1,93 @@
-# Levin 原生能力与角色接入
+# Native Levin capabilities and role responsibilities
 
-此清单用于区分角色判断与宿主能力，避免重复建设。核对范围仅限 Levin 应用随包内容，不包含用户全局／项目自定义插件、skill、MCP，也不包含其他 agent 客户端的技能目录。排除依赖不表示应删除或禁用用户组件。
+**English** | [简体中文](levin-native-capabilities_cn.md)
 
-## 核对范围
+This inventory distinguishes the judgments each role makes from the capabilities Levin provides so that roles can reuse existing tools. The review covered only components shipped with Levin. It excluded custom plugins, skills, and MCP services configured globally or per project, as well as skill directories belonging to other agent clients. Excluding these dependencies does not imply that users should remove or disable them.
 
-- 核对日期：2026-12-12。
-- 安装构建：Levin Harness `2.1123.1`。
-- `Contents/Resources/app.asar` SHA-256：`f6e33d08605525e35b950b2eb349cd656ffd88554fddaa9462ec31bfa266840e`。
-- 主进程成员：`dist-electron/mainApplication-CPqkNlQo.js`，SHA-256 `c153409a52dc260d7565770f3107f6e6a5187b0852a49b7a163f547c44519762`。
-- worker 成员：`dist-electron/agent-service-agent-service-worker-ClxKDPhK.js`，SHA-256 `5485c9073881a88f81d20d6051193f442b8ede41790512102b179e562e0d7fca`。
-- 另核对 `Contents/Resources/bundled-skills/`、`bundled-plugin-packages/` 和 `prompts/domain-tool-usage/molstar.md`。
+## Scope of the review
 
-以上是静态能力与接口约定，不证明当前用户已启用、授权或实际运行成功。`extensions:true`、`skills:true` 也不保证连接器、脚本依赖或计算环境就绪。
+- The review took place on 2026-12-12.
+- The installed build was Levin Harness `2.1123.1`.
+- `Contents/Resources/app.asar` had SHA-256 hash `f6e33d08605525e35b950b2eb349cd656ffd88554fddaa9462ec31bfa266840e`.
+- The main process file `dist-electron/mainApplication-CPqkNlQo.js` had SHA-256 hash `c153409a52dc260d7565770f3107f6e6a5187b0852a49b7a163f547c44519762`.
+- The worker file `dist-electron/agent-service-agent-service-worker-ClxKDPhK.js` had SHA-256 hash `5485c9073881a88f81d20d6051193f442b8ede41790512102b179e562e0d7fca`.
+- The review also covered `Contents/Resources/bundled-skills/`, `bundled-plugin-packages/`, and `prompts/domain-tool-usage/molstar.md`.
 
-REA 对 `package.json` 做了范围明确的静态分析；下文行为映射另外依据经过成员哈希核对的代码与随包说明。ASAR 的两个 unpacked SQLite 原生模块有声明哈希与实际字节不一致，已按 `record-and-continue` 标为不可信；本次未执行这些模块，也不依赖其执行结果证明功能。
+Static inspection establishes which capabilities and interface contracts the build contains. It cannot establish whether the current user has enabled, authorized, or successfully used them. Even with `extensions:true` and `skills:true`, connectors, script dependencies, and compute environments may still need setup.
 
-## 随包 skill
+REA performed a narrowly scoped static analysis of `package.json`. The behavior described below also draws on code from archive members whose hashes were verified and on bundled documentation. The hashes of two unpacked native SQLite modules differed from those declared in the ASAR. Under `record-and-continue`, both were marked untrusted. The review neither ran these modules nor relied on their output as evidence of functionality.
 
-以下七个 skill 直接位于 `Contents/Resources/bundled-skills/<name>/SKILL.md`；使用时仍检查当前目录和前提。
+## Bundled skills
 
-| skill | 用途 | 对应角色 |
+Levin ships seven skills directly under `Contents/Resources/bundled-skills/<name>/SKILL.md`. Check the current directory contents and prerequisites before use.
+
+| Skill | Purpose | Role |
 |---|---|---|
-| `levin-skill-creator` | 创建、更新、验证用户管理的普通 skill | Ada，明确需要能力维护时使用 |
-| `levin-skill-distiller` | 以 Lessons 为依据压缩、合并兼容的 learned Skills | 宿主学习／蒸馏机制；Ada 不重复日常抽取 |
-| `levin-workflow-creator` | 可视工作流与编译 skill 的创建、修改和双向同步 | Ada，主 agent 安排流程执行 |
-| `levin-dashboard-creator` | 带输入约定的模板与可追溯 dashboard 结果 | Florence，Leonardo 提供视觉约定 |
-| `levin-molstar-macro-creator` | 可复用的 Mol* 宏 | Dorothy；Ada 只处理宏维护或集成问题 |
-| `levin-plugin-creator` | 插件创建、交付、部署与验证流程 | Ada；科学执行由 Marie，计算条件由 Grace |
-| `pdf` | PDF 读取、生成与渲染检查 | Dimitri、Barbara、Henriette、Leonardo、Mary，按需使用 |
+| `levin-skill-creator` | Create, update, and validate ordinary user-managed skills | Ada, when a capability explicitly needs maintenance |
+| `levin-skill-distiller` | Use Lessons to condense and merge compatible learned Skills | The host handles learning and distillation. Ada does not repeat routine extraction. |
+| `levin-workflow-creator` | Create, edit, and synchronize visual workflows and compiled skills in both directions | Ada maintains them. The main agent coordinates execution. |
+| `levin-dashboard-creator` | Create templates with defined inputs and generate traceable dashboard results | Florence, with visual conventions from Leonardo |
+| `levin-molstar-macro-creator` | Create reusable Mol* macros | Dorothy. Ada handles only macro maintenance or integration issues. |
+| `levin-plugin-creator` | Create, deliver, deploy, and validate plugins | Ada handles plugins, Marie runs scientific tasks, and Grace checks compute prerequisites. |
+| `pdf` | Read and generate PDFs and check their rendering | Dimitri, Barbara, Henriette, Leonardo, and Mary as needed |
 
-这七个 skill 中没有通用的 scientific-writing、scientific-visualization、docx 或 pptx。不能将其他客户端的同名技能当作 Levin 随包能力。PDF 工具链等依赖需要实际检查。
+The seven bundled skills do not include general-purpose skills named scientific-writing, scientific-visualization, docx, or pptx. Skills with those names in other clients do not count as bundled Levin capabilities. Verify dependencies such as the PDF toolchain in the actual environment.
 
-## 插件、MCP 与原生工具
+## Plugins, MCP, and native tools
 
-`bundled-plugin-packages/catalog-index.json` 包含 35 个随包插件，已与各归档的 `.levin-plugin/plugin.json` 逐对象核对。索引 SHA-256：`6edc936fc88cb9dfbc349a52cccaed9fdb2e5d3ad0568c92c993f2c9a72d1251`。
+`bundled-plugin-packages/catalog-index.json` lists 35 bundled plugins. The review checked each entry against the corresponding archive's `.levin-plugin/plugin.json`. The index had SHA-256 hash `6edc936fc88cb9dfbc349a52cccaed9fdb2e5d3ad0568c92c993f2c9a72d1251`.
 
-这些是随 Levin 发放的适配器，不表示其上游科学项目为它背书，也不表示 35 个 MCP 已连接。插件自己的 usage skill 属于插件载荷，不与直接随包的七个 skill 混为当前已启用清单。
+Levin distributes these adapters. Their presence implies neither endorsement by the upstream scientific projects nor 35 active MCP connections. Each plugin's usage skill belongs to its own package. Keep those skills separate from the seven directly bundled skills when checking what is enabled.
 
-能力发现从 `load_tool_packs({})`、`tool_search` 开始。缺少插件时用 `levin_plugin_catalog_list` 查随包目录；实际调用前分别核对安装、部署、runtime、权重／平台等前提与真实 schema。授权安装、部署、就绪检查是不同操作，不以注册成功代替运行成功。
+Start discovery with `load_tool_packs({})` and `tool_search`. If a plugin is missing, look it up in the bundled catalog with `levin_plugin_catalog_list`. Before calling a tool, check its actual schema and verify installation, deployment, runtime, model weights, and platform requirements as applicable. Authorized installation, deployment, and readiness checks are separate operations. Successful registration alone does not establish that a tool runs.
 
-| 原生能力 | 可定位入口 | 接入与限制 |
+| Native capability | Where to find it | Use and limits |
 |---|---|---|
-| Knowledge | 宿主 MCP `levin-knowledge`：`knowledge_search/read/list/collect/manage/maintain` | Dimitri 查证据；其他角色按需复用。Wiki 用于导航，具体主张用原文核对；不依赖用户自定义 MCP |
-| 文献与公开网络 | `literature_search`、`web_search`、`web_fetch`；`builtin:web-research` 的 `web_source_read`、`source_check` | 文献元数据不是全文、出版状态或同行评审证明；遵循宿主当前来源政策 |
-| Mol* | 十二组 `molstar:*` pack，涵盖 display、selection、measurements、analysis、style、tags、trajectory、export、editing、alignment、prediction、macros | 当前 viewer 是场景权威。替换结构后刷新状态；预览检查与正式原生导出分开。原子 clash 不证明没有视觉遮挡 |
-| Dashboard | `builtin:dashboards` 的模板、生成、打开与追踪恢复接口 | Florence 生成输入和模板版本冻结的结果。iframe 不直接联网、扫描文件或轮询作业；新数据生成新结果，打开失败只重开 |
-| 计算与作业 | `builtin:remote/plugins/background/run-recording/history` | Grace 处理环境与资源，Marie 处理科学执行。项目 SSH host 与计算 Device 可不同；插件已登记的作业不重复登记 |
-| 可视工作流 | `list_workflows`、`read_workflow`、`upsert_workflow` 等 | 与 workflow creator 配合。核对 `skill_synced`，改编译文本后 `check_workflow_sync`；不要直接覆盖配置目录中的生成文件 |
-| 子任务 | `builtin:agents`：`Agent`、续派、引导、停止与列表接口 | 独立检查显式 `reuse_strategy:"spawn"`、`inherit_context:false`，必要时 `require_exact_type:true`；`isolated` 仅限制外部 MCP。启动回执不是结果，等待宿主完成通知 |
+| Knowledge | Host MCP service `levin-knowledge` with `knowledge_search/read/list/collect/manage/maintain` | Dimitri looks up evidence. Other roles can reuse it as needed. Use the wiki for navigation and check specific claims against original sources. No user-defined MCP service is required. |
+| Literature and the public web | `literature_search`, `web_search`, `web_fetch`, and the `builtin:web-research` tools `web_source_read` and `source_check` | Bibliographic metadata alone provides neither the full text nor proof of publication status or peer review. Follow the host's current source policy. |
+| Mol* | Twelve `molstar:*` packs covering display, selection, measurements, analysis, style, tags, trajectory, export, editing, alignment, prediction, and macros | The active viewer is authoritative for the scene. Refresh state after replacing a structure. Check previews separately from final native exports. Atomic clash checks cannot rule out visual occlusion. |
+| Dashboards | `builtin:dashboards` interfaces for templates, generation, opening results, and recovering job tracking | Florence generates results with fixed inputs and template versions. The iframe does not directly access the network, scan files, or poll jobs. Generate a new result for new data. If opening fails, just reopen the existing result. |
+| Compute and jobs | `builtin:remote/plugins/background/run-recording/history` | Grace handles environments and resources. Marie runs scientific tasks. The project's SSH host and compute Device may differ. Avoid registering jobs that a plugin has already registered. |
+| Visual workflows | `list_workflows`, `read_workflow`, `upsert_workflow`, and related tools | Use these with the workflow creator. Inspect `skill_synced` and run `check_workflow_sync` after editing compiled text. Never overwrite generated files directly in the configuration directory. |
+| Subtasks | `builtin:agents` provides `Agent` and interfaces to resume, steer, stop, and list agents | For independent checks, explicitly set `reuse_strategy:"spawn"` and `inherit_context:false`. Use `require_exact_type:true` when needed. `isolated` restricts only external MCP access. After the launch acknowledgment, wait for the host's completion notification to get the result. |
 
-相关代码位置：worker 第 73489–73736 行是 Mol* 与 builtin pack 目录，第 125398–125522 行是 Agent schema；主进程第 167735–167743 行是 Knowledge 宿主 MCP。行号仅适用于上述成员哈希。
+In the worker, lines 73489–73736 list the Mol* and built-in packs, and lines 125398–125522 define the Agent schema. In the main process, lines 167735–167743 cover the Knowledge MCP service. These line numbers apply only to the archive members with the hashes given above.
 
-## 经验教训与工作流总结
+## Lessons and workflow summaries
 
-需要区分三类资产：
+Levin manages three distinct kinds of assets.
 
-1. **Lessons：**已有过程经验、决策和陷阱。`memory_search` 用于查找，必要时 `session_search`、`memory_read_source` 追溯历史；不能替代 Knowledge 或原始证据。`memory_feedback` 只反馈真实应用与实际结果，阅读不算应用成功。保存使用当前授权下的原生入口，不写第二套数据库。
-2. **Learned Skills：**宿主可基于适用的 active Lessons 生成、更新、归档和蒸馏方法。随包 `levin-skill-distiller` 是这套机制的一部分，不需要 Ada 在每个任务后重复抽取总结。通用 `skill_manage` 不授予任意技能写权限；版本化 learned Skills 遵循宿主设置页或专用受控入口。
-3. **可视工作流与编译 skill：**用户明确需要画布流程时，用 workflow creator 和原生工具创建／维护；它不是每条 Lesson 必须转化成的产物。同步、版本和生成来源由宿主管理。
+1. **Lessons** record past experience, decisions, and pitfalls. Use `memory_search` to find them and `session_search` or `memory_read_source` to trace their history when needed. Lessons cannot substitute for Knowledge or original evidence. Use `memory_feedback` only to report actual use and outcomes. Reading a Lesson alone does not count as applying it successfully. Save Lessons through an authorized native interface and avoid creating a second database.
+2. **Learned Skills** capture methods that the host can generate, update, archive, and distill from applicable active Lessons. The bundled `levin-skill-distiller` is part of this process. Ada need not repeat extraction and summarization after every task. The general `skill_manage` interface grants no blanket permission to edit skills. Manage versioned learned Skills through the host's settings page or a dedicated controlled interface.
+3. **Visual workflows and compiled skills** serve users who explicitly request a workflow on the canvas. Create and maintain them with the workflow creator and native tools. There is no requirement to turn every Lesson into a workflow. The host manages synchronization, versions, and the provenance of generated assets.
 
-当前构建实现了会话经验抽取，但普通会话初始化路径没有传入 `automaticExtraction`，相应调用会返回未启用。已有 Lessons 的技能维护又是独立调度路径。因此只能说宿主有这些机制；不能承诺当前用户的自动学习已运行，也不能把某条路径未启用理解成全部学习停用。
+This build implements extraction of Lessons from sessions. The normal session initialization path omits `automaticExtraction`, so the corresponding call reports that extraction is disabled. The host has a separate scheduling path for maintaining skills derived from existing Lessons. This evidence cannot confirm that automatic learning has run for the current user, and a disabled path does not mean all learning is disabled.
 
-Lessons、用户 Rules、用户管理的普通 skill、learned Skill 与 workflow 分别维护，不混用状态或审批约定，不把经验擅自提升为 Rules、用户画像或全局 prompt。
+Maintain Lessons, user Rules, ordinary user-managed skills, learned Skills, and workflows separately. Each has its own state and approval requirements. Do not promote experience into Rules, user profiles, or global prompts without authorization.
 
-相关代码：主进程第 136777–136953 行定义经验查询与通用技能维护边界，第 161850–161951、162888–162900 行涉及会话抽取条件，第 205996–206102 行是学习任务专用入口，第 207417–207546 行是学习技能调度与来源选择。随包 `levin-skill-distiller/SKILL.md` 明确保留来源、条件和验证。
+In the main process, lines 136777–136953 define the scope of Lesson queries and general skill management. Lines 161850–161951 and 162888–162900 cover conditions for session extraction. Lines 205996–206102 provide dedicated interfaces for learning tasks, and lines 207417–207546 cover learned Skill scheduling and source selection. The bundled `levin-skill-distiller/SKILL.md` explicitly calls for preserving sources, conditions, and validation details.
 
-## 角色边界调整
+## Role boundaries
 
-- Warren 用获准读取的原件、附表和历史记录寻找尚未提出的问题。Knowledge 帮助定位材料，Lessons 可提示旧约束，回到原文核实条件是否改变。只读到检索摘要时说明覆盖限制。Dimitri 按指定问题查证，Niels 澄清已有疑问，Richard 发散候选路线，按需择用。
-- Don 通过获准访问的反馈、界面、项目记录和 Knowledge 评估需求。先确认是否真有使用数据或访谈记录，区分用户原话和分析假设。制定效果评估计划不自动开启埋点或授权联系用户。
-- Ben 复用现有界面、设计系统和获准使用的反馈。先核对渲染、看图和操作能力。静态截图可支持布局判断，键盘焦点和交互反馈需要实际操作，用户测试需要单独的参与记录。
-- Fred 依据当前代码、接口、测试和运行记录核查架构。查阅 Knowledge 时核对文档与实际版本。只有已发布包或公开接口时注明推断范围，不能凭工具目录声称已访问源码或完成迁移验证。
-- Elaine 先核对目标版本、项目测试入口和可用的隔离环境。测试框架、浏览器、设备与持续集成记录逐项确认可用性。报告区分已有结果、本次实跑和未执行用例。
-- Michael 通过获准查阅的差异、源文件、调用方和测试核对代码行为。只有补丁时限定审阅结论。读取变更不附带修改分支、发布评论或合并代码的权限。
-- Albert 做阶段反思，不在每次复盘后自动写经验或蒸馏技能。
-- Ada 补充原生学习未覆盖的能力与集成维护，不重复日常 Lessons 抽取或覆盖宿主生成资产。
-- John 结合 Knowledge、公开网络和源码资料开展底层性能工程及 Linux 内核机制分析；编译器、调试器、profiler、内核追踪工具与目标硬件是需要核对的运行条件，不是本次应用清单已经证明就绪的内置能力。Grace 提供环境与资源证据，Marie 提供领域契约。
-- Elias 使用 Knowledge、原始文献及实际可用的分子信息入口支持反应判断；不能将随包能力目录当作已接入专有反应数据库、反应预测服务或量子化学引擎的证明。Elias 解释化学证据，Marie 执行受派分析，工具与环境另行核对。
-- Walter 和 David 按需通过 Knowledge、文献和可用的结构入口查证。量化引擎、蛋白设计模型、结构预测运行时及模型版本均需另行核对。底层工具是否就绪由实际接口和目标环境确认。
-- Max 可结合结构条目、验证报告和 Mol* 中的对象定位解释生化证据，Manfred 复用原始数据及拟合记录。查看器画面不能证明局部模型质量，重算前另查数据覆盖与分析环境。
-- Jacques 通过 Knowledge 和原文核对分子对象、注释版本与调控证据。Stanley 可直接从研究问题梳理设计逻辑和判据，排错时按需核对获准读取的实验记录和原始图像。专业图谱和测序文件能否解析须按实际接口确认。仅有导出摘要时标明限制，未公开材料不自动上传或写入 Lessons。
-- Florence 维护当前状态与成果入口，不将临时进度、TODO 或每次轮询写成 Lessons。
-- Henriette 可通过 Knowledge 定位原文，按需使用随包 `pdf` 核对导出件。其他格式的编辑、渲染和版本历史需要另查实际能力。项目文档索引与 Lessons 分开维护，整理文件不自动导入知识库。
-- Rachel 直接对照目标稿和获准使用的作者修订样本，Mary 按需校对清样。`humanizer` 是角色标识，运行时无需本机同名 skill。样本不自动转为长期记忆或学习材料。
-- Hedy、Margaret 和 Gottfried 可通过公开网络核对主管机关原文，按需使用随包 `pdf` 检查文书。先确认材料可传递的范围，检索词不得透露未公开技术或个人信息。上述能力不提供专利数据库订阅、登记系统账户、电子签章或代办权限。
-- Dorothy、Rosalind 使用真实 Mol* 状态和图像，分别负责制作与独立检查。
-- Edwin 优先使用用户已配置的外部 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender)。该接口独立于上述随包清单。按当前部署的使用说明核对工具和权限。适配器可能提供 `preflight`、`scene_info`、`run_blender_script`、`capture_viewport` 和 `export_scene`，上游直连可能提供 `get_addon_status`、`get_scene_info`、`execute_blender_code` 和 `look`。仅使用当前会话已暴露的那组接口。
-- Leonardo、Barbara 复用实际可用的 dashboard、PDF 和原始成果入口，不假定存在额外写作或绘图技能。
+- Warren looks for questions no one has raised. He examines original materials, supplementary tables, and historical records he is authorized to read. Knowledge helps locate materials, and Lessons may point to earlier constraints. Check the originals to see whether conditions have changed. State any limits on coverage when only search summaries are available. Choose other roles as needed. Dimitri checks evidence for a specified question, Niels clarifies an existing question, and Richard generates possible approaches.
+- Don assesses needs using authorized access to feedback, interfaces, project records, and Knowledge. First check whether usage data or interview records exist. Distinguish users' own words from analytical assumptions. Planning an evaluation does not enable telemetry or authorize contact with users.
+- Ben reuses existing interfaces, design systems, and authorized feedback. First check whether the available tools can render the interface, display images for inspection, and support interaction. Static screenshots can support layout judgments. Keyboard focus and interaction feedback require direct interaction, and user tests need separate records of participation.
+- Fred checks the architecture against current code, interfaces, tests, and run records. When consulting Knowledge, check that the documentation matches the actual version. If only released packages or public interfaces are available, state the limits of any inference. A tool catalog alone cannot establish access to source code or successful migration checks.
+- Elaine first checks the target version, the project's test entry points, and available isolated environments. Verify the availability of test frameworks, browsers, devices, and continuous integration records individually. Report prior results, tests run during this task, and unexecuted cases separately.
+- Michael checks code behavior against the diffs, source files, callers, and tests he may read. Limit conclusions to the patch when that is all that is available. Permission to read changes grants no authority to modify branches, publish comments, or merge code.
+- Albert reflects on work at milestones. A review does not automatically trigger saving Lessons or distilling skills.
+- Ada maintains capabilities and integrations that native learning does not cover. She avoids repeating routine Lesson extraction or overwriting assets generated by the host.
+- John uses Knowledge, the public web, and source code for low-level performance engineering and analysis of Linux kernel mechanisms. Verify compilers, debuggers, profilers, kernel tracing tools, and target hardware separately. This inventory cannot establish their readiness as built-in capabilities. Grace provides evidence about environments and resources. Marie specifies the domain requirements.
+- Elias assesses reactions using Knowledge, original publications, and available molecular information tools. The bundled catalog alone cannot confirm access to proprietary reaction databases, reaction prediction services, or quantum chemistry engines. Elias interprets the chemical evidence. Marie runs assigned analyses. Check tools and environments separately.
+- Walter and David consult Knowledge, the literature, and available structure resources as needed. Check quantum chemistry engines, protein design models, structure prediction runtimes, and model versions separately. Verify tool readiness through the actual interfaces and target environment.
+- Max interprets biochemical evidence using structure entries, validation reports, and the locations of objects in Mol*. Manfred reuses original data and fitting records. A viewer image alone cannot establish local model quality. Check data coverage and the analysis environment before recalculating.
+- Jacques consults Knowledge and original sources to verify molecular entities, annotation versions, and evidence of regulation. Stanley can work directly from a research question to clarify design logic and evaluation criteria. For troubleshooting, he checks authorized experimental records and original images as needed. Verify whether the actual interfaces can parse specialized maps and sequencing files. State the limitations of exported summaries when those are the only materials available. Do not automatically upload unpublished materials or save them in Lessons.
+- Florence maintains current status and links to results. Temporary progress updates, TODOs, and individual polling results stay out of Lessons.
+- Henriette can use Knowledge to locate originals and the bundled `pdf` skill to check exports as needed. Check support for editing, rendering, and version history in other formats separately. Maintain the project document index separately from Lessons. Organizing files does not automatically import them into the knowledge base.
+- Rachel compares the target draft directly with authorized samples of the author's revisions. Mary checks page proofs as needed. The role identifier `humanizer` requires no local skill of the same name at runtime. Samples do not automatically become long-term memories or learning material.
+- Hedy, Margaret, and Gottfried can check original documents from the relevant authorities on the public web and inspect documents with the bundled `pdf` skill as needed. First determine which materials may be shared and with whom. Keep undisclosed technical details and personal information out of search queries. These capabilities provide no patent database subscriptions, registration system accounts, electronic seals, or authority to act on a user's behalf.
+- Dorothy builds scenes and Rosalind independently inspects them. Both use actual Mol* state and images.
+- Edwin prefers the external [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) configured by the user. This interface is separate from the bundled inventory above. Check tools and permissions against the instructions for the current deployment. An adapter may expose `preflight`, `scene_info`, `run_blender_script`, `capture_viewport`, and `export_scene`. A direct upstream connection may expose `get_addon_status`, `get_scene_info`, `execute_blender_code`, and `look`. Use only the interfaces exposed in the current session.
+- Leonardo and Barbara reuse available dashboards, PDFs, and links to original outputs. They make no assumptions about additional writing or drawing skills.
 
-角色提示词中的来源范围是行为约定，不是权限隔离。是否实际挂入某个工具、是否具备连接和操作权限，仍由宿主配置和当前调用决定。
+Source restrictions in role prompts guide behavior. They cannot enforce access controls. The host configuration and the current call determine which tools are available and whether the agent can connect and act.

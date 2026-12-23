@@ -71,7 +71,7 @@ Default dependencies are components bundled with Levin or verified as officially
 
 The capability inventory was checked against Levin Harness 2.1123.1: seven directly bundled skills, 35 plugin archives, and native Knowledge, Mol*, dashboard, workflow, and subagent interfaces. Bundled presence does not establish enablement or readiness; discover and inspect actual schemas before use.
 
-Levin provides Lessons, learned-skill maintenance and distillation, and visual workflows with compiled-skill synchronization. Albert does not duplicate routine extraction, Ada addresses maintenance gaps, and Florence keeps temporary progress separate from durable experience. See the [native-capability inventory (Chinese)](docs/levin-native-capabilities.md) for sources, limits, and mappings.
+Levin provides Lessons, learned-skill maintenance and distillation, and visual workflows with compiled-skill synchronization. Albert does not duplicate routine extraction, Ada addresses maintenance gaps, and Florence keeps temporary progress separate from durable experience. See the native capability inventory in [English](docs/levin-native-capabilities.md) or [Chinese](docs/levin-native-capabilities_cn.md) for sources, limits, and mappings.
 
 ## Repository layout
 
@@ -84,8 +84,9 @@ scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    English orchestration skill
 skills_cn/levin-agent-orchestration/ Chinese orchestration skill
 tests/                              Installer regression tests
-docs/                               Capability inventory (Chinese)
-main-agent-orchestration.md          Main-agent instructions (Chinese)
+docs/                               Native capabilities in English and Chinese
+main-agent-orchestration.md          English main-agent rules
+main-agent-orchestration_cn.md       Chinese main-agent rules (default)
 backups/                            Local backups; ignored by Git
 installation-latest.json             Local installation record; ignored by Git
 ```
@@ -124,13 +125,13 @@ Append `--language en`, `--app-data "path"`, or `--agents-only` as needed. This 
 python3 scripts/install_agents.py
 ```
 
-To explicitly install the English roles instead:
+To install both roles and orchestration rules in English, run the following command.
 
 ```bash
 python3 scripts/install_agents.py --language en
 ```
 
-`--language` selects the role templates only. The installer removes the language links from role prompts. The shared main-agent rules and capability notes remain in Chinese. Choose the [skill language](#orchestration-and-skill) separately.
+Both local and one-line installs accept `--language cn` to switch back to Chinese. The installer strips language links and disables surplus rule fragments it previously generated. Check `rules_language` and `rules_source` in the installation record. Import the [skill](#orchestration-and-skill) separately.
 
 If Levin uses a different profile directory, pass that directory to the installer.
 
@@ -152,7 +153,7 @@ Backups live in `backups/`; the latest record is `installation-latest.json`. Bot
 
 ## Orchestration and skill
 
-Use the [main-agent orchestration guide (Chinese)](main-agent-orchestration.md) for role selection, handoffs, ownership, visualization collaboration, and stopping conditions, including the distinction between Albert's reflection and Alan's independent acceptance.
+The main-agent guide is available in [English](main-agent-orchestration.md) and [Chinese](main-agent-orchestration_cn.md). Both cover delegation, handoffs, milestone review, and independent acceptance.
 
 Choose one edition of the skill and import its entire `levin-agent-orchestration/` folder into Levin.
 

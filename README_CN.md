@@ -71,7 +71,7 @@
 
 已依据 Levin Harness 2.1123.1 的应用包核对七个直接随包 skill、35 个插件归档及 Knowledge、Mol*、dashboard、workflow 和子任务接口。能力随包存在不代表已启用或运行就绪，使用前仍需发现并核对真实 schema。
 
-Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作流和编译 skill 的同步功能。Albert 不重复日常经验抽取，Ada 聚焦维护缺口，Florence 保持当前进度与长期经验分离。具体来源、限制和角色映射见 [原生能力说明](docs/levin-native-capabilities.md)。
+Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作流和编译 skill 的同步功能。Albert 不重复日常经验抽取，Ada 聚焦维护缺口，Florence 保持当前进度与长期经验分离。具体来源、限制和角色映射见 [中文原生能力说明](docs/levin-native-capabilities_cn.md)或[英文版](docs/levin-native-capabilities.md)。
 
 ## 目录
 
@@ -84,8 +84,9 @@ scripts/install_agents.py            本机角色与调度规则同步脚本
 skills/levin-agent-orchestration/    英文调度 skill
 skills_cn/levin-agent-orchestration/ 中文调度 skill
 tests/                              同步脚本回归测试
-docs/                               原生能力范围与角色接入说明
-main-agent-orchestration.md          完整主 agent 调度指令
+docs/                               中英文原生能力说明
+main-agent-orchestration.md          英文主 agent 调度指令
+main-agent-orchestration_cn.md       中文主 agent 调度指令（默认）
 backups/                            本机备份，Git 忽略
 installation-latest.json             本机安装记录，Git 忽略
 ```
@@ -124,13 +125,13 @@ py -3 -c "import urllib.request; u='https://raw.githubusercontent.com/YaoYinYing
 python3 scripts/install_agents.py
 ```
 
-默认使用中文版。需要安装英文角色时可显式指定：
+默认安装中文角色和中文调度规则。以下命令将两者一起切换为英文。
 
 ```bash
 python3 scripts/install_agents.py --language en
 ```
 
-`--language` 只选择角色模板的语言。安装时会移除角色提示词里的语言切换链接。共享的主 agent 调度规则和原生能力说明仍为中文。[调度 skill 的语言](#调度与-skill)可单独选择。
+本地和一行安装均可用 `--language cn` 切回中文。安装器会移除语言导航，并停用本安装器生成的多余旧规则片段。安装记录中的 `rules_language` 和 `rules_source` 标明规则语言与文件。[调度 skill](#调度与-skill) 仍需单独导入。
 
 如果 Levin 使用自定义用户数据目录，用 `--app-data` 指定该目录。
 
@@ -152,7 +153,7 @@ python3 scripts/install_agents.py --agents-only
 
 ## 调度与 skill
 
-主 agent 使用 [main-agent-orchestration.md](main-agent-orchestration.md)。其中区分 Albert 的过程复盘与 Alan 的独立验收，并约定交接、唯一负责人、可视化协作和停止条件。
+主 agent 使用[中文调度指令](main-agent-orchestration_cn.md)或[英文调度指令](main-agent-orchestration.md)。两版均涵盖角色选择、交接、复盘与独立验收。
 
 选择一种语言，将对应的整个 `levin-agent-orchestration/` 文件夹导入 Levin。
 

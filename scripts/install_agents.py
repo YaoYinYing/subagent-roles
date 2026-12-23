@@ -45,13 +45,16 @@ def default_app_data():
 
 APP_DATA = default_app_data()
 REPO_ARCHIVE = 'https://codeload.github.com/YaoYinYing/subagent-roles/zip/refs/heads/main'
-PREFIX = 'Levin 多角色调度'
 MODEL_FIELDS = ('model', 'modelConfigId')
 ROLE_DIRECTORIES = {'cn': 'role_cn', 'en': 'role'}
-SCOPE_NOTICE = (
-    '适用范围：以下仅约束作为主 agent 的调度行为。若你是被委派的 '
-    'subagent，执行自己的角色与当前任务，不据此派生其他 agent。\n\n'
-)
+RULE_GUIDES = {'cn': 'main-agent-orchestration_cn.md', 'en': 'main-agent-orchestration.md'}
+RULE_PREFIXES = {'cn': 'Levin 多角色调度', 'en': 'Levin agent orchestration'}
+SCOPE_NOTICES = {
+    'cn': '适用范围：以下仅约束作为主 agent 的调度行为。若你是被委派的 '
+          'subagent，执行自己的角色与当前任务，不据此派生其他 agent。\n\n',
+    'en': 'Scope: Main agent only. Subagents follow their own role and assignment without delegating.\n\n',
+}
+RULE_BUDGET = 12000
 
 
 def digest(data):
@@ -89,16 +92,20 @@ def model_field_blocks(data):
             for key, (start, end) in model_field_spans(header).items()}
 
 
+def strip_language_links(source):
+    """Remove repository navigation from role prompts and personal rules."""
+    return re.sub(
+        rb'^<!-- role-language:start -->\r?\n.*?^<!-- role-language:end -->\r?\n(?:\r?\n)?',
+        b'', source, flags=re.MULTILINE | re.DOTALL)
+
+
 def merge_preserving_model_settings(source, existing):
     """An empty template value never clears an existing model selection.
 
     Preserve both values and missing-key state. Brand-new agents use the template.
     This function also supports targeted restoration into an unchanged role body.
     """
-    # Repository navigation is documentation, not part of the installed prompt.
-    source = re.sub(
-        rb'^<!-- role-language:start -->\r?\n.*?^<!-- role-language:end -->\r?\n(?:\r?\n)?',
-        b'', source, flags=re.MULTILINE | re.DOTALL)
+    source = strip_language_links(source)
     if existing is None:
         return source
     opening, header, remainder = frontmatter_parts(source)
@@ -161,13 +168,29 @@ def load_roles(language='cn'):
     return roles
 
 
-def build_rules():
-    text = (ROOT / 'main-agent-orchestration.md').read_text(encoding='utf-8')
+def rule_id(index):
+    # Slots are shared across languages, including pre-localization installs.
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f'levin-user-agent-orchestration:v1:{index}'))
+
+
+def rule_length(text):
+    """Levin counts UTF-16 code units when enforcing its rule limits."""
+    return len(text.encode('utf-16-le')) // 2
+
+
+def build_rules(language='cn'):
+    if language not in RULE_GUIDES:
+        raise ValueError(f'Unsupported rule language: {language}')
+    path = ROOT / RULE_GUIDES[language]
+    text = strip_language_links(path.read_bytes()).decode('utf-8').replace('\r\n', '\n').strip()
+    if not text:
+        raise ValueError(f'Empty orchestration guide: {path.name}')
     chunks, current = [], ''
-    for paragraph in text.strip().split('\n\n'):
-        assert len(paragraph) < 1700, 'Oversized indivisible rule paragraph'
+    for paragraph in text.split('\n\n'):
+        if rule_length(paragraph) > 1700:
+            raise ValueError(f'Paragraph exceeds 1700 characters in {path.name}')
         addition = paragraph if not current else current + '\n\n' + paragraph
-        if len(addition) > 1700:
+        if rule_length(addition) > 1700:
             chunks.append(current)
             current = paragraph
         else:
@@ -176,12 +199,13 @@ def build_rules():
         chunks.append(current)
     rules = []
     for i, chunk in enumerate(chunks, 1):
-        title = f'{PREFIX} {i}/{len(chunks)}'
-        content = SCOPE_NOTICE + chunk
-        assert len(content) <= 2000
+        title = f'{RULE_PREFIXES[language]} {i}/{len(chunks)}'
+        content = SCOPE_NOTICES[language] + chunk
+        if rule_length(content) > 2000:
+            raise ValueError(f'Rule exceeds 2000 characters: {title}')
         normalized = re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', content).lower()).strip()
         rules.append({
-            'id': str(uuid.uuid5(uuid.NAMESPACE_URL, f'levin-user-agent-orchestration:v1:{i}')),
+            'id': rule_id(i),
             'scope': 'personal', 'kind': 'rule', 'title': title,
             'content': content, 'category': 'convention', 'status': 'active',
             'origin': 'user', 'sources': '[]',
@@ -210,33 +234,56 @@ def check_rule_store(db):
         raise ValueError(f'Cannot read a compatible Levin rule store at {db}. {guidance} SQLite reported {error}.') from error
 
 
+def is_managed_rule(row):
+    """Match both the generated title and the stable ID for that slot."""
+    match = re.fullmatch(r'(.+) ([1-9][0-9]*)/[1-9][0-9]*', row['title'])
+    return (row['scope'] == 'personal' and row['kind'] == 'rule'
+            and match is not None and match[1] in RULE_PREFIXES.values()
+            and row['id'] == rule_id(match[2]))
+
+
 def stage_rules(connection, backup, rules):
     connection.execute('BEGIN IMMEDIATE')
     managed_ids = [rule['id'] for rule in rules]
     placeholders = ','.join('?' for _ in managed_ids)
-    previous = [dict(row) for row in connection.execute(
-        f'SELECT * FROM rule_memory_entries WHERE id IN ({placeholders})', managed_ids)]
-    assert all(row['scope'] == 'personal' and row['kind'] == 'rule'
-               and row['title'].startswith(PREFIX) for row in previous)
-    existing_size = connection.execute(
-        f"SELECT coalesce(sum(length(title)+length(content)),0) FROM rule_memory_entries "
-        f"WHERE scope='personal' AND kind='rule' AND status='active' AND id NOT IN ({placeholders})",
-        managed_ids).fetchone()[0]
-    assert existing_size + sum(len(r['title']) + len(r['content']) for r in rules) <= 12000
+    previous, surplus = [], []
+    existing_size = 0
+    for row in connection.execute(
+            f"SELECT * FROM rule_memory_entries WHERE id IN ({placeholders}) "
+            "OR (scope='personal' AND kind='rule' AND status='active')", managed_ids):
+        if is_managed_rule(row):
+            previous.append(dict(row))
+            if row['id'] not in managed_ids:
+                surplus.append(row['id'])
+        elif row['id'] in managed_ids:
+            raise ValueError(f'Cannot replace an unrecognized rule in slot {row["id"]}.')
+        else:
+            existing_size += rule_length(row['title'] + row['content'])
+    required = sum(rule_length(r['title'] + r['content']) for r in rules)
+    if existing_size + required > RULE_BUDGET:
+        raise ValueError(f'Orchestration needs {required} characters, but only '
+                         f'{RULE_BUDGET - existing_size} remain for active personal rules. '
+                         'Use --agents-only to leave rules unchanged.')
     settings = connection.execute(
         "SELECT * FROM memory_settings WHERE scope='personal'").fetchone()
-    state = {'managed_rule_ids': managed_ids, 'previous_rules': previous,
+    state = {'managed_rule_ids': managed_ids + surplus, 'previous_rules': previous,
              'previous_settings': dict(settings) if settings else None}
     atomic_write(backup / 'rule-state-before.json',
                  (json.dumps(state, ensure_ascii=False, indent=2) + '\n').encode())
     atomic_write(backup / 'rules-after.json',
                  (json.dumps(rules, ensure_ascii=False, indent=2) + '\n').encode())
     now = int(datetime.datetime.now(datetime.timezone.utc).timestamp() * 1000)
+    # A shorter edition must not leave the tail of the old guide active.
+    connection.executemany("""
+        UPDATE rule_memory_entries SET status='disabled',revision=revision+1,updatedAt=?
+        WHERE id=?""", [(now, entry_id) for entry_id in surplus])
     old_by_id = {row['id']: row for row in previous}
-    for rule in rules:
+    for index, rule in enumerate(rules, 1):
         old = old_by_id.get(rule['id'])
+        # The host displays rules by createdAt, then UUID. Keep new slots in reading order.
         values = {**rule, 'revision': old['revision'] + 1 if old else 1,
-                  'createdAt': old['createdAt'] if old else now, 'updatedAt': now}
+                  'createdAt': old['createdAt'] if old else now - len(rules) + index,
+                  'updatedAt': now}
         connection.execute('''
             INSERT INTO rule_memory_entries
             (id,scope,kind,title,content,category,status,revision,createdAt,updatedAt,origin,sources,fingerprint)
@@ -264,7 +311,7 @@ def main(language='cn', app_data=None, agents_only=False, state_dir=None):
     if not agents_only:
         check_rule_store(db)
     roles = load_roles(language)
-    rules = [] if agents_only else build_rules()
+    rules = [] if agents_only else build_rules(language)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     state_dir = ROOT if state_dir is None else state_dir
     backup = state_dir / 'backups' / stamp
@@ -279,6 +326,8 @@ def main(language='cn', app_data=None, agents_only=False, state_dir=None):
         'preserved_destination_fields': list(MODEL_FIELDS),
         'role_language': language,
         'role_source_directory': ROLE_DIRECTORIES[language],
+        'rules_language': None if agents_only else language,
+        'rules_source': None if agents_only else RULE_GUIDES[language],
     }
     prepared_files = {}
     for role in roles:
@@ -337,12 +386,13 @@ def main(language='cn', app_data=None, agents_only=False, state_dir=None):
     manifest.update(status='installed', rule_ids=[rule['id'] for rule in rules],
                     rules_status='skipped' if agents_only else 'installed',
                     rules_count=len(rules),
-                    rules_characters=sum(len(rule['title']) + len(rule['content']) for rule in rules))
+                    rules_characters=sum(rule_length(rule['title'] + rule['content']) for rule in rules))
     payload = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
     atomic_write(backup / 'installation.json', payload)
     atomic_write(state_dir / 'installation-latest.json', payload)
     print(json.dumps({'status': 'installed', 'roles': len(roles), 'rules': len(rules),
-                      'rules_status': manifest['rules_status'],
+                      'role_language': language, 'rules_language': manifest['rules_language'],
+                      'rules_source': manifest['rules_source'], 'rules_status': manifest['rules_status'],
                       'backup': str(backup), 'runtime_reload_verified': False}, ensure_ascii=False))
 
 
@@ -361,7 +411,8 @@ def install_download(language, app_data, agents_only):
         try:
             for member in archive.infolist():
                 relative = member.filename[len('subagent-roles-main/'):] if member.filename.startswith('subagent-roles-main/') else ''
-                if relative == 'main-agent-orchestration.md' or re.fullmatch(folder + r'/[a-z0-9-]+\.md', relative):
+                if ((not agents_only and relative == RULE_GUIDES[language])
+                        or re.fullmatch(folder + r'/[a-z0-9-]+\.md', relative)):
                     if member.file_size > 256 * 1024:
                         raise ValueError(f'Oversized template in archive: {relative}')
                     atomic_write(ROOT / relative, archive.read(member))
@@ -373,8 +424,8 @@ def install_download(language, app_data, agents_only):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--language', choices=tuple(ROLE_DIRECTORIES), default='cn',
-                        help='Role language to install; defaults to Chinese (role_cn/). '
-                             'The shared orchestration rules remain Chinese.')
+                        help='Language for both roles and main-agent orchestration rules '
+                             '(cn for Chinese by default, en for English).')
     parser.add_argument('--app-data', type=Path, default=APP_DATA,
                         help='Path to the existing Levin user data directory.')
     parser.add_argument('--agents-only', action='store_true',
