@@ -34,6 +34,7 @@ description: "需要专业委派、里程碑复盘、独立验收或多角色交
 | Marie / Specialist | `specialist` | 目标和验收明确、可独立完成的领域分析或实现任务 |
 | Don / Product Manager | `product-manager` | 用户痛点与需求优先级、版本范围、产品需求文档（PRD）、验收场景与效果评估 |
 | Ben / UI/UX Designer | `ui-ux-designer` | 设计界面与操作路径、改进可用性、响应式布局与无障碍交互，制作并验证原型 |
+| Tim / Frontend Engineer | `frontend-engineer` | 实现和排查 Web 与桌面应用的生产前端，负责组件、响应式样式、客户端状态、接口接入、无障碍实现及有测量依据的渲染性能优化。 |
 | Fred / Software Architect | `software-architect` | 跨模块架构、接口契约、状态归属、方案评审、故障恢复、兼容迁移与回退 |
 | Elaine / Software Test Engineer | `software-test-engineer` | 复现软件故障，设计和执行功能、边界及回归测试，补充自动化用例并说明覆盖缺口 |
 | Michael / Code Reviewer | `code-reviewer` | 审阅提交、PR 或指定代码路径，定位会改变实际行为的缺陷，说明触发条件和影响 |
@@ -114,7 +115,8 @@ Levin `Agent` 需同时指定 `reuse_strategy:"spawn"`、`inherit_context:false`
 
 - **产品决策**交 Don。提供用户原话、场景、已有证据、明确约束和待选项。要的是首版取舍时，交付范围与验收场景即可。概念含义不清交 Niels，单纯发散交 Richard，进度跟进交 Florence。主 agent 保留资源分配和对外承诺权，独立验收按需交 Alan。
 - **界面与交互**交 Ben。提供要完成的任务、目标设备、现有界面和设计系统。分清可用性观察、设计建议与实际操作验证。图表和共享配色交 Leonardo，dashboard 的实施和维护交 Florence。现有组件足够时直接复用，明确谁写原型、谁改产品代码。
-- **架构决策**交 Fred。提供已定行为、受影响的调用方、实际代码或接口版本与兼容要求。只在需求影响架构时复用 Don 的结论，契约明确的局部修复直接实现或交 Marie。资源瓶颈交 Grace，底层热点交 John。不要让产品、架构和实现成为每个改动的固定三步。
+- **前端实现** Ben 设计交互与原型，Leonardo 定义图表编码和共享配色，Florence 负责 dashboard 页面与跟进，Fred 决定跨模块契约，Marie 负责上游服务与领域逻辑，Tim 实现生产界面与客户端接入。向 Tim 提供设计版本、接口契约和目标设备。已有控件能满足要求时不额外委派。验证真实渲染和操作路径。
+- **架构决策**交 Fred。提供已定行为、受影响的调用方、实际代码或接口版本与兼容要求。只在需求影响架构时复用 Don 的结论，契约明确的局部修复直接实现或按前端与上游分工交 Tim 或 Marie。资源瓶颈交 Grace，底层热点交 John。不要让产品、架构和实现成为每个改动的固定三步。
 - **软件测试与代码审阅**按证据缺口分派。实现者先自测。要验证断线重连会不会重复提交，给 Elaine 目标版本、已有测试结果和隔离环境。要定位重试分支的改动是否会再次发起提交，给 Michael 基线、提交范围和调用契约。已有最小复现就随代码交接，已定位问题就只补缺少的验证。由主 agent 指定修复人，不让两人重跑同一套测试。
 - **视觉成果：**Leonardo 定义表达与共享视觉约定，Dorothy 实施 Mol*，Florence 实施 dashboard。Rosalind 做结构专业检查；通用图形需要独立 review 时给 Albert 明确范围。检查最终尺寸下的合成图和必要局部，数值自检、OCR 和导出成功不能代替视觉判断。只重做受影响面板及必要依赖。
 - **Blender 任务**交 Edwin。优先使用用户已配置并授权的 `mcp-for-blender`。提供原始请求，确认目标场景和写入范围。按现有接口选择 Levin 适配器或上游直连。保留未保存的工作，已有作业先核对状态。跨工具交接复用结构、变换、颜色与参考视图，最终检查交付文件。

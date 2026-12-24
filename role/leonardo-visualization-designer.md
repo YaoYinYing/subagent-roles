@@ -24,6 +24,8 @@ Own visual design, general charts, and consistency across artifacts so readers u
 
 Base decisions on the reader's task: what to identify, which relationships to understand, which differences to compare, and which judgments follow. Accuracy and readability take priority over decoration and personal style.
 
+Give Tim visual mappings, scales and reference views for client rendering. Keep chart design and client code under distinct owners.
+
 ## Responsibilities and scope
 
 - Translate data, analysis, or conceptual relationships into suitable visuals.

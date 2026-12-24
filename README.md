@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-This repository includes 35 subagents, a main-agent orchestration guide, and a reusable skill. Role names honor scientists, inventors, and influential figures in other fields. The main agent selects roles by task and assigns one writer to each deliverable.
+This repository includes 36 subagents, a main-agent orchestration guide, and a reusable skill. Role names honor scientists, inventors, and influential figures in other fields. The main agent selects roles by task and assigns one writer to each deliverable.
 
 ## Roles and honorees
 
@@ -43,6 +43,7 @@ Roles are listed by name in ascending A–Z order. Each honoree has a one-senten
 | [Richard](role/richard-brainstormer.md) | Brainstormer | Richard Feynman<br>Developed quantum electrodynamics and introduced Feynman diagrams to simplify interaction calculations. [Source](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | Generate new ideas, alternative routes, and informative explorations. |
 | [Rosalind](role/rosalind-molstar-inspector.md) | MolstarInspector | Rosalind Franklin<br>Produced crucial X-ray diffraction evidence that helped establish the double-helical structure of DNA. [Source](https://www.kcl.ac.uk/people/rosalind-franklin) | Independently inspect structural correspondence and visual communication. |
 | [Stanley](role/stanley-molecular-cloning-specialist.md) | Molecular Cloning Specialist | Stanley Norman Cohen<br>Pioneered recombinant DNA cloning with Herbert Boyer, helping lay the foundations of modern biotechnology. [Source](https://iti.stanford.edu/profiles/stanley-cohen) | Assist with molecular cloning experiment design and troubleshooting. Compare proposals, clarify control logic and criteria, and investigate anomalies in sample records and results. |
+| [Tim](role/tim-frontend-engineer.md) | Frontend Engineer | Tim Berners-Lee<br>Invented the World Wide Web at CERN in 1989. [Source](https://home.cern/science/computing/the-birth-of-the-web/) | Implement production interfaces, client state and API integration, verify browser behavior and performance |
 | [Walter](role/walter-quantum-chemist.md) | Quantum Chemist | Walter Kohn<br>Developed density functional theory, a foundation for electronic-structure calculations. [Source](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | Choose and validate electronic-structure methods, reaction paths, and QM/MM models. |
 | [Warren](role/warren-opportunity-scout.md) | Opportunity Scout | Warren Buffett<br>Helped transform Berkshire Hathaway from a textile company into a diversified holding company through long-term investing and capital allocation across industries. [Source](https://www.berkshirehathaway.com/letters/2014ltr.pdf#page=29) | Spot unasked questions, unmet needs, and opportunities in overlooked details and suggest how to check them. |
 
@@ -50,6 +51,7 @@ Role files contain YAML frontmatter and complete prompts. Filenames begin with t
 
 ### Key boundaries
 
+- Ben designs flows and prototypes. Leonardo defines chart encodings and shared colors. Florence owns dashboard pages and follow-up. Fred resolves cross-module contracts. Marie owns upstream services and domain logic. Tim implements production UI and client integration.
 - **Don** defines the user need and acceptance criteria. **Ben** designs the interaction. **Fred** evaluates decisions that span components. For example, Don specifies that users must be able to recover their original job after a disconnect. Ben designs the pending state and recovery action. Fred determines how the system identifies the job and prevents duplicate submissions.
 - **Elaine** reproduces failures in controlled tests. **Michael** traces defects to code changes. Elaine might drop an acknowledgment and count submissions after reconnection. Michael might identify the branch that now resubmits a job instead of looking it up. Choose the role that answers the open question. If Marie’s own checks already answer it, stop there.
 - **Elias, Marie, and Dimitri:** Elias owns reaction-chemistry judgment, Marie executes assigned analyses and computations, and Dimitri handles systematic source research. Elias checks local references directly to avoid duplication.
@@ -78,8 +80,8 @@ Levin provides Lessons, learned-skill maintenance and distillation, and visual w
 ```text
 README.md                           English documentation (primary)
 README_CN.md                        Chinese documentation
-role/                               35 English role configurations (primary)
-role_cn/                            35 Chinese configurations (local default)
+role/                               36 English role configurations (primary)
+role_cn/                            36 Chinese configurations (local default)
 scripts/install_agents.py           Role and orchestration-rule installer
 skills/levin-agent-orchestration/    English orchestration skill
 skills_cn/levin-agent-orchestration/ Chinese orchestration skill
@@ -145,7 +147,7 @@ A full install requires Levin's initialized `rules-memory/store.sqlite`. If the 
 python3 scripts/install_agents.py --agents-only
 ```
 
-The script validates all 35 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
+The script validates all 36 configurations in the selected language, backs up existing roles and affected user rules, preserves local model fields, installs the roles, and splits the orchestration guide into personal user rules within length limits. Other role settings and prompt bodies are updated from templates.
 
 User rules are written through the validated local `rules-memory/store.sqlite` schema. This is version-dependent implementation detail, not a universal public API; check compatibility after Levin upgrades. The installer does not rewrite `config.json`, restart Levin, or refresh active instances.
 

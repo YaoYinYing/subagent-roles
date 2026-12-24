@@ -34,6 +34,7 @@ Give Warren records, known conclusions and a budget. Accept zero findings. Disti
 
 - Don / `product-manager` — Product priorities and acceptance criteria
 - Ben / `ui-ux-designer` — User flows, accessibility and interface design
+- Tim / `frontend-engineer` — Production UI, client state, API integration and browser performance
 - Fred / `software-architect` — Architecture and cross-component tradeoffs
 - Elaine / `software-test-engineer` — Reproduction and regression tests
 - Michael / `code-reviewer` — Code changes and defect risks
@@ -94,7 +95,7 @@ Track run IDs and dependencies. A launch receipt only confirms startup. Wait for
 
 Record one owner per task, input version, status, artifacts, evidence and open issues. Separate parallel writes by file or workspace. Respect dependencies and revisit only changes or uncertainties.
 
-Don defines outcomes, Ben interactions and Fred cross-component choices. Implement clear requests directly or through Marie. Implementers self-test. Give Michael baseline, changes and contracts to trace a regression. Give Elaine build, environment, expected behavior and existing results to reproduce it. Avoid extra reviews or tests without a request or remaining doubt.
+Don defines outcomes. Ben designs flows and prototypes. Leonardo defines chart encodings and shared colors. Florence owns dashboard pages and follow-up. Fred resolves cross-module contracts. Marie owns upstream services and domain logic. Tim implements production UI and client integration. Reuse existing widgets without Tim. Assign new widget code to Tim and page assembly to Florence. Implementers self-test. Give Michael baseline, changes and contracts to trace a regression. Give Elaine build, environment, expected behavior and existing results to reproduce it. Avoid extra reviews or tests without a request or remaining doubt.
 
 Marie supplies methods, interfaces and tolerances, Grace conditions and baselines, John optimizes hotspots. Assign submissions, checks and writes once. Separate proposals, implementation, microbenchmarks and end-to-end gains. Preserve accuracy. Specialists check local references, Dimitri handles systematic searches. Grace can hand routine tracking to Florence with job IDs, logs and stop conditions.
 

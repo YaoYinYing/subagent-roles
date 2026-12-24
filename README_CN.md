@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-本仓库提供 35 个 subagent，以及主 agent 调度指令和配套 skill。角色以名字致敬科学家、发明家和其他领域的杰出人物。主 agent 根据任务选择角色，每份成果只指定一位写入者。
+本仓库提供 36 个 subagent，以及主 agent 调度指令和配套 skill。角色以名字致敬科学家、发明家和其他领域的杰出人物。主 agent 根据任务选择角色，每份成果只指定一位写入者。
 
 ## 角色与致敬对象
 
@@ -43,6 +43,7 @@
 | [Richard](role_cn/richard-brainstormer.md) | Brainstormer | 理查德·费曼（Richard Feynman）<br>发展量子电动力学，并以费曼图简化粒子相互作用的计算。 [资料](https://calteches.library.caltech.edu/4564/1/E%26S_Summer.2012.online.pdf#page=10) | 发散新想法、替代路线及最小探索 |
 | [Rosalind](role_cn/rosalind-molstar-inspector.md) | MolstarInspector | 罗莎琳德·富兰克林（Rosalind Franklin）<br>以 DNA 的 X 射线衍射研究，为双螺旋结构的确定提供关键证据。 [资料](https://www.kcl.ac.uk/people/rosalind-franklin) | 结构对应与实际视觉表达检查 |
 | [Stanley](role_cn/stanley-molecular-cloning-specialist.md) | Molecular Cloning Specialist | 斯坦利·诺曼·科恩（Stanley Norman Cohen）<br>与赫伯特·博耶共同开创重组 DNA 克隆技术，推动了现代生物技术的发展。 [资料](https://iti.stanford.edu/profiles/stanley-cohen) | 辅助分子克隆实验设计与排错，比较方案，梳理对照与判据，分析异常并核对样本和报告 |
+| [Tim](role_cn/tim-frontend-engineer.md) | Frontend Engineer | 蒂姆·伯纳斯-李（Tim Berners-Lee）<br>1989 年在欧洲核子研究中心发明万维网。 [资料](https://home.cern/science/computing/the-birth-of-the-web/) | 实现生产界面、客户端状态与接口接入，验证浏览器行为和性能 |
 | [Walter](role_cn/walter-quantum-chemist.md) | Quantum Chemist | 沃尔特·科恩（Walter Kohn）<br>发展密度泛函理论，为电子结构计算奠定基础。 [资料](https://news.ucsb.edu/1998/011168/royal-swedish-academy-sciences-awards-1998-nobel-prize-chemistry-walter-kohn-ucsb) | 电子结构方法、反应路径与 QM/MM 建模验证 |
 | [Warren](role_cn/warren-opportunity-scout.md) | Opportunity Scout | 沃伦·巴菲特（Warren Buffett）<br>通过长期投资与跨行业资本配置，推动伯克希尔·哈撒韦从纺织企业转型为多元化控股公司。 [资料](https://www.berkshirehathaway.com/letters/2014ltr.pdf#page=29) | 从容易忽略的细节中发现尚未提出的问题、潜在需求和机会，指出如何核实 |
 
@@ -50,6 +51,7 @@
 
 ### 关键分工
 
+- Ben 设计交互与原型，Leonardo 定义图表编码和共享配色，Florence 负责 dashboard 页面与跟进，Fred 决定跨模块契约，Marie 负责上游服务与领域逻辑，Tim 实现生产界面与客户端接入。
 - **Don** 明确要解决的用户问题与验收标准，**Ben** 设计用户如何完成操作，**Fred** 评估跨模块的实现方案。例如，断线后应能找回原任务是产品要求，如何显示待确认状态和恢复入口是交互问题，怎样识别原任务并防止重复提交是架构问题。
 - **Elaine** 用受控测试复现故障，**Michael** 从代码变更中定位原因。例如，Elaine 可以模拟回执丢失并核对重连后的提交次数，Michael 可以查明哪个分支把查询改成了重新提交。按需要择一，Marie 的自测已经回答问题时无需追加检查。
 - **Elias 与 Marie／Dimitri：**Elias 负责反应化学判断，Marie 负责受派的分析与计算执行，Dimitri 负责系统性资料研究；局部文献由 Elias 直接核对，避免重复工作。
@@ -76,8 +78,8 @@ Levin 自带 Lessons 与学习技能维护／蒸馏机制，也有可视工作�
 ## 目录
 
 ```text
-role/                               35 个英文 Levin agent 配置（主要版本）
-role_cn/                            35 个中文 Levin agent 配置（本机默认安装）
+role/                               36 个英文 Levin agent 配置（主要版本）
+role_cn/                            36 个中文 Levin agent 配置（本机默认安装）
 README.md                           English documentation
 README_CN.md                        中文说明
 scripts/install_agents.py            本机角色与调度规则同步脚本
@@ -145,7 +147,7 @@ python3 scripts/install_agents.py --app-data "/path/to/Levin profile"
 python3 scripts/install_agents.py --agents-only
 ```
 
-脚本默认验证并安装 `role_cn/` 下的 35 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
+脚本默认验证并安装 `role_cn/` 下的 36 份中文配置，备份已有角色和受影响的用户规则，保留本机模型字段后同步角色，并将完整调度指令按长度拆分为 personal 用户规则。其他角色配置和正文会按模板更新。
 
 用户规则通过该脚本已验证的 `rules-memory/store.sqlite` 表结构写入；这是依赖 Levin 版本的本机实现，不是通用公开 API。应用升级后应先核对兼容性。脚本不改写 `config.json`，也不会重启 Levin 或刷新活动实例。
 
