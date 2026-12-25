@@ -4,6 +4,18 @@
 
 This repository includes 36 subagents, a main-agent orchestration guide, and a reusable skill. Role names honor scientists, inventors, and influential figures in other fields. The main agent selects roles by task and assigns one writer to each deliverable.
 
+## Magpie Library
+
+Open **Library → Subagents → Add**, choose repository import and paste the English folder URL below. Preview the list, select roles and destination clients, then import.
+
+```text
+https://github.com/YaoYinYing/subagent-roles/tree/main/magpie/en
+```
+
+[English folder](https://github.com/YaoYinYing/subagent-roles/tree/main/magpie/en) · [Chinese folder](https://github.com/YaoYinYing/subagent-roles/tree/main/magpie/cn)
+
+Each folder contains 36 subagents. Use one language folder. The repository root includes multiple sets with overlapping names. Avoid distributing duplicate roles to a client already managed by the Claude installer. Reuse the same URL for updates and review local edits and name conflicts before importing. Local folders also work. Maintainers can regenerate both folders with `python3 scripts/magpie_roles.py` after editing roles.
+
 ## Claude Code and Claude Desktop
 
 **Download the Claude plugin**　[English ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-en.zip) · [简体中文 ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-cn.zip)

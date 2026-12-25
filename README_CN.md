@@ -4,6 +4,18 @@
 
 本仓库提供 36 个 subagent，以及主 agent 调度指令和配套 skill。角色以名字致敬科学家、发明家和其他领域的杰出人物。主 agent 根据任务选择角色，每份成果只指定一位写入者。
 
+## Magpie 资源库
+
+在 **资源库 → 子代理 → 添加** 中选择从仓库导入，粘贴下面的中文目录链接。预览后勾选需要的角色和目标客户端，再确认导入。
+
+```text
+https://github.com/YaoYinYing/subagent-roles/tree/main/magpie/cn
+```
+
+[英文目录](https://github.com/YaoYinYing/subagent-roles/tree/main/magpie/en) · [中文目录](https://github.com/YaoYinYing/subagent-roles/tree/main/magpie/cn)
+
+每个目录包含 36 个子代理。只粘贴一个语言目录的完整链接，仓库根目录包含多套同名模板。已通过脚本安装同名 Claude 角色时，避免向同一客户端重复分发。更新请沿用原链接，核对预览中的本地编辑与重名提示。也可直接选本地目录。维护者修改角色后运行 `python3 scripts/magpie_roles.py` 重新生成。
+
 ## Claude Code 与 Claude Desktop
 
 **直接下载 Claude 插件**　[中文版 ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-cn.zip) · [English ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-en.zip)
