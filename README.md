@@ -1,8 +1,26 @@
-# Research Collaboration Roles for Levin Harness
+# Research Collaboration Roles for Levin Harness and Claude
 
 **English** | [简体中文](README_CN.md)
 
 This repository includes 36 subagents, a main-agent orchestration guide, and a reusable skill. Role names honor scientists, inventors, and influential figures in other fields. The main agent selects roles by task and assigns one writer to each deliverable.
+
+## Claude Code and Claude Desktop
+
+**Download the Claude plugin**　[English ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-en.zip) · [简体中文 ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-cn.zip)
+
+Upload one ZIP in Claude Desktop under **Customize → Plugins**. No extraction or script is needed. The commands below are for building from source or installing local Code roles.
+
+Run from the repository root with Python 3.9+. On Windows, substitute `py -3` for `python3`.
+
+```sh
+python3 scripts/claude_roles.py --language en --install
+```
+
+- **Claude Code and local Desktop Code** use user agents under `~/.claude/agents/` and the skill under `~/.claude/skills/role-team/`, respecting `CLAUDE_CONFIG_DIR`. Start a new session and ask “Use the tim subagent to check this page” or invoke `/role-team` with a task. Roles use lowercase first names and host defaults for model and permissions. Use `--language cn` for Chinese (the default). The installer records hashes in `.subagent-roles.json` and stops on conflicting or edited files.
+- **Desktop Cowork** accepts the built `dist/subagent-roles-en.zip` through Customize. Omit `--install` to build only. Both languages use the same plugin name. Choose one. Uploading saves the plugin to your Claude account and may sync to Code. Use only one copy per task if both are listed.
+- **Chat** can use the plugin’s `role-team` skill to read a role reference and apply its method in the current conversation. Chat has no independent subagents and cannot perform an isolated audit this way.
+
+The plugin uses public templates without reading Levin user settings. It provides no MCP servers or additional permissions. The Levin installation instructions below are separate. See [Claude subagents](https://code.claude.com/docs/en/sub-agents) and [Claude plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 
 ## Roles and honorees
 

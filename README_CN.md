@@ -1,8 +1,26 @@
-# Levin Harness 科研协作角色
+# Levin Harness 与 Claude 科研协作角色
 
 [English](README.md) | **简体中文**
 
 本仓库提供 36 个 subagent，以及主 agent 调度指令和配套 skill。角色以名字致敬科学家、发明家和其他领域的杰出人物。主 agent 根据任务选择角色，每份成果只指定一位写入者。
+
+## Claude Code 与 Claude Desktop
+
+**直接下载 Claude 插件**　[中文版 ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-cn.zip) · [English ZIP](https://github.com/YaoYinYing/subagent-roles/releases/latest/download/subagent-roles-en.zip)
+
+在 Claude Desktop 的 **Customize → Plugins** 上传一个 ZIP 即可，无需解压或运行脚本。以下命令适用于从源码构建或安装本机 Code 角色。
+
+在仓库根目录使用 Python 3.9+ 运行以下命令。Windows 可把 `python3` 换成 `py -3`。
+
+```sh
+python3 scripts/claude_roles.py --language cn --install
+```
+
+- **Claude Code 和 Desktop 本地 Code** 共用用户级 `~/.claude/agents/` 和 `~/.claude/skills/role-team/`，设置了 `CLAUDE_CONFIG_DIR` 时使用该目录。新建会话，输入「请用 tim 子代理检查这个页面」或 `/role-team` 加任务。角色以小写人名标识，沿用宿主默认模型与权限。切换英文用 `--language en`。安装器通过 `.subagent-roles.json` 记录文件摘要，遇到同名不同内容或用户改动会停止。
+- **Desktop Cowork** 在 Customize 中上传 `dist/subagent-roles-cn.zip`。去掉 `--install` 可只构建插件。两种语言使用同一插件名，只选一版。上传会保存到 Claude 账号，可能同步至 Code。若两种来源同时出现，同一任务只调用一份。
+- **普通 Chat** 可以用插件中的 `role-team` 技能读取角色参考文件，在当前会话应用指定角色的方法。这里没有独立子代理，不能声称完成隔离审计。
+
+插件从公开角色模板生成，不读取 Levin 用户配置。角色不附带 MCP 服务或额外权限。以下 Levin 安装说明独立适用。参考 [Claude 子代理](https://code.claude.com/docs/en/sub-agents) 和 [Claude 插件](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)。
 
 ## 角色与致敬对象
 
